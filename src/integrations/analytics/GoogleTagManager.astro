@@ -1,13 +1,12 @@
 ---
-/** Zest owns Consent Mode defaults and updates; this component only loads GTM.
- * Keep the existing Analytics gate. Tags inside the container must honor the
- * separate Advertising consent signals supplied by Zest.
- */
+/** Zest owns consent. GTM remains gated on Analytics, as on main. */
 const GTM_ID = import.meta.env.PUBLIC_GTM_ID;
+// Experimental until the real-tag parity suite passes. Production defaults to main.
+const usePartytown = import.meta.env.PUBLIC_GTM_PARTYTOWN === 'true';
 ---
 
 {GTM_ID && (
-  <script is:inline define:vars={{ GTM_ID }}>
+  <script is:inline define:vars={{ GTM_ID, usePartytown }}>
     (function () {
       if (window.__webmaxxersGtmBridge) return;
       window.__webmaxxersGtmBridge = true;
@@ -18,13 +17,60 @@ const GTM_ID = import.meta.env.PUBLIC_GTM_ID;
       function loadWhenAllowed() {
         if (loaded || window.Zest?.getConsent()?.analytics !== true) return;
         loaded = true;
-        // Zest has already queued defaults and restored/updated consent.
-        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        if (!usePartytown) {
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          const script = document.createElement('script');
+          script.id = 'gtm-loader';
+          script.setAttribute('data-zest-allow', '');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+          document.head.appendChild(script);
+          return;
+        }
+        // Partytown cannot serialize Arguments objects. Keep a plain-array
+        // command journal and reconstruct gtag arguments inside the worker.
+        // The journal also preserves consent if Partytown falls back to main.
+        const commands = [];
+        window.dataLayer = window.dataLayer.filter(function (item) {
+          if (Object.prototype.toString.call(item) !== '[object Arguments]') return true;
+          commands.push(Array.from(item));
+          return false;
+        });
+        const init = document.createElement('script');
+        init.id = 'gtm-consent-init';
+        init.type = 'text/partytown';
+        init.setAttribute('data-zest-allow', '');
+        init.dataset.commands = JSON.stringify(commands);
+        window.__webmaxxersForwardGtag = function () {};
+        window.gtag = function () {
+          const args = Array.from(arguments);
+          commands.push(args);
+          init.dataset.commands = JSON.stringify(commands);
+          window.__webmaxxersForwardGtag(commands.length, args);
+        };
+        init.textContent = `
+          window.dataLayer = window.dataLayer || [];
+          (function () {
+            var lastCommand = 0;
+            window.__webmaxxersForwardGtag = function (sequence, args) {
+              if (sequence <= lastCommand) return;
+              lastCommand = sequence;
+              (function () { window.dataLayer.push(arguments); }).apply(window, args);
+            };
+            // Commands arriving during worker startup can appear both in this
+            // snapshot and the forwarding queue. Sequence numbers deduplicate.
+            JSON.parse(document.getElementById('gtm-consent-init').dataset.commands)
+              .forEach(function (args, index) {
+                window.__webmaxxersForwardGtag(index + 1, args);
+              });
+            window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+          })();
+        `;
+        document.head.appendChild(init);
         const script = document.createElement('script');
         script.id = 'gtm-loader';
-        // This bridge gates creation; avoid Zest queuing the same loader again.
+        script.type = 'text/partytown';
         script.setAttribute('data-zest-allow', '');
-        script.async = true;
         script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
         document.head.appendChild(script);
       }

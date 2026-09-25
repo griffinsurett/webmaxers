@@ -45,7 +45,15 @@ const forwardConfig = JSON.stringify(forward);
       booted = true;
 
       var f = JSON.parse(forwardConfig);
-      window.partytown = { lib: '/~partytown/', debug: debug, forward: f };
+      window.partytown = {
+        lib: '/~partytown/',
+        debug: debug,
+        forward: f.map(function (name) {
+          // Keep the event array available on main; the consent bridge itself
+          // forwards only once and reconstructs Arguments inside the worker.
+          return name === 'dataLayer.push' ? [name, { preserveBehavior: true }] : name;
+        }),
+      };
 
       var s = document.createElement('script');
       s.src = '/~partytown/partytown.js';
