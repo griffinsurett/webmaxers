@@ -1,37 +1,123 @@
 ---
-/** Zest owns Consent Mode defaults and updates; this component only loads GTM.
- * Keep the existing Analytics gate. Tags inside the container must honor the
- * separate Advertising consent signals supplied by Zest.
+// src/integrations/analytics/GoogleTagManager.astro
+/**
+ * Google Tag Manager, wired to Zest's Consent Mode v2 signals.
+ *
+ * Standard across the Greastro sites (i75, Webmaxxers, and every site
+ * generated from this template). tests/tracking/gtm-consent.mjs verifies the
+ * whole setup against a live page, a local build, or an unpublished container.
+ *
+ * ── THE CONTAINER LOADS FOR EVERYONE ──────────────────────────────────────
+ * The container is NOT gated behind a consent category. A tag manager is not
+ * itself tracking; Consent Mode is what gates the tags inside it. Gating the
+ * container instead means:
+ *   - Google never receives consent signals for visitors who decline, so
+ *     consent-mode modelling is lost.
+ *   - Every tag inherits one category: a visitor who accepts marketing but
+ *     not analytics gets no marketing tags, because the container never ran.
+ *
+ * This is only safe because of ordering: ZestEngine.astro runs inline in
+ * <head> and pushes the all-denied Consent Mode default BEFORE this component.
+ * ZestEngine MUST stay above it. googletagmanager.com is in Zest's built-in
+ * tracker list, so consentConfig.ts must list it in `allowedDomains`;
+ * google-analytics.com, connect.facebook.net and every other tracker stay
+ * blocked by Zest until the visitor's choice allows them.
+ *
+ * GTM runs on the main thread on purpose, not through Partytown: Zest's
+ * consent signals and the container must share one dataLayer with a
+ * guaranteed order, and GTM injects tags that are not all worker-safe.
+ *
+ * ── HOW TO SET UP TAGS IN THE CONTAINER ───────────────────────────────────
+ * Google tags (GA4, Google Ads): trigger Initialization - All Pages, consent
+ * "No additional consent required". They read Consent Mode themselves, hold
+ * their first hit for `wait_for_update` (below), and send it once Zest's
+ * update lands. Do NOT set "require analytics_storage" on them: GTM checks
+ * that once at Initialization, sees `denied` before the geo lookup finishes,
+ * and never retries — which silently stopped GA4 on i75 for a month.
+ *
+ * Every other consent-gated tag (Meta Pixel, TikTok, etc.): trigger the
+ * `consent_ready` custom event, "Once per page", with its consent
+ * requirements set, e.g. Meta Pixel → ad_storage + ad_user_data +
+ * ad_personalization. Zest maps its categories onto the Google signals:
+ *   analytics  → analytics_storage
+ *   marketing  → ad_storage, ad_user_data, ad_personalization
+ *   functional → personalization_storage
+ *
+ * No <noscript> fallback: it would load the container with no way to receive
+ * consent signals.
+ *
+ * Container id comes from PUBLIC_GTM_ID. Renders nothing when unset, in
+ * `astro dev`, and on Vercel preview/branch deploys, so development and review
+ * traffic never reaches production analytics (Griffin's Web Services' GA4 was
+ * almost entirely localhost hits from sites sharing a copied .env). A local
+ * `astro build` still renders it, which is what the tracking test runs on.
  */
-const GTM_ID = import.meta.env.PUBLIC_GTM_ID;
+
+const isPreviewDeploy =
+  !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
+const GTM_ID =
+  import.meta.env.PROD && !isPreviewDeploy ? import.meta.env.PUBLIC_GTM_ID : undefined;
 ---
 
 {GTM_ID && (
-  <script is:inline define:vars={{ GTM_ID }}>
-    (function () {
-      if (window.__webmaxxersGtmBridge) return;
-      window.__webmaxxersGtmBridge = true;
+  <>
+    {/*
+      dataLayer + gtag shim. Zest prefers window.gtag when it exists and falls
+      back to dataLayer.push. Defining gtag keeps the `arguments` object shape
+      Consent Mode requires — an array would be silently ignored by Google.
+
+      `consent_ready`: Zest's update usually lands after gtm.js has run its
+      Initialization/All Pages triggers, because a new visitor's update waits
+      on the async /api/geo lookup. So every update is followed by this event
+      for non-Google tags to fire on. An update Zest pushed before this shim
+      existed (a returning visitor's saved choice) is replayed below.
+
+      `wait_for_update`: Zest's default carries none, so when gtag.js loads
+      before /api/geo answers, GA4 sends the landing page_view as `denied`,
+      Zest's interceptor drops it, and Google never resends it. A new visitor
+      (no update yet) therefore gets a second default with the same all-denied
+      values plus wait_for_update, which makes Google tags hold that hit until
+      the update arrives. 1500ms covers the geo lookup's 1000ms timeout. If no
+      update comes (GDPR, failed lookup) the hit is sent denied and Zest still
+      blocks it. Returning visitors already have an update, so they skip this.
+    */}
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-      let loaded = false;
-
-      function loadWhenAllowed() {
-        if (loaded || window.Zest?.getConsent()?.analytics !== true) return;
-        loaded = true;
-        // Zest has already queued defaults and restored/updated consent.
-        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        const script = document.createElement('script');
-        script.id = 'gtm-loader';
-        // This bridge gates creation; avoid Zest queuing the same loader again.
-        script.setAttribute('data-zest-allow', '');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
-        document.head.appendChild(script);
+      window.gtag = function gtag(){
+        window.dataLayer.push(arguments);
+        if (arguments[0] === 'consent' && arguments[1] === 'update') {
+          window.dataLayer.push({ event: 'consent_ready' });
+        }
+      };
+      var hasUpdate = false;
+      for (var i = 0; i < window.dataLayer.length; i++) {
+        var e = window.dataLayer[i];
+        if (e && e[0] === 'consent' && e[1] === 'update') {
+          hasUpdate = true;
+          window.dataLayer.push({ event: 'consent_ready' });
+          break;
+        }
       }
+      if (!hasUpdate) {
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          functionality_storage: 'granted',
+          personalization_storage: 'denied',
+          wait_for_update: 1500
+        });
+      }
+    </script>
 
-      document.addEventListener('zest:change', loadWhenAllowed);
-      document.addEventListener('zest:ready', loadWhenAllowed);
-      loadWhenAllowed();
-    })();
-  </script>
+    {/* Container loader. Zest has already pushed the all-denied default. */}
+    <script is:inline set:html={`
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','${GTM_ID}');
+    `} />
+  </>
 )}

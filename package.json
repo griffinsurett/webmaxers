@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "generate:icons": "node src/utils/icons/generate-icon-map.mjs",
-    "sync:draco": "cp node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm public/draco/"
+    "sync:draco": "cp node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm public/draco/",
+    "test:tracking": "node tests/tracking/gtm-consent.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",
@@ -44,7 +45,8 @@
   },
   "devDependencies": {
     "@qwik.dev/partytown": "^0.14.4",
-    "playwright-core": "^1.61.1"
+    "playwright-core": "^1.61.1",
+    "puppeteer-core": "^24.43.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

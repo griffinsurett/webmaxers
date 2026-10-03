@@ -50,6 +50,17 @@ export const zestConfig = {
     timeout: 1000,
     fallback: "consent",
   },
+
+  // The GTM container itself must load unblocked so Consent Mode can gate the
+  // tags inside it — see GoogleTagManager.astro for why blocking the container
+  // would break consent rather than enforce it. googletagmanager.com is in
+  // Zest's built-in known-tracker list, so without this its network
+  // interceptor blocks the container request. Only the container host is
+  // listed: google-analytics.com, connect.facebook.net and every other
+  // tracker stay gated, and any tag GTM injects is still subject to Consent
+  // Mode plus Zest's interceptors.
+  allowedDomains: ["googletagmanager.com", "www.googletagmanager.com"],
+
   patterns: {
     functional: [
       "^user-language$",
