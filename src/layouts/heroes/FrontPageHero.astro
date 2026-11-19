@@ -16,6 +16,7 @@ export interface Props {
   statValue?: string;
   statDescription?: string;
   bodyText?: string;
+  supportingText?: string;
   /** Anchor the scroll indicator jumps to. */
   scrollTarget?: string;
   id?: string;
@@ -30,6 +31,7 @@ const {
   statValue = "Web design",
   statDescription = "Websites, AI products, and systems built for clarity and growth.",
   bodyText,
+  supportingText,
   scrollTarget = "#under-hero",
   id = "hero",
 } = Astro.props;
@@ -70,8 +72,11 @@ const {
           {headline}<br />{headlineLine2}
         </h1>
 
-        {/* No supporting paragraph here — the hero is the headline alone, and
-            that line now lives in the quote card (see the bottom row). */}
+        {supportingText && (
+          <p class="max-w-[45ch] text-base sm:text-lg leading-relaxed text-text text-halo my-4">
+            {supportingText}
+          </p>
+        )}
 
         <HeroActions ctaText={ctaText} ctaLink={ctaLink} />
 

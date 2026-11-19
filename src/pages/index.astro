@@ -54,6 +54,19 @@ import { animationProps } from "@/integrations/scroll-animations/props";
         left the curtain's lead-in spacer showing as a blank band above it.) */}
     <CurtainReveal>
       <div slot="top" class="bg-gradient">
+        <ContentRenderer
+          query={byTag("faq", "buying-guide").orderBy(sortByOrder())}
+          variant="CardVariant"
+          id="project-planning"
+          title="Planning your website"
+          heading="Know what you're buying before we build."
+          description="A clear scope, an agreed schedule, and a quote you can review."
+          columns={3}
+          sectionLayout="default"
+          ctaHref={contactCtaData.link}
+          ctaText={contactCtaData.text}
+          collectionUrl="/faq"
+        />
         <div class="section-rule-t">
           <ContentRenderer
             query={query("benefits").orderBy(sortByOrder()).limit(8)}

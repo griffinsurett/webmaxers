@@ -211,6 +211,10 @@ export const collections = {
     schema: ({ image }) =>
       baseSchema({ image }).omit({ featuredImage: true }).extend({
         client: z.string().optional(),
+        clientFeedback: z.object({
+          summary: z.string(),
+          attribution: z.string(),
+        }).optional(),
         projectUrl: z.url().optional(),
         link: z
           .object({

@@ -113,6 +113,7 @@ const totalPanels = items.length + 2;
               <FilmstripCard
                 title={item.title}
                 description={item.description}
+                clientFeedback={item.clientFeedback}
                 url={item.url}
                 featuredVideo={item.featuredVideo}
                 fullSiteImage={item.fullSiteImage}
@@ -240,7 +241,7 @@ const totalPanels = items.length + 2;
     align-items: stretch;
     text-align: left;
     padding: var(--fs-pad-y) calc(var(--fs-pad-x) * 0.85);
-    overflow: hidden;
+    overflow-y: auto;
   }
 
   /* ── Intro text ──────────────────────────────────────────────── */
