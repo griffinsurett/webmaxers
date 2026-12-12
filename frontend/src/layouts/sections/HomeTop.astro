@@ -47,6 +47,8 @@ import HeroLogo3D from "@/components/HeroLogo3D/HeroLogo3D.astro";
 import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
 import AboutSection from "@/components/AboutSection/AboutSection.astro";
 import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder } from "@/utils/query";
 
 /** The hero copy. The page supplies it (homepage or a service page). */
 export interface HomeTopHero {
@@ -76,8 +78,16 @@ interface Props {
   class?: string;
   /** Anchor the hero's scroll-down button targets. */
   scrollTarget?: string;
+  /** Render the service boxes between the hero and About. */
+  showServices?: boolean;
 }
-const { hero, about, class: className = "", scrollTarget = "#about" } = Astro.props;
+const {
+  hero,
+  about,
+  class: className = "",
+  scrollTarget = "#about",
+  showServices = false,
+} = Astro.props;
 ---
 
 <div class:list={["home-top", className]}>
@@ -100,6 +110,22 @@ const { hero, about, class: className = "", scrollTarget = "#about" } = Astro.pr
     bodyText={hero.quoteBody}
     scrollTarget={scrollTarget}
   />
+
+  {/* SERVICES — transparent section, so the pinned 3D mark keeps spinning
+      behind the translucent cards. `z-1` keeps the
+      cards above the mark; the blur keeps their text readable over it. The mark's break range is measured from
+      About's own position, so it moves down with this section automatically. */}
+  {showServices && (
+    <ContentRenderer
+      id="home-services"
+      query={query("services").orderBy(sortByOrder())}
+      variant="CardVariant"
+      columns={3}
+      showButtonSection={false}
+      className="outer-section z-1"
+      card={{ innerClassName: "backdrop-blur-md" }}
+    />
+  )}
 
   {/* ABOUT — animated statement reveal → rolling logo divider → a single image
       that expands to a full-bleed background with a marquee scrolling over it.
