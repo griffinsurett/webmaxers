@@ -301,6 +301,90 @@ URL: https://webmaxxers.com/game
 
 ---
 
+### Authors
+URL: https://webmaxxers.com/industries/authors
+> Websites for authors, coaches, speakers, and thought leaders that build an email list and sell books, courses, and sessions.
+
+Your website should keep working between launches. It should present you as the authority in your space, help new readers find you through search, and turn interest into subscribers and sales.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Your author website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
+### Contractors
+URL: https://webmaxxers.com/industries/contractors
+> Websites for roofers, remodelers, demolition crews, and other trades that turn local searches into estimate requests.
+
+Your website should keep the phone ringing while you're on a job. It should make you look established the moment someone lands on it, show up when people search for your trade nearby, and make the estimate request easy. Every contractor site we build is designed around those outcomes.
+
+These are some of the tools and platforms we use to build and support websites.
+
+A contractor website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
+### Financial Education
+URL: https://webmaxxers.com/industries/financial-education
+> Websites for financial educators, course creators, and membership communities that organize books, courses, and memberships into clear paths.
+
+Your website should make it easy to trust you and easy to take the next step. It should explain your programs clearly, show up when people search for what you teach, and guide new visitors from a free resource to the offer that fits them.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Your education website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
+### Fitness
+URL: https://webmaxxers.com/industries/fitness
+> Websites for personal trainers, coaches, and gyms that make it easy to see your results and book a session.
+
+Your website should fill your schedule while you're coaching. It should show real results, appear when people nearby search for a trainer or gym, and make booking the first session simple.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Your fitness website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
+### Marketing Agencies
+URL: https://webmaxxers.com/industries/marketing-agencies
+> White-label design and development for marketing agencies that want to take on more website work without hiring.
+
+The sites we deliver under your brand should make your agency look good long after launch. They load fast, rank well, and turn your clients' visitors into enquiries, which makes renewals and referrals easier for you.
+
+These are some of the tools and platforms we use to build and support websites.
+
+What every site we build for your clients includes.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
+### Professional Services
+URL: https://webmaxxers.com/industries/professional-services
+> Websites for law firms, accountants, consultants, and advisors that make it easy to choose you and book a consultation.
+
+A professional-services website should do the first part of the consultation for you. It should show your expertise clearly, rank for the questions clients ask, and make the next step feel easy. Every firm website we build is designed around those outcomes.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Your firm's website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
 ### Projects
 URL: https://webmaxxers.com/projects
 > Selected sites and campaigns built for our clients.
@@ -515,205 +599,11 @@ Our technical expertise and service capabilities
 **SEO, AEO & GEO**
 We build websites with search-ready structure from the start — for classic search (SEO), AI answer engines (AEO), and generative engines (GEO) — then offer deeper work when a business wants to grow further.
 
-This is the structural base: code, metadata, internal linking, page hierarchy, and content setup that make the site easier for search engines and AI tools to read from the start.
-
-Without that base, later SEO work has to fight the website instead of building on a clean foundation.
-
-Search visibility depends on clearer language too. Pages need to explain the offer well enough that both people and machines can tell what matters quickly.
-
-This covers content structure, page meaning, and clearer answer patterns that support both traditional search and AI-driven answer surfaces.
-
-After the foundation is in place, this is where deeper research, page improvements, local cleanup, and steady testing help the site reach more of the right people over time.
-
-It is the specialist growth layer, not the substitute for a well-built site.
-
-Every site we build starts SEO-ready. If you want to grow past that, we can step in as your SEO and AEO specialists and keep improving the site over time.
-
-We do not like the model where a business buys a website first, then has to pay extra just to make it readable by Google. Our sites start with a strong search-ready base. After that, if you want to grow harder, we can step in as the ongoing SEO and AEO team.
-
-This is the search-ready foundation we build into websites from day one.
-
-We structure content so people, Google, and AI answer tools can understand what the page is about, why it matters, and what someone should do next.
-
-Once the site already has a strong base, we can step in with deeper SEO and AEO work.
-
-First, your website should already be built the right way.
-
-Get search-ready before you pay for more SEO.
-
-Make every page easier to understand and easier to pull from.
-
-Bring in specialist SEO & AEO when you want more growth.
-
-- We start with clear page structure, clean code, strong metadata, internal linking, and a setup that search engines can read.
-
-- We also shape pages so the meaning is easier to understand. That helps people, Google, and newer AI answer tools find the right points faster.
-
-- If you want to push further after launch, that is when we move into deeper SEO and AEO work like research, local improvements, content planning, and ongoing testing.
-
-- This is the behind-the-scenes setup that helps search engines crawl the site, understand the pages, and trust the structure. It covers the technical details that make the site easier to find, easier to read, and less likely to have hidden problems working against it.
-
-- A site should make it obvious which pages matter most and how they connect. We shape navigation, sitemap signals, and page structure so search engines can reach the right pages, follow the right paths, and understand what deserves attention first.
-
-- Titles, descriptions, schema, and other search signals help search engines understand what each page is about before someone even clicks. We set those up in a cleaner, more consistent way so the site sends clearer signals from the start.
-
-- A messy content system makes SEO harder every time a page gets added. We set up content fields, editing rules, and publishing patterns so future pages stay cleaner, clearer, and easier to optimize without needing a specialist for every small update.
-
-- Each page should make its topic clear fast. We shape headings, titles, copy, and supporting page signals so the main point is easier to understand for people, search engines, and answer engines looking for the right result.
-
-- Pages should support each other instead of sitting alone. We build clearer paths between related pages so people and search engines can move through the site naturally, find the next useful page, and better understand how topics connect.
-
-- More people now find businesses through AI summaries and answer tools, not only the old search results page. We structure content with clearer questions, answers, headings, and sections so AI tools have an easier time understanding, pulling, and citing the right points.
-
-- This is the steady SEO work that happens after the site is live and the foundation is in place. We handle research, page updates, content planning, reporting, and ongoing cleanup so visibility can keep growing instead of stalling out.
-
-- If local customers matter, the site needs stronger local signals. We improve location pages, local search details, and map-focused setup so nearby customers have a better chance of finding the business when they are ready to call, visit, or book.
-
-- Some SEO work lives beyond the website itself. When a campaign calls for it, we can support citations, backlinks, and other authority signals that strengthen trust around the site and help support the work happening on the pages themselves.
-
 **Design**
 We design business websites that look clear, feel easy to use, and help people trust your business.
 
-Good design is not only about how a website looks. It is also about how clearly the page unfolds, how fast people understand where they are, and whether the next step feels obvious instead of hidden.
-
-This part of web design covers layout planning, page sequencing, information order, and the decision points that help visitors keep moving without friction.
-
-This is the part people usually think of as design first: the visual language, the overall feel, the consistency from section to section, and the way the site presents the business online.
-
-We use it to make the website feel more credible, more intentional, and more like the kind of business someone would trust with a call, booking, quote request, or purchase.
-
-For many businesses, the website becomes the clearest modern version of the brand. That means its visual direction can help shape cards, flyers, sales materials, campaign assets, and other pieces the business uses later.
-
-This area is about turning the website into something more reusable instead of leaving it as a standalone design that never informs anything else.
-
-Strong web design is tied to how the message lands on the page. Headlines, proof, calls to action, spacing, and section order all need to work together so the visitor can keep following the story.
-
-This is where page design becomes clearer, more persuasive, and easier to act on because the message and layout are reinforcing each other.
-
-Good web design helps people trust your business, understand what you do, and feel ready to call, book, buy, or ask for a quote.
-
-We design websites and landing pages that make your business look clear, polished, and easy to trust, so people know what you do and what to do next.
-
-We shape the structure, sequence, and on-page flow so the website feels easier to move through and easier to understand.
-
-We shape the visual side of the website so it feels more established, more coherent, and more aligned with the business behind it.
-
-We treat the website like part of the broader brand system so its look and structure can support the collateral around it too.
-
-We shape the words, proof, and section rhythm so the design helps people understand the message instead of distracting from it.
-
-Plan the page flow so people can follow the site and know what to do next.
-
-Turn your brand, layout, and visual system into a website that looks polished and easier to trust.
-
-Use the website as a system the business can carry into other branded materials.
-
-Make the visual design and the page message support each other from top to bottom.
-
-Modern Design that makes your website look clear, polished, and easy to trust.
-
-- Every page is built around one main goal, so visitors quickly understand whether the page is there to inform, sell, book, or get them to reach out.
-
-- The most important points show up first, with the right sections following behind them, so service pages and landing pages feel clear instead of cluttered.
-
-- Each page is arranged to feel natural on desktop and mobile, so visitors can scan, understand, and keep moving whether they land on your site from search, social, or ads.
-
-- We place calls to action where they make sense based on what someone is reading, so the next step feels natural whether you want more calls, quote requests, bookings, or purchases.
-
-- We use your branding, colors, typography, and visual style to make the website feel recognizable, professional, and far from a generic template.
-
-- Sections, layouts, and design patterns stay visually aligned from page to page so your business website feels polished across home pages, service pages, and landing pages.
-
-- Spacing, text styles, and visual rules are kept consistent so the site feels more professional, more established, and easier for new visitors to trust.
-
-- Important actions behave in a clear, familiar way so visitors can move through forms, menus, and buttons without second-guessing where to click.
-
-- The typography, spacing, and brand cues established on the website can be reused cleanly when you need business cards or similar offline materials.
-
-- Website design decisions can be extended into one-pagers, pitch materials, and other supporting assets without restarting the design language from zero.
-
-- Promo graphics, announcements, and supporting visuals stay closer to the site because the system already defines how the brand should look in use.
-
-- Approvals are easier when new materials build from patterns the team already recognizes from the website instead of introducing a separate visual direction.
-
-- The top of the page should quickly show what you do, who it helps, and why it matters so people do not feel lost right away.
-
-- Service pages should make the offer easy to understand so people know what you do, what they get, and why they should reach out.
-
-- The message should stay clear from the home page to the service pages and contact points.
-
 **Development**
 We build the parts of your website that need to keep working: the code, setup, and connections that affect speed, stability, and future changes.
-
-Custom development makes sense when the business needs a faster, cleaner foundation with fewer platform limits and more room for tailored behavior.
-
-It is the path for businesses that want stronger control over performance, structure, and long-term changes.
-
-Platform and CMS work can still be a good fit when the business needs a managed system, editor access, or an existing stack supported without pretending it has no tradeoffs.
-
-We use this area to stay honest about where these tools work well and where they start limiting speed, flexibility, or maintainability.
-
-Performance work focuses on the technical weight that slows pages down: oversized media, inefficient loading, bulky systems, and unnecessary complexity.
-
-Sometimes that means tuning. Sometimes it means a cleaner rebuild so the site stops carrying more than the job requires.
-
-Maintenance work keeps the website stable after launch by handling updates, technical fixes, and the small cleanup jobs that stop problems from building up.
-
-It gives the business a steady way to keep the site healthy instead of waiting until something breaks badly enough to become urgent.
-
-Good development keeps your website fast, stable, and easy to change as your business grows.
-
-When you need more speed, control, and room to grow, we build more custom from the start.
-
-We can build, fix, and manage Shopify, WordPress, and Webflow sites too.
-
-We take slow websites and make them lighter, faster, and easier to trust.
-
-After launch, we keep the site updated, fix problems, and handle the small technical work that keeps it dependable.
-
-Custom builds with more speed, control, and room to grow.
-
-Shopify, WordPress, and Webflow with clear expectations.
-
-Turn a slow website into something lighter, faster, and easier to trust.
-
-Keep the site working and easier to manage.
-
-- We build the part people see and click, so the site feels clear, smooth, and easy to use.
-
-- Forms, bookings, calculators, CRM links, and other custom pieces built to fit how your business works.
-
-- We structure the site so new pages, new offers, and new features can be added without breaking what already works.
-
-- Code that stays neat and easier to update later.
-
-- We build, improve, and manage Shopify stores, pages, themes, and app connections.
-
-- We clean up, rebuild, and manage WordPress sites, themes, plugins, and content.
-
-- We build and improve Webflow sites, collections, components, and CMS setups.
-
-- If a platform site is already live, we can fix bugs, make page changes, handle updates, and keep it running better.
-
-- We check what is slowing the site down and show the biggest fixes first.
-
-- We cut slow-loading code and blocking files so pages load faster, even on mobile.
-
-- We resize and compress images so they stay sharp without slowing the page down.
-
-- We trim scripts, fonts, and other files so they stop slowing the site down.
-
-- We set up caching so repeat visits load much faster.
-
-- We fix Google's page speed and page feel issues so the site feels smoother to use.
-
-- We keep the site updated, test changes, and catch issues before they turn into bigger problems.
-
-- We update your CMS, tools, and site packages in a safe order so updates do not break things.
-
-- When something goes wrong, we find the problem and fix it.
-
-- We watch for security issues, tighten weak spots, and help keep the site safer.
 
 ### FAQs
 
@@ -798,69 +688,6 @@ New sites usually take time to be indexed after launch. We handle the technical 
 
 **Will my website be mobile-friendly?**
 Yes. Every site is optimized for mobile and every other screen size too, including tablets, desktops, and phone landscape layouts, so people can read, navigate, and take action without fighting the layout.
-
-### Industries
-
-Website work shaped around the needs of your industry.
-
-
-**Authors**
-Websites that amplify your voice, grow your audience, and turn followers into paying customers
-
-Your ideas deserve a platform that matches your ambition. We create sleek, conversion-focused sites for coaches, course creators, speakers, and thought leaders—built to capture emails, sell products, and establish you as the authority in your space.
-
-You deserve a lightning-fast, secure, and scalable website that turns followers into paying customers. Every site we build is built to dominate and stand the test of time.
-
-Common Questions About Author Websites
-
-Expert web services for Authors & Thought Leaders .
-
-**Contractors**
-High-performance websites that generate leads, build credibility, and help contractors win more bids
-
-From roofers to demolition crews, your website should work as hard as you do. We build fast sites that showcase your work, capture leads 24/7, and stay sharp across phones, tablets, desktops, and wider landscape views.
-
-You deserve a lightning-fast, secure, and scalable website that turns your contractor visitors into customers. Every site we build is built to dominate and stand the test of time.
-
-Common Questions About Contractor Websites
-
-Expert web services for Contractors .
-
-**Financial Education**
-Websites for financial educators, learning resources, and membership communities.
-
-**Fitness**
-Websites that attract clients, showcase transformations, and turn visitors into loyal members
-
-From personal trainers to gym owners, your online presence should be as strong as your results. We build high-energy websites that look sharp on phones, tablets, desktops, and every screen size in between while making booking sessions effortless.
-
-You deserve a lightning-fast, secure, and scalable website that turns visitors into loyal members. Every site we build is built to dominate and stand the test of time.
-
-Common Questions About Fitness Websites
-
-Expert web services for Fitness Professionals .
-
-**Marketing Agencies**
-White-label development partnerships that let you say yes to bigger projects without the overhead
-
-Stop turning down web projects or outsourcing to unreliable freelancers. Partner with us for white-label development that ships on time, stays on brand, and makes your agency look great—while you keep the client relationship.
-
-Your clients deserve lightning-fast, secure, and scalable websites. Every site we build is built to dominate and stand the test of time—making your agency look great.
-
-Common Questions About Agency Partnerships
-
-Expert web services for Marketing Agencies .
-
-**Professional Services**
-Polished websites that establish authority and convert high-value clients on autopilot
-
-Lawyers, accountants, consultants, and advisors—your website is often the first impression for prospects worth thousands in lifetime value. We build sites that communicate expertise, answer objections, and make booking a consultation feel like the obvious next step.
-
-You deserve a lightning-fast, secure, and scalable website that turns prospects into high-value clients. Every site we build is built to dominate and stand the test of time.
-
-Common Questions About Professional Service Websites
-
-Expert web services for Professional Services .
 
 ### Projects
 

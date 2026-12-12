@@ -1,58 +1,126 @@
 ---
 title: "Professional Services"
-heading:
-  before: "Websites for"
-  text: "Professional Services"
-  after: "that convert clients."
-description: "Polished websites that establish authority and convert high-value clients on autopilot"
+description: "Websites for law firms, accountants, consultants, and advisors that make it easy to choose you and book a consultation."
+heading: "Websites that earn trust before the first consultation."
 order: 3
 icon: "fa6-solid:briefcase"
+schema:
+  name: "Websites for Professional Services Firms"
+  serviceType: "Website design and development"
 ---
-import TrustStatement from '@/components/TrustStatement.astro';
-import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
-import HomeSolutionBridge from '@/layouts/sections/HomeSolutionBridge.astro';
-import IndustryProcessBenefitsSection from '@/layouts/sections/IndustryProcessBenefitsSection.astro';
-import IndustryQuoteSection from '@/layouts/sections/IndustryQuoteSection.astro';
-import TrustPanel from '@/layouts/sections/TrustPanel.astro';
-import { query, sortByOrder } from '@/utils/query';
-import { related, byTag } from '@/utils/query/snippets';
 
-<TrustStatement text="Lawyers, accountants, consultants, and advisors—your website is often the first impression for prospects worth thousands in lifetime value. We build sites that communicate expertise, answer objections, and make booking a consultation feel like the obvious next step." />
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import WrittenSection from "@/components/WrittenSection.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import { query, sortByOrder, sortByDate, byTag, relatedThenTagged } from "@/utils/query";
 
-<HomeSolutionBridge />
+{/* The whole page, section by section, in the same order as the homepage
+    and service pages. Every heading, description and query is set here, so
+    this page's copy is its own. */}
 
-<ContentRenderer
-  query={byTag("capabilities", "featured").orderBy(sortByOrder())}
-  variant="CardVariant"
-  id="website-services"
-  title="Website Services"
-  heading={{
-    before: "Expert web services for",
-    text: "Professional Services",
-    after: ".",
-  }}
-  description="You deserve a lightning-fast, secure, and scalable website that turns prospects into high-value clients. Every site we build is built to dominate and stand the test of time."
-  columns={3}
-  gap="lg"
-  showButtonSection={false}
-  className="pt-35 lg:pt-20"
-  card={{
-    hoverOverlayClassName: "inset-0 bg-transparent",
-  }}
-/>
+{/* CURTAIN 1 — hero → About lift off the projects. */}
+<CurtainReveal>
+  <HomeTop slot="top">
+    <FrontPageHero
+      headline="Websites that earn trust before the first consultation."
+      quote="Websites for law firms, accountants, consultants, and advisors that make it easy to choose you and book a consultation."
+      ctaText="Get an instant estimate"
+      ctaLink="/blueprint"
+      scrollTarget="#about"
+    />
 
-<IndustryProcessBenefitsSection />
+    <AboutSection
+      id="about"
+      statement="Prospective clients compare a few firms before they reach out. We build sites that explain your practice areas in plain language, show who they'd be working with, and make booking a consultation simple."
+      leftText="Practice-area pages written to answer the questions clients actually search for."
+      rightText="Clear bios, credentials, and contact options on every page."
+      ctaText="See What We Do"
+      ctaLink="#benefits"
+      showStats
+    >
+      <div slot="expand-content" class="w-full">
+        <TestimonialCarousel id="testimonials-professional-services" />
+      </div>
+    </AboutSection>
+  </HomeTop>
 
-<IndustryQuoteSection industryTitle="Professional Services" />
+  <div slot="bottom" id="work" class="bg-gradient">
+    <ContentRenderer
+      query={relatedThenTagged("projects", "industry", "professional-services", "featured")}
+      variant="FilmstripVariant"
+      title={"Work for professional\n& advisory firms"}
+      collectionUrl="/projects"
+    />
+  </div>
+</CurtainReveal>
 
-<div class="bottom-content-section">
-  <ContentRenderer
-    query={related("faq", "industries", "professional-services").orderBy(sortByOrder())}
-    variant="AccordionVariant"
-    allowMultiple={false}
-    title="FAQs"
-    heading="Common Questions About Professional Service Websites"
-  />
-</div>
+{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
+    closing CTA. Keep this panel taller than the viewport. */}
+<CurtainReveal>
+  <div slot="top" class="bg-gradient">
+<WrittenSection class="section-rule-t">
 
-<TrustPanel />
+## What do clients look for on a professional-services website?
+
+Proof that you handle their kind of problem, a sense of who they'd be working with, and an easy way to start the conversation.
+
+## Common gaps
+
+- Practice areas listed but never explained
+- Team bios that are hard to find
+- Contact forms that ask for too much up front
+- Pages written for peers instead of clients
+
+## What we build for firms
+
+- A page for each practice area or service
+- Attorney, advisor, or team bios
+- Guidance on the regions you serve
+- Consultation booking or a short intake form
+- Answer-first FAQs
+- Fast, secure, accessible pages
+
+## Example
+
+Hymanson Law: estate planning, business, real estate, and litigation information organized into clear paths, with service-area guidance and direct contact options.
+
+</WrittenSection>
+
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={byTag("benefits", "websites").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="Your firm's website should help with things like this."
+        description="A professional-services website should do the first part of the consultation for you. It should show your expertise clearly, rank for the questions clients ask, and make the next step feel easy. Every firm website we build is designed around those outcomes."
+      />
+    </div>
+
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
+
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </div>
+
+  <HomeCtaSection slot="bottom" />
+</CurtainReveal>

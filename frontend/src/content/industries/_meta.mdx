@@ -2,24 +2,11 @@
 title: "Industries"
 heading: "Industries"
 description: "Website work shaped around the needs of your industry."
+# Industry pages live at /industries/<slug>. They aren't listed on the
+# homepage or service pages yet, and there is no /industries index page, so
+# /industries redirects to the homepage.
 hasPage: false
-itemsHasPage: false
-itemsRootPath: false
-itemsLayout: "@/layouts/collections/IndustriesLayout.astro"
+indexRedirect: "/"
+itemsHasPage: true
+itemsLayout: "../../layouts/collections/ServiceLayout.astro"
 ---
-import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
-import { query, sortByOrder } from '@/utils/query';
-import CollectionBodyLayout from "@/layouts/collections/CollectionBodyLayout.astro";
-
-<CollectionBodyLayout
-  title={frontmatter.title}
-  heading={frontmatter.heading}
-  description={frontmatter.description}
->
-  <ContentRenderer
-    query={query("industries").orderBy(sortByOrder())}
-    variant="CardVariant"
-    columns={3}
-    gap="lg"
-  />
-</CollectionBodyLayout>

@@ -130,5 +130,6 @@ export {
   siblings,
   related,
   relatedRoots,
+  relatedThenTagged,
   withReferencesTo,
 } from './snippets';

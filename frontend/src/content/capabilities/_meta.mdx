@@ -1,29 +1,10 @@
 ---
 title: "Capabilities"
 description: "Our technical expertise and service capabilities"
-heading:
-  before: "Capabilities that keep your site"
-  text: "fast, secure, and constantly improving."
-  after: "Tap the talent you need—design, development, SEO, hosting, and support."
+# Data only: capability titles feed the About section's word band and are
+# referenced by technologies, FAQs and blog posts. No index or item pages.
 hasPage: false
+indexRedirect: "/websites"
 itemsHasPage: false
-itemsChildHasPage: false
-itemsRootPath: false
-itemsLayout: "../../layouts/collections/CapabilityCustomLayout.astro"
 order: 3
-# addToMenu:
-#   - menu: "main-menu"
-#     order: 3
-# itemsAddToMenu:
-#   - menu: "main-menu"
-#     parent: "capabilities"
 ---
-import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
-import { roots } from '@/utils/query/snippets';
-
-<ContentRenderer
-  query={roots("capabilities")}
-  variant="CardVariant"
-  columns={3}
-  gap="md"
-/>

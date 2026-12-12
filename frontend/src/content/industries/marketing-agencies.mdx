@@ -1,58 +1,126 @@
 ---
 title: "Marketing Agencies"
-heading:
-  before: "White-label development for"
-  text: "Marketing Agencies"
-  after: "that scales."
-description: "White-label development partnerships that let you say yes to bigger projects without the overhead"
+description: "White-label design and development for marketing agencies that want to take on more website work without hiring."
+heading: "White-label websites your agency can resell."
 order: 4
 icon: "fa6-solid:handshake"
+schema:
+  name: "White-Label Websites for Marketing Agencies"
+  serviceType: "Website design and development"
 ---
-import TrustStatement from '@/components/TrustStatement.astro';
-import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
-import HomeSolutionBridge from '@/layouts/sections/HomeSolutionBridge.astro';
-import IndustryProcessBenefitsSection from '@/layouts/sections/IndustryProcessBenefitsSection.astro';
-import IndustryQuoteSection from '@/layouts/sections/IndustryQuoteSection.astro';
-import TrustPanel from '@/layouts/sections/TrustPanel.astro';
-import { query, sortByOrder } from '@/utils/query';
-import { related, byTag } from '@/utils/query/snippets';
 
-<TrustStatement text="Stop turning down web projects or outsourcing to unreliable freelancers. Partner with us for white-label development that ships on time, stays on brand, and makes your agency look great—while you keep the client relationship." />
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import WrittenSection from "@/components/WrittenSection.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import { query, sortByOrder, sortByDate, byTag, relatedThenTagged } from "@/utils/query";
+import { contactCtaData } from "@/content/siteData";
 
-<HomeSolutionBridge />
+{/* The whole page, section by section, in the same order as the homepage
+    and service pages. Every heading, description and query is set here, so
+    this page's copy is its own. */}
 
-<ContentRenderer
-  query={byTag("capabilities", "featured").orderBy(sortByOrder())}
-  variant="CardVariant"
-  id="website-services"
-  title="Website Services"
-  heading={{
-    before: "Expert web services for",
-    text: "Marketing Agencies",
-    after: ".",
-  }}
-  description="Your clients deserve lightning-fast, secure, and scalable websites. Every site we build is built to dominate and stand the test of time—making your agency look great."
-  columns={3}
-  gap="lg"
-  showButtonSection={false}
-  className="pt-35 lg:pt-20"
-  card={{
-    hoverOverlayClassName: "inset-0 bg-transparent",
-  }}
-/>
+{/* CURTAIN 1 — hero → About lift off the projects. */}
+<CurtainReveal>
+  <HomeTop slot="top">
+    <FrontPageHero
+      headline="White-label websites your agency can resell."
+      quote="White-label design and development for marketing agencies that want to take on more website work without hiring."
+      ctaText={contactCtaData.text}
+      ctaLink={contactCtaData.link}
+      scrollTarget="#about"
+    />
 
-<IndustryProcessBenefitsSection />
+    <AboutSection
+      id="about"
+      statement="When a client needs a website, you shouldn't have to turn it down or gamble on a freelancer. We design and build under your brand, on your timeline, while you keep the client relationship."
+      leftText="Your brand on everything the client sees. We stay behind the scenes."
+      rightText="Clear scopes and milestone check-ins so you can quote with confidence."
+      ctaText="See What We Do"
+      ctaLink="#benefits"
+      showStats
+    >
+      <div slot="expand-content" class="w-full">
+        <TestimonialCarousel id="testimonials-marketing-agencies" />
+      </div>
+    </AboutSection>
+  </HomeTop>
 
-<IndustryQuoteSection industryTitle="Marketing Agencies" />
+  <div slot="bottom" id="work" class="bg-gradient">
+    <ContentRenderer
+      query={relatedThenTagged("projects", "industry", "marketing-agencies", "featured")}
+      variant="FilmstripVariant"
+      title={"Work for agencies\n& their clients"}
+      collectionUrl="/projects"
+    />
+  </div>
+</CurtainReveal>
 
-<div class="bottom-content-section">
-  <ContentRenderer
-    query={related("faq", "industries", "marketing-agencies").orderBy(sortByOrder())}
-    variant="AccordionVariant"
-    allowMultiple={false}
-    title="FAQs"
-    heading="Common Questions About Agency Partnerships"
-  />
-</div>
+{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
+    closing CTA. Keep this panel taller than the viewport. */}
+<CurtainReveal>
+  <div slot="top" class="bg-gradient">
+<WrittenSection class="section-rule-t">
 
-<TrustPanel />
+## How does white-label web development work?
+
+You own the client. We take the brief, design and build the site, and hand it back for your review and launch. Your client deals only with you.
+
+## Why agencies partner with us
+
+- Take on website projects without adding headcount
+- Consistent quality instead of a different freelancer each time
+- Search- and AI-ready structure your SEO team can build on
+- Ongoing care you can resell as a retainer
+
+## What we deliver
+
+- Custom design from your brief or the client's brand guidelines
+- Development on the platform that fits the client
+- Technical SEO and structured data built in
+- Hosting and maintenance options
+- Handover notes for your team
+
+## Example
+
+Koi Crest Marketing: website, SEO, content, and lead-generation services organized around the trades the agency serves.
+
+</WrittenSection>
+
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={byTag("benefits", "websites").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="What every site we build for your clients includes."
+        description="The sites we deliver under your brand should make your agency look good long after launch. They load fast, rank well, and turn your clients' visitors into enquiries, which makes renewals and referrals easier for you."
+      />
+    </div>
+
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
+
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </div>
+
+  <HomeCtaSection slot="bottom" />
+</CurtainReveal>

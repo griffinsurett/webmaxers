@@ -1,5 +1,125 @@
 ---
 title: "Financial Education"
-description: "Websites for financial educators, learning resources, and membership communities."
-hasPage: false
+description: "Websites for financial educators, course creators, and membership communities that organize books, courses, and memberships into clear paths."
+heading: "Websites that turn financial know-how into a community."
+order: 5
+icon: "fa6-solid:graduation-cap"
+schema:
+  name: "Websites for Financial Educators"
+  serviceType: "Website design and development"
 ---
+
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import WrittenSection from "@/components/WrittenSection.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import { query, sortByOrder, sortByDate, byTag, relatedThenTagged } from "@/utils/query";
+
+{/* The whole page, section by section, in the same order as the homepage
+    and service pages. Every heading, description and query is set here, so
+    this page's copy is its own. */}
+
+{/* CURTAIN 1 — hero → About lift off the projects. */}
+<CurtainReveal>
+  <HomeTop slot="top">
+    <FrontPageHero
+      headline="Websites that turn financial know-how into a community."
+      quote="Websites for financial educators, course creators, and membership communities that organize books, courses, and memberships into clear paths."
+      ctaText="Get an instant estimate"
+      ctaLink="/blueprint"
+      scrollTarget="#about"
+    />
+
+    <AboutSection
+      id="about"
+      statement="People need to trust a financial educator before they pay. We build sites that explain what you teach, who it's for, and which product to start with, from a free resource to a full membership."
+      leftText="Book, course, and community pages structured so search engines and AI tools understand what each one offers."
+      rightText="Clear paths from free resources to paid programs, without overwhelming new visitors."
+      ctaText="See What We Do"
+      ctaLink="#benefits"
+      showStats
+    >
+      <div slot="expand-content" class="w-full">
+        <TestimonialCarousel id="testimonials-financial-education" />
+      </div>
+    </AboutSection>
+  </HomeTop>
+
+  <div slot="bottom" id="work" class="bg-gradient">
+    <ContentRenderer
+      query={relatedThenTagged("projects", "industry", "financial-education", "featured")}
+      variant="FilmstripVariant"
+      title={"Work for educators\n& communities"}
+      collectionUrl="/projects"
+    />
+  </div>
+</CurtainReveal>
+
+{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
+    closing CTA. Keep this panel taller than the viewport. */}
+<CurtainReveal>
+  <div slot="top" class="bg-gradient">
+<WrittenSection class="section-rule-t">
+
+## What should a financial education website do?
+
+Help each visitor find the right starting point, whether that's a book, a free tool, a course, or a community.
+
+## Where these sites get confusing
+
+- Too many offers on one page
+- No clear difference between products
+- Community access explained only inside Discord
+- No free way to get started
+
+## What we build for educators
+
+- Pages for each book, course, and tool
+- Membership and community pages
+- Mentorship or coaching booking
+- Free resources and email sign-ups
+- Navigation that points each visitor to the right first step
+
+## Example
+
+Certified Bag Chasers: the book, Discord membership, mentorship, and budgeting tool organized into clear paths from one website.
+
+</WrittenSection>
+
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={byTag("benefits", "websites").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="Your education website should help with things like this."
+        description="Your website should make it easy to trust you and easy to take the next step. It should explain your programs clearly, show up when people search for what you teach, and guide new visitors from a free resource to the offer that fits them."
+      />
+    </div>
+
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
+
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </div>
+
+  <HomeCtaSection slot="bottom" />
+</CurtainReveal>

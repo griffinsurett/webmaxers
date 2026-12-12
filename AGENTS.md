@@ -28,14 +28,16 @@ Preserve Webmaxxers's content and design when inheriting template utilities.
 - Griffin Surett's JSON author is tagged `founder` and is the default blog author.
   Author pages are disabled. Author identity still participates in schema.
 - `BaseLayout` owns the document; `SiteLayout` supplies the branded header/footer.
-  Preserve custom capability MDX, article UI, carousel, 3D/media and promotions.
+  Preserve article UI, carousel, 3D/media and promotions.
 - Schema utilities and components inherit Greastro. Per-site technical mappings
   live in `src/utils/schema/siteMap.ts`; UI stays in its existing components.
   The carousel displays and registers the same prepared testimonial entries.
   Its displayed quotes are descriptions; it shows no stars, so omit ratings.
-- Capabilities currently have `itemsHasPage: false`. Do not publish those pages
-  as part of schema work. Their custom layout declares the `service` subject for
-  future pages explicitly enabled through the existing content settings.
+- Capabilities are data only (no index or item pages): their titles feed the
+  About section's word band and other collections reference them. Their old
+  URLs redirect to the matching service page (`redirectFrom` on each service).
+- Service and industry pages share `ServiceLayout`, which declares the
+  `service` subject; each page's MDX body declares every section.
 
 ## Existing integration exceptions
 
