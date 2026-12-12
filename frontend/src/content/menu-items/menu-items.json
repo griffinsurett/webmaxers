@@ -15,6 +15,15 @@
     ]
   },
   {
+    "id": "resources",
+    "title": "Resources",
+    "description": "About us, our projects, and answers to common questions",
+    "icon": "fa6-solid:book-open",
+    "order": 2.5,
+    "openInNewTab": false,
+    "menu": "main-menu"
+  },
+  {
     "id": "about",
     "title": "About Us",
     "description": "Jump to the About section on the homepage",
@@ -25,7 +34,8 @@
     "menu": [
       "main-menu",
       "footer-menu"
-    ]
+    ],
+    "parent": "resources"
   },
   {
     "id": "website-blueprint",
