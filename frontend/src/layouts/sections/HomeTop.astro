@@ -111,9 +111,9 @@ const {
     scrollTarget={scrollTarget}
   />
 
-  {/* SERVICES — full-width row of solid cards, no heading. The section itself
-      is transparent, so the pinned 3D mark spins behind it and shows between
-      and around the cards; `z-1` keeps the cards above the mark. The mark's
+  {/* SERVICES — row of solid cards at the shared section-container width, no
+      heading. The section itself is transparent, so the pinned 3D mark spins
+      behind it and shows between and around the cards; `z-1` keeps the cards above the mark. The mark's
       break range is measured from About's own position, so it moves down with
       this section automatically. */}
   {showServices && (
@@ -124,7 +124,7 @@ const {
       columns={3}
       showButtonSection={false}
       showHeadingSection={false}
-      className="relative z-1 py-24"
+      className="relative z-1 py-24 section-container"
       contentClassName=""
       card={{ innerClassName: "!bg-bg2", stretchToFill: true }}
     />
