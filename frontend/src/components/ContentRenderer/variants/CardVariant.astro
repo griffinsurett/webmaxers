@@ -58,7 +58,18 @@ const {
   showHeadingSection = true,
 } = Astro.props as Props;
 
-const safeItems = toArray(items) as FeatureCardData[];
+// The cards hydrate, so every item field is serialised into the page. A
+// card only reads the raw MDX source (`body` / `content`) as a fallback when
+// there is no description (FeatureCard's DESCRIPTION_KEYS), so drop it
+// whenever a description exists and the body isn't being rendered —
+// otherwise a whole page's MDX source ships to the browser with each card.
+const safeItems = (toArray(items) as FeatureCardData[]).map((item) => {
+  if (showBody || !item || typeof item !== "object") return item;
+  const record = item as Record<string, any>;
+  if (!record.description) return item;
+  const { body: _body, content: _content, ...rest } = record;
+  return rest as FeatureCardData;
+});
 // Heading block shows only when there's content AND it isn't explicitly disabled.
 // Pass showHeadingSection={false} to hide the whole title/heading/description
 // block even when those props are set (e.g. the homepage capabilities grid).

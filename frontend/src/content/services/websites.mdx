@@ -2,13 +2,6 @@
 title: "Websites"
 description: "Fast, clear websites that turn visitors into calls and booked jobs."
 heading: "A website that actually brings you customers."
-about:
-  statement: "Most small-business sites look fine and do nothing. We build fast, clear sites that earn trust in seconds and make it easy for the right customers to call, book, or request a quote."
-  leftText: "Clean structure, schema, and answer-first content so both people and AI tools can understand and recommend your site."
-  rightText: "Milestone payments. You always know where things stand."
-primaryCta:
-  text: "Get an instant estimate"
-  link: "/blueprint"
 addToMenu:
   - menu: "main-menu"
     order: 2.1
@@ -16,13 +9,60 @@ order: 1
 icon: "fa6-solid:display"
 ---
 
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
 import WrittenSection from "@/components/WrittenSection.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 
-{/* This page's middle sections, top to bottom. Each one is set here with its
-    own props (heading, description, query), so pages can differ freely. */}
+{/* The whole page, section by section, in the same order as the homepage.
+    Every heading, description and query is set here, so this page's copy
+    is its own. */}
 
+{/* CURTAIN 1 — hero → About lift off the projects. */}
+<CurtainReveal>
+  <HomeTop slot="top">
+    <FrontPageHero
+      headline="A website that actually brings you customers."
+      quote="Fast, clear websites that turn visitors into calls and booked jobs."
+      ctaText="Get an instant estimate"
+      ctaLink="/blueprint"
+      scrollTarget="#about"
+    />
+
+    <AboutSection
+      id="about"
+      statement="Most small-business sites look fine and do nothing. We build fast, clear sites that earn trust in seconds and make it easy for the right customers to call, book, or request a quote."
+      leftText="Clean structure, schema, and answer-first content so both people and AI tools can understand and recommend your site."
+      rightText="Milestone payments. You always know where things stand."
+      ctaText="See What We Do"
+      ctaLink="#benefits"
+      showStats
+    >
+      <div slot="expand-content" class="w-full">
+        <TestimonialCarousel id="testimonials-home" />
+      </div>
+    </AboutSection>
+  </HomeTop>
+
+  <div slot="bottom" id="work" class="bg-gradient">
+    <ContentRenderer
+      query={byTag("projects", "featured").orderBy(sortByOrder())}
+      variant="FilmstripVariant"
+      title={"Selected work\n& explorations"}
+      collectionUrl="/projects"
+    />
+  </div>
+</CurtainReveal>
+
+{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
+    closing CTA. Keep this panel taller than the viewport. */}
+<CurtainReveal>
+  <div slot="top" class="bg-gradient">
 <WrittenSection class="section-rule-t">
 
 ## What makes a small-business website generate leads?
@@ -56,32 +96,36 @@ It loads fast on a phone, says clearly what you do and where, shows real proof, 
 
 </WrittenSection>
 
-<div class="section-rule-t">
-  <ContentRenderer
-    query={query("benefits").orderBy(sortByOrder()).limit(8)}
-    variant="BenefitsCardStackVariant"
-    id="benefits"
-    heading="Your website should help with things like this."
-    description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
-  />
-</div>
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={query("benefits").orderBy(sortByOrder()).limit(8)}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="Your website should help with things like this."
+        description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+      />
+    </div>
 
-<div class="bottom-content-section">
-  <ContentRenderer
-    query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-    variant="TechnologiesVariant"
-    title="Featured Technologies"
-    description="These are some of the tools and platforms we use to build and support websites."
-  />
-</div>
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
 
-<ContentRenderer
-  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-  variant="BlogVariant"
-  className="section-rule-t py-16! lg:py-24!"
-  columns="auto"
-  showButtonSection={false}
-  eyebrow="Latest Articles"
-  title="Latest Articles"
-  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
-/>
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </div>
+
+  <HomeCtaSection slot="bottom" />
+</CurtainReveal>

@@ -1,11 +1,16 @@
 ---
 // src/pages/index.astro
-// The homepage: LandingPage with the homepage's hero and About copy, and its
-// middle sections declared here with their own props. The service pages use
-// the same LandingPage and declare theirs in their MDX bodies.
+// The homepage, declared section by section with its own props. The service
+// pages follow the same order in their MDX bodies, each with its own copy.
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import LandingPage from "@/layouts/sections/LandingPage.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import AnchorScrollSettle from "@/components/AnchorScrollSettle.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 import { contactCtaData, siteData } from "@/content/siteData";
 ---
@@ -14,47 +19,93 @@ import { contactCtaData, siteData } from "@/content/siteData";
   title="Fast, Secure Websites Built to Grow Your Business"
   description={siteData.description}
 >
-  <LandingPage
-    showServices
-    hero={{
-      headline: "Launch a website",
-      headlineLine2: "that actually works.",
-      quoteBody: "Websites in the age of AI. Built for speed, trust, and growth.",
-      ctaText: contactCtaData.text,
-      ctaLink: contactCtaData.link,
-    }}
-    about={{
-      statement: `${siteData.title} builds fast, trustworthy websites that help local businesses get found, look credible, and win more work.`,
-      leftText: "We design for clarity first, build it right the first time, and keep it fast long after launch.",
-      rightText: "Our goal is simple: a website that makes your business easier to trust, easier to find, and easier to contact.",
-    }}
-  >
-    <div class="section-rule-t">
+  {/* CURTAIN 1 — hero → services → About lift off the projects. */}
+  <CurtainReveal>
+    <HomeTop slot="top">
+      <FrontPageHero
+        headline="Launch a website"
+        headlineLine2="that actually works."
+        bodyText="Websites in the age of AI. Built for speed, trust, and growth."
+        ctaText={contactCtaData.text}
+        ctaLink={contactCtaData.link}
+        scrollTarget="#about"
+      />
+
+      {/* SERVICES — solid cards on a transparent section, so the pinned 3D
+          mark spins behind and around them; `z-1` keeps them above it. */}
       <ContentRenderer
-        query={query("benefits").orderBy(sortByOrder()).limit(8)}
-        variant="BenefitsCardStackVariant"
-        id="benefits"
-        heading="Your website should help with things like this."
-        description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+        id="home-services"
+        query={query("services").orderBy(sortByOrder())}
+        variant="CardVariant"
+        columns={3}
+        showButtonSection={false}
+        showHeadingSection={false}
+        className="relative z-1 py-24 section-container"
+        contentClassName=""
+        card={{ innerClassName: "!bg-bg2", stretchToFill: true }}
+      />
+
+      <AboutSection
+        id="about"
+        statement={`${siteData.title} builds fast, trustworthy websites that help local businesses get found, look credible, and win more work.`}
+        leftText="We design for clarity first, build it right the first time, and keep it fast long after launch."
+        rightText="Our goal is simple: a website that makes your business easier to trust, easier to find, and easier to contact."
+        ctaText="See What We Do"
+        ctaLink="#benefits"
+        showStats
+      >
+        <div slot="expand-content" class="w-full">
+          <TestimonialCarousel id="testimonials-home" />
+        </div>
+      </AboutSection>
+    </HomeTop>
+
+    <div slot="bottom" id="work" class="bg-gradient">
+      <ContentRenderer
+        query={byTag("projects", "featured").orderBy(sortByOrder())}
+        variant="FilmstripVariant"
+        title={"Selected work\n& explorations"}
+        collectionUrl="/projects"
       />
     </div>
-    <div class="bottom-content-section">
+  </CurtainReveal>
+
+  {/* CURTAIN 2 — benefits → technologies → blog lift off the closing CTA.
+      Keep this panel taller than the viewport, or the curtain's lead-in
+      spacer shows as a blank band above it. */}
+  <CurtainReveal>
+    <div slot="top" class="bg-gradient">
+      <div class="section-rule-t">
+        <ContentRenderer
+          query={query("benefits").orderBy(sortByOrder()).limit(8)}
+          variant="BenefitsCardStackVariant"
+          id="benefits"
+          heading="Your website should help with things like this."
+          description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+        />
+      </div>
+      <div class="bottom-content-section">
+        <ContentRenderer
+          query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+          variant="TechnologiesVariant"
+          title="Featured Technologies"
+          description="These are some of the tools and platforms we use to build and support websites."
+        />
+      </div>
       <ContentRenderer
-        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-        variant="TechnologiesVariant"
-        title="Featured Technologies"
-        description="These are some of the tools and platforms we use to build and support websites."
+        query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+        variant="BlogVariant"
+        className="section-rule-t py-16! lg:py-24!"
+        columns="auto"
+        showButtonSection={false}
+        eyebrow="Latest Articles"
+        title="Latest Articles"
+        heading={{ before: "Stay Informed. Read Our Latest Insights." }}
       />
     </div>
-    <ContentRenderer
-      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-      variant="BlogVariant"
-      className="section-rule-t py-16! lg:py-24!"
-      columns="auto"
-      showButtonSection={false}
-      eyebrow="Latest Articles"
-      title="Latest Articles"
-      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
-    />
-  </LandingPage>
+
+    <HomeCtaSection slot="bottom" />
+  </CurtainReveal>
+
+  <AnchorScrollSettle />
 </SiteLayout>

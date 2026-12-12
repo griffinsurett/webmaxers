@@ -1,12 +1,13 @@
 ---
 // src/layouts/sections/HomeTop.astro
 /**
- * HomeTop — the homepage's entire opening region, self-contained:
- * backdrop → 3D mark → hero copy → about/testimonials.
+ * HomeTop — the opening region of a landing page (the homepage and each
+ * service page): the pinned backdrop and 3D mark, with the page's own
+ * sections (hero → … → About) scrolling over them.
  *
- * Goes in CurtainReveal's `top` slot. LandingPage renders <HomeTop /> and
- * nothing else for this stretch of the page — every layer, every prop and all
- * the layering rules live HERE, not spread across the page file.
+ * Goes in CurtainReveal's `top` slot. The page passes its sections as
+ * children, each with its own props, so every page's copy is its own; the
+ * pinned layers and all the layering rules live HERE.
  *
  * ── Why the region owns itself ─────────────────────────────────────────────
  * These layers used to be assembled in index.astro as loose siblings: a fixed
@@ -45,116 +46,33 @@
  */
 import HeroBackdrop from "@/components/HeroBackdrop/HeroBackdrop.astro";
 import HeroLogo3D from "@/components/HeroLogo3D/HeroLogo3D.astro";
-import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
-import AboutSection from "@/components/AboutSection/AboutSection.astro";
-import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
-import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import { query, sortByOrder } from "@/utils/query";
-
-/** The hero copy. The page supplies it (homepage or a service page). */
-export interface HomeTopHero {
-  headline: string;
-  /** Optional second headline line, set on its own line under the first. */
-  headlineLine2?: string;
-  /** Quote card headline. Omit to keep the card's default line. */
-  quote?: string;
-  /** Quote card body text. */
-  quoteBody?: string;
-  ctaText: string;
-  ctaLink: string;
-  ctaExternal?: boolean;
-}
-
-/** The About statement and its two side paragraphs. */
-export interface HomeTopAbout {
-  statement: string;
-  leftText: string;
-  rightText: string;
-}
 
 interface Props {
-  hero: HomeTopHero;
-  about: HomeTopAbout;
   /** Extra classes for the region root. */
   class?: string;
-  /** Anchor the hero's scroll-down button targets. */
-  scrollTarget?: string;
-  /** Render the service boxes between the hero and About. */
-  showServices?: boolean;
 }
-const {
-  hero,
-  about,
-  class: className = "",
-  scrollTarget = "#about",
-  showServices = false,
-} = Astro.props;
+const { class: className = "" } = Astro.props;
 ---
 
 <div class:list={["home-top", className]}>
   {/* BACKDROP — dark: star field; light: the rock plateau the mark sits on. */}
   <HeroBackdrop class="home-top__pinned" />
 
-  {/* The 3D mark. Scrubs its shatter against the About sticky section, which is
-      a descendant of this same region — so the range it measures and the region
-      it lives in can never drift apart. */}
+  {/* The 3D mark. Scrubs its shatter against the About sticky section, which
+      the page places inside this same region (an AboutSection with
+      id="about") — so the range it measures and the region it lives in can
+      never drift apart. Sections placed above About push the break down with
+      it automatically. */}
   <HeroLogo3D
     variant="hero"
     class="home-top__pinned"
     breakSelector="#about .about-sticky-section"
   />
-<div class="flex flex-col gap-15 lg:gap-30">
-  <FrontPageHero
-    headline={hero.headline}
-    headlineLine2={hero.headlineLine2}
-    quote={hero.quote}
-    ctaText={hero.ctaText}
-    ctaLink={hero.ctaLink}
-    ctaExternal={hero.ctaExternal}
-    bodyText={hero.quoteBody}
-    scrollTarget={scrollTarget}
-  />
 
-  {/* SERVICES — row of solid cards at the shared section-container width, no
-      heading. The section itself is transparent, so the pinned 3D mark spins
-      behind it and shows between and around the cards; `z-1` keeps the cards above the mark. The mark's
-      break range is measured from About's own position, so it moves down with
-      this section automatically. */}
-  {showServices && (
-    <ContentRenderer
-      id="home-services"
-      query={query("services").orderBy(sortByOrder())}
-      variant="CardVariant"
-      columns={3}
-      showButtonSection={false}
-      showHeadingSection={false}
-      className="relative z-1 py-24 section-container"
-      contentClassName=""
-      card={{ innerClassName: "!bg-bg2", stretchToFill: true }}
-    />
-  )}
-
-  {/* ABOUT — animated statement reveal → rolling logo divider → a single image
-      that expands to a full-bleed background with a marquee scrolling over it.
-      The testimonials carousel is revealed over that image via `expand-content`. */}
-  <AboutSection
-    id="about"
-    statement={about.statement}
-    leftText={about.leftText}
-    rightText={about.rightText}
-    ctaText="See What We Do"
-    {/* Scrolls to the "Why Choose Us?" benefits section further down this page
-        (`id="benefits"`, set in LandingPage.astro) rather than leaving for
-        /capabilities — the copy above promises "things like this", and the
-        answer is the next section, not another page. `scroll-smooth` on <html>
-        makes it glide. */}
-    ctaLink="#benefits"
-    showStats
-  >
-    <div slot="expand-content" class="w-full">
-      <TestimonialCarousel id="testimonials-home" />
-    </div>
-  </AboutSection>
+  {/* The page's own sections, in order: the hero, anything between it and
+      About, then About itself. */}
+  <div class="flex flex-col gap-15 lg:gap-30">
+    <slot />
   </div>
 </div>
 

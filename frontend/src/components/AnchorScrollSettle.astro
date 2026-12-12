@@ -1,75 +1,11 @@
 ---
-// src/layouts/sections/LandingPage.astro
+// src/components/AnchorScrollSettle.astro
 /**
- * LandingPage — the homepage's full section run, shared by the homepage and
- * the service pages (/websites, /visibility, /ai), which use the same layout.
- *
- *   curtain 1: HomeTop (hero + About/testimonials) lifts off the projects
- *   curtain 2: the page's own sections (default slot), lifting off the
- *              closing CTA
- *
- * The page supplies the hero and About copy (`hero`, `about`) and declares
- * its middle sections itself, each with its own props: the homepage inline in
- * index.astro, a service page in its MDX body (the Greastro pattern).
- *
- * Render it inside SiteLayout, as the page's only content.
+ * Corrects same-page anchor jumps on the landing pages, whose pinned sections
+ * only reach their real height as they are scrolled through. Render once per
+ * page, after the content.
  */
-import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import { sortByOrder, byTag } from "@/utils/query";
-import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
-import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
-import HomeTop, { type HomeTopHero, type HomeTopAbout } from "@/layouts/sections/HomeTop.astro";
-
-interface Props {
-  hero: HomeTopHero;
-  about: HomeTopAbout;
-  /** Show the three service boxes between the hero and About (homepage only). */
-  showServices?: boolean;
-}
-
-const { hero, about, showServices = false } = Astro.props;
 ---
-
-  {/* The opening stretch of the page — backdrop, 3D mark, hero copy and
-      About/testimonials — is ONE component (HomeTop). It is the curtain's top
-      panel, so the curtain lifts every layer of it together to reveal the
-      work below. Everything that region needs lives in HomeTop, not here. */}
-  <CurtainReveal>
-    {/* The hero's scroll arrow goes to the section directly under it. */}
-    <HomeTop slot="top" scrollTarget="#about" hero={hero} about={about} showServices={showServices} />
-
-    {/* PROJECTS — the panel the curtain reveals. Benefits, technologies and
-        the blog moved to the next curtain's top panel (below). */}
-    <div slot="bottom" id="work" class="bg-gradient">
-      <ContentRenderer
-        query={byTag("projects", "featured").orderBy(sortByOrder())}
-        variant="FilmstripVariant"
-        title={"Selected work\n& explorations"}
-        collectionUrl="/projects"
-      />
-    </div>
-  </CurtainReveal>
-
-
-
-    {/* FAQs moved to /faq */}
-
-  {/* THE PAGE'S OWN SECTIONS, then the CTA. Whatever the page passes as
-      children (the homepage inline, a service page from its MDX body) is this
-      curtain's top panel, so it scrolls in straight behind the filmstrip,
-      scrolls through, pins when its last section's bottom edge reaches the
-      viewport bottom, and lifts off the closing CTA. Keep the run taller than
-      the viewport: a short top panel leaves the curtain's lead-in spacer
-      showing as a blank band above it. */}
-  <CurtainReveal>
-    <div slot="top" class="bg-gradient">
-      <slot />
-    </div>
-    {/* CLOSING CTA — split panel / outer space with the spinning mark.
-        (The previous photo version is HomeFounderCtaSectionOld.) */}
-    <HomeCtaSection slot="bottom" />
-  </CurtainReveal>
-<!-- </div> -->
 
 {/*
   Same-page anchors below the scroll-driven sections.

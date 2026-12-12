@@ -3,49 +3,26 @@
 /**
  * ServiceLayout — item page for one service (/websites, /visibility, /ai).
  *
- * The same layout as the homepage (LandingPage), with the service's own copy:
- *   heading      → hero headline
- *   description  → quote card line
- *   primaryCta   → hero button (falls back to the site-wide booking CTA)
- *   about        → About statement and side paragraphs
- *   MDX body     → the page's middle sections (written copy, benefits,
- *                  technologies, blog…), each declared with its own props
- *
- * The service is the page's schema subject.
+ * The page is declared section by section in the service's MDX body (hero,
+ * About, projects, benefits… each with its own props), in the same order as
+ * the homepage. This layout only supplies the site chrome, the schema
+ * subject and the anchor-scroll fix.
  */
 import Schema from "@/components/Schema/Schema.astro";
 import { resolveSubject } from "@/utils/schema/resolve";
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import LandingPage from "@/layouts/sections/LandingPage.astro";
-import { contactCtaData } from "@/content/siteData";
+import AnchorScrollSettle from "@/components/AnchorScrollSettle.astro";
 import type { CollectionLayoutProps } from "./types";
 
 export const schemaKind = "service";
 
 const { entry, Content, seoProps = {} } = Astro.props as CollectionLayoutProps;
 
-const data = entry?.data ?? {};
 const subject = await resolveSubject(Astro, { kind: schemaKind, entry, seo: seoProps.seo });
-
-const cta = data.primaryCta ?? {
-  text: contactCtaData.text,
-  link: contactCtaData.link,
-};
-const headline = typeof data.heading === "string" && data.heading ? data.heading : data.title;
 ---
 
 <SiteLayout {...seoProps}>
   <Schema node={subject} />
-
-  <LandingPage
-    hero={{
-      headline,
-      quote: data.description,
-      ctaText: cta.text,
-      ctaLink: cta.link,
-    }}
-    about={data.about}
-  >
-    {Content && <Content />}
-  </LandingPage>
+  {Content && <Content />}
+  <AnchorScrollSettle />
 </SiteLayout>
