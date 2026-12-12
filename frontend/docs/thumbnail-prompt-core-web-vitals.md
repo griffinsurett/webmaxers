@@ -23,6 +23,7 @@ Also read:
   accent values).
 - `src/components/HeroLogo3D/metalLook.ts`: how the signature 3D logo is lit and
   textured.
+- `src/components/HeroBackdrop/`: the starfield the hero and blog pages sit on.
 - `src/content/blog/core-web-vitals.mdx`: the post, so the image fits what it
   actually says.
 

@@ -2,14 +2,19 @@
 /**
  * PanelStarfield — a star field scoped to its PARENT BOX, not the viewport.
  *
- * Used by the play-for-a-discount popup, the one space-themed surface outside
- * /game. Two properties matter:
+ * ── Why this exists alongside StarfieldCanvas ──────────────────────────────
+ * `StarfieldCanvas` cannot be reused here, for two reasons that are structural
+ * rather than cosmetic:
  *
- *   1. IT IS ELEMENT-SIZED. It measures its own element via ResizeObserver and
- *      seeds star density from that, so a modal panel a few hundred pixels wide
- *      gets a full field and a DPR buffer no larger than the element.
- *   2. IT WORKS IN BOTH THEMES. The popup shows in both site themes, so the
- *      field carries its own contrast — hence `starColor`.
+ *   1. IT IS VIEWPORT-SIZED. It computes `W() = window.innerWidth` /
+ *      `H() = window.innerHeight` and seeds star density from that. Inside a
+ *      modal panel a few hundred pixels wide, that paints a full-screen field
+ *      into a small box — the visible corner is near-empty and the DPR buffer
+ *      is many times larger than the element. This one measures its own
+ *      element via ResizeObserver.
+ *   2. IT IS DARK-MODE ONLY. `HeroBackdrop` gates it behind
+ *      `[data-theme="dark"]`. The popup shows in both themes, so the field has
+ *      to carry its own contrast — hence `starColor`.
  *
  * The drift model is the one from the /game rocket loader: delta-time scaled,
  * every star WRAPS, so no value accumulates without bound however long the
@@ -17,8 +22,8 @@
  * (see the HeroLogo3D notes) — amplitude never grows with elapsed time.
  *
  * Reduced motion: the loop never starts and the stars are painted once, static.
- * A still field is right here, rather than hiding it, because this one IS the
- * panel's background — removing it leaves a bare slab.
+ * A still field is right here (unlike HeroBackdrop, which hides entirely),
+ * because this one IS the panel's background — removing it leaves a bare slab.
  */
 import { useEffect, useRef } from "react";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
@@ -73,7 +78,7 @@ export default function PanelStarfield({
       if (w === 0 || h === 0) return;
 
       // Cap DPR at 2: past that the cost climbs with no visible gain. Same
-      // clamp the game's loader uses.
+      // clamp StarfieldCanvas and the game's loader use.
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);

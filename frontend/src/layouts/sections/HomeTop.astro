@@ -2,7 +2,7 @@
 // src/layouts/sections/HomeTop.astro
 /**
  * HomeTop — the homepage's entire opening region, self-contained:
- * 3D mark → hero copy → about/testimonials.
+ * backdrop → 3D mark → hero copy → about/testimonials.
  *
  * Goes in CurtainReveal's `top` slot. LandingPage renders <HomeTop /> and
  * nothing else for this stretch of the page — every layer, every prop and all
@@ -40,9 +40,10 @@
  * ordinary stacking applies: the photo covers the backdrop because it simply
  * comes later.
  *
- * The 3D mark carries `.home-top__pinned`, which is the only thing this
- * component adds on top of document order.
+ * The two background layers carry `.home-top__pinned`, which is the only thing
+ * this component adds on top of document order.
  */
+import HeroBackdrop from "@/components/HeroBackdrop/HeroBackdrop.astro";
 import HeroLogo3D from "@/components/HeroLogo3D/HeroLogo3D.astro";
 import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
 import AboutSection from "@/components/AboutSection/AboutSection.astro";
@@ -91,6 +92,9 @@ const {
 ---
 
 <div class:list={["home-top", className]}>
+  {/* BACKDROP — dark: star field; light: the rock plateau the mark sits on. */}
+  <HeroBackdrop class="home-top__pinned" />
+
   {/* The 3D mark. Scrubs its shatter against the About sticky section, which is
       a descendant of this same region — so the range it measures and the region
       it lives in can never drift apart. */}
@@ -157,25 +161,27 @@ const {
 <style>
   .home-top {
     position: relative;
-    /* CLIP is what confines the pinned 3D mark to this region. The pinned
-       layer below is viewport-tall and sticky, so without clipping it keeps
-       painting for a full screen AFTER the region's content ends — straight
-       over the Projects filmstrip the curtain has just revealed. No amount of
-       adjusting the sticky range fixes that, because the layer is *supposed*
-       to stay pinned right up to the region's last visible moment. Clipping
-       lets it do exactly that and stop dead at the boundary. */
+    /* CLIP is what confines the star field to this region. The pinned layers
+       below are viewport-tall and sticky, so without clipping the last one
+       keeps painting for a full screen AFTER the region's content ends —
+       straight over the Projects filmstrip the curtain has just revealed. That
+       was the star field appearing over Projects, and no amount of adjusting
+       the sticky range fixed it, because the layer is *supposed* to stay pinned
+       right up to the region's last visible moment. Clipping lets it do exactly
+       that and stop dead at the boundary. */
     overflow: clip;
   }
 
-  /* The pinned background layer — the 3D mark. It holds to the viewport while
-     the hero copy and About scroll over it, and stops at the region's edges.
+  /* The pinned background layers — the star field / rock plateau, and the 3D
+     mark. They hold to the viewport while the hero copy and About scroll over
+     them, and stop at the region's edges.
 
      Sticky rather than fixed: fixed positions against the viewport and would
      escape this container, which is the whole point of having one.
 
      `margin-bottom: -100svh` takes the layer's own height back out of the flow,
-     so a viewport-tall layer does not add a viewport of empty space to the
-     region. It shares the screen with the hero instead of running ahead of it. */
+     so two viewport-tall layers do not add two viewports of empty space to the
+     region. The layers stack on the same screen instead of running end to end. */
   :global(.home-top__pinned) {
     position: sticky;
     top: 0;
@@ -185,15 +191,15 @@ const {
   }
 
   /* The About photo expands to full-bleed with the testimonials over it, and
-     from that moment IT is the background. It has to paint over the pinned
-     3D mark rather than the mark showing through or below it.
+     from that moment IT is the background. It has to paint over the star field
+     rather than the field showing through or below it.
 
      `isolation: isolate` makes the About subtree its own stacking context, so
      the expanding photo composites above the pinned layers as one unit instead
      of its inner z-indexes competing with them individually. Without it the
      photo's own `z-index: 0` (on .about-expand-pin) only ranks against its
-     siblings inside About, and the pinned mark — a sibling of About, not of
-     the photo — keeps winning. */
+     siblings inside About, and the star field — a sibling of About, not of the
+     photo — keeps winning. */
   .home-top :global(#about) {
     position: relative;
     isolation: isolate;
