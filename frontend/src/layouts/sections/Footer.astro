@@ -4,7 +4,7 @@
  * Footer — webmaxers-style layout with Webmaxxers text + button styles:
  *   Top   : eyebrow + large heading (left), CTA button (right).
  *   Lower : left  = copyright + "Ask AI about Us" prompt buttons.
- *           right = LEGAL column + SOCIAL icons.
+ *           right = NAVIGATE, SERVICES and LEGAL columns + SOCIAL icons.
  *   Base  : full-bleed logo + wordmark lockup, uncovered as the content above
  *           lifts off it (see RevealStack).
  */
@@ -110,9 +110,12 @@ const legalColClass = [
       /> -->
     </div>
 
-    {/* Lower-right — NAVIGATE + LEGAL + SOCIAL, aligned under the CTA */}
+    {/* Lower-right — NAVIGATE + SERVICES + LEGAL + SOCIAL, aligned under the CTA.
+        A 2×2 grid until xl: the four columns need ~580px in one row, which the
+        cell only has from 1280px up (below that a flex wrap left Social alone
+        on a second row). */}
     <div
-      class="flex flex-wrap gap-x-16 gap-y-10 lg:col-start-2 lg:row-start-2 lg:justify-end 2xl:col-start-8 2xl:col-span-5"
+      class="grid grid-cols-[repeat(2,auto)] justify-start gap-x-16 gap-y-10 xl:grid-cols-[repeat(4,auto)] xl:gap-x-8 lg:col-start-2 lg:row-start-2 lg:justify-end 2xl:col-start-8 2xl:col-span-5"
     >
       <div class="flex flex-col gap-3">
         {/* Navigation links — the footer's OWN menu, so adding an item to the
@@ -124,6 +127,18 @@ const legalColClass = [
           query={related("menu-items", "menu", "footer-menu").orderBy(sortByOrder())}
           variant="FooterMenuVariant"
           title="Navigate"
+          showButtonSection={false}
+          className={legalColClass}
+        />
+      </div>
+      <div class="flex flex-col gap-3">
+        {/* Service pages straight from the collection, like Legal below — no
+            menu to maintain; a new service appears here automatically. */}
+        <ContentRenderer
+          id="footer-services-section"
+          query={query("services").orderBy(sortByOrder())}
+          variant="FooterMenuVariant"
+          title="Services"
           showButtonSection={false}
           className={legalColClass}
         />
