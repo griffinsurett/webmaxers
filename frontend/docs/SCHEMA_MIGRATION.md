@@ -200,8 +200,8 @@ revenue results. Existing videos and screenshots were not recaptured.
 
 Open owner inputs: the owner supplied years 2022–2026 for the $1M figure but has
 not defined whether it measures total business revenue or website-attributed
-revenue, supplied supporting records, or clarified the 2026 period. The statistic
-is retained as draft until clarified. Numeric starting price and typical delivery
+revenue, supplied supporting records, or clarified the 2026 period. The owner
+kept the statistic published (2026-12-12). Numeric starting price and typical delivery
 range also remain unconfirmed; the pricing FAQ uses custom-quote wording meanwhile.
 
 Validation: production builds and whitespace checks passed. Hero was visually
