@@ -71,7 +71,7 @@ const legalColClass = [
     class="relative head-foot-section grid gap-x-12 gap-y-16 py-12 lg:grid-cols-2 2xl:grid-cols-12"
   >
     {/* Top-left — eyebrow + heading */}
-    <div class="flex flex-col gap-3 2xl:col-span-10">
+    <div class="flex flex-col gap-3 2xl:col-span-9">
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 class="heading-display 2xl:text-[clamp(4rem,4.5vw,5rem)]">
         {heading}
@@ -79,8 +79,8 @@ const legalColClass = [
     </div>
 
     {/* Top-right — CTA (GWS button style), dropped to the bottom of its cell */}
-    <div class="flex items-end justify-start lg:col-start-2 lg:row-start-1 lg:justify-end 2xl:col-start-11 2xl:col-span-2">
-      <Button variant="primary" href={ctaData.link} client:visible>
+    <div class="flex items-end justify-start lg:col-start-2 lg:row-start-1 lg:justify-end 2xl:col-start-10 2xl:col-span-3">
+      <Button variant="primary" href={ctaData.link} className="whitespace-nowrap" client:visible>
         {ctaData.text}
       </Button>
     </div>
