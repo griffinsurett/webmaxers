@@ -980,6 +980,8 @@ Stay Informed. Read Our Latest Insights.
 Headline stats shown as animated counters.
 
 
+**Client Revenue Per Year**
+
 **Years of Experience**
 
 ### Technologies
