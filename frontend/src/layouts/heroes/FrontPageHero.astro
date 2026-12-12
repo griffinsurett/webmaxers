@@ -17,8 +17,6 @@ export interface Props {
   /** Quote card headline. Omit to keep the card's default line. */
   quote?: string;
   bodyText?: string;
-  /** Optional paragraph under the headline. */
-  supportingText?: string;
   /** Anchor the scroll indicator jumps to. */
   scrollTarget?: string;
   id?: string;
@@ -32,7 +30,6 @@ const {
   ctaExternal = false,
   quote,
   bodyText,
-  supportingText,
   scrollTarget = "#under-hero",
   id = "hero",
 } = Astro.props;
@@ -73,11 +70,8 @@ const {
           {headline}{headlineLine2 && <><br />{headlineLine2}</>}
         </h1>
 
-        {supportingText && (
-          <p class="max-w-[45ch] text-base sm:text-lg leading-relaxed text-text text-halo my-4">
-            {supportingText}
-          </p>
-        )}
+        {/* No supporting paragraph here — the hero is the headline alone, and
+            that line now lives in the quote card (see the bottom row). */}
 
         <HeroActions ctaText={ctaText} ctaLink={ctaLink} ctaExternal={ctaExternal} />
 
