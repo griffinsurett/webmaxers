@@ -46,6 +46,20 @@ URL: https://webmaxxers.com/
 
 ---
 
+### AI
+URL: https://webmaxxers.com/ai
+> AI that answers calls, qualifies leads, and books appointments while you're on the job.
+
+Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar.
+
+These are some of the tools and platforms we use to build and support websites.
+
+What an AI agent handles for you.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
 ### Blog
 URL: https://webmaxxers.com/blog
 > Latest articles and updates from our team on web design, development, and performance.
@@ -293,6 +307,34 @@ URL: https://webmaxxers.com/projects
 
 ---
 
+### Visibility
+URL: https://webmaxxers.com/visibility
+> Get found on Google, in AI Overviews, and in ChatGPT answers.
+
+Visibility isn't one ranking. It's showing up wherever your customers look, in Google results, the map pack and AI answers, and turning those searches into calls.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Here's what better visibility looks like.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
+### Websites
+URL: https://webmaxxers.com/websites
+> Fast, clear websites that turn visitors into calls and booked jobs.
+
+Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Your website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
 ## Supporting Content
 
 > The following content has no dedicated page URL but provides context about how we work, what we offer, and what clients ask.
@@ -333,6 +375,9 @@ My vision is for business owners to have websites that are easy to trust, easy t
 
 Every website we build comes with everything you need to succeed online.
 
+
+**Be the Result People Choose**
+Ranking is only half of it. Clear titles, local relevance and a strong next step make your listing the one people actually click.
 
 **Built for Long-Term System Changes**
 The application is designed to evolve as workflows, features, and integrations change over time.
@@ -388,14 +433,32 @@ New work can be added without redesigning the site every year.
 **Easy to Publish New Posts**
 Adding content stays simple without creating clutter or technical issues over time.
 
+**Every Call Answered**
+When you're on a roof, in a meeting or closed for the night, your AI agent picks up, asks your questions, books the appointment and texts you the summary.
+
+**Every Lead Captured and Sorted**
+Every conversation is logged with who reached out, what they need and where it stands, so nothing slips through and follow-up takes minutes.
+
 **Fits How Your Business Actually Works**
 The system is designed around real workflows instead of forcing workarounds.
+
+**Found in the Map Pack**
+For local searches, the map listings get the calls. A complete Google Business Profile, consistent details everywhere and steady reviews help move you up the list.
 
 **Future-Ready & AI-Prepared**
 Your website is ready to support modern tools, automation, and AI-driven experiences when they make sense for your business — without disrupting what already works.
 
+**Instant Answers, Day or Night**
+Customers don't wait. Texts and website messages get a natural, immediate reply that collects what you need, instead of sitting until you can get back to them.
+
 **Lightning-Fast Websites**
 Built to load instantly and feel effortless from the very first interaction. Visitors move smoothly from page to page without interruptions, delays, or loading screens — keeping attention high and drop-offs low.
+
+**Measured in Calls, Not Clicks**
+We track Google rankings, map pack position, AI citations across tested prompts, traffic from AI tools and calls, so you can see what the work brings in.
+
+**Named in AI Answers**
+When customers ask ChatGPT, Perplexity or Google's AI who to hire, the answer draws on sources it trusts. We work to make your business one of them, with content and structure AI tools can read and cite.
 
 **Ongoing Campaign Support**
 Your landing page stays live, accurate, and responsive while campaigns are running, so changes don't slow down momentum or results.
@@ -434,6 +497,9 @@ Ongoing support comes from the team that understands how the system was designed
 
 **Support That Sticks Around**
 We don't just build your website and disappear. Your site stays hosted, maintained, and supported without inflated fees or surprise charges. Updates and changes are handled simply and fairly, so your website continues working as your business grows.
+
+**Visibility That Builds Over Time**
+Search visibility compounds. Each fixed page, answered question and new review adds to the last, so results keep building instead of resetting every month.
 
 **Works With Restaurant Tools**
 Ordering platforms, reservations, delivery services, and maps work smoothly together.
@@ -691,6 +757,9 @@ Projects are typically split into milestone payments. If you need continued host
 **How do we get started?**
 Send a quick message through the contact form. We'll schedule a short call, outline your options, and deliver a clear plan and quote.
 
+**How is a website project priced?**
+Start with a free call and a quote for your pages, content, and features. Projects are typically split into milestone payments. Ongoing hosting, maintenance, and content support are scoped separately so you know what the build covers.
+
 **Is blogging worth it if I'm not posting every week?**
 Yes. Even occasional, well-structured content can support long-term visibility and credibility.
 
@@ -702,6 +771,12 @@ No. Custom applications are built when off-the-shelf tools don't fit how your bu
 
 **What about AI SEO and ChatGPT visibility?**
 We account for AI-driven discovery by keeping content structured, specific, and topically clear. The approach is still the same: strong information architecture, strong pages, and ongoing optimization instead of gimmicks.
+
+**How long does a website project take?**
+Page count, content readiness, integrations, and review rounds shape the schedule. Tell us your target date on the first call so we can outline the work and agree on milestones before the build starts.
+
+**What does a website project include?**
+We plan the pages, shape the messaging, design and build for mobile and desktop, and set up clear contact paths. Forms, booking tools, and other integrations are scoped to your needs. Hosting and ongoing support can be arranged separately.
 
 **What if I already have SEO work done?**
 We can preserve and build on the SEO work that already exists, including page structure, metadata, redirects, and content priorities, whether the project is a redesign or an ongoing campaign.
@@ -751,6 +826,9 @@ Common Questions About Contractor Websites
 
 Expert web services for Contractors .
 
+**Financial Education**
+Websites for financial educators, learning resources, and membership communities.
+
 **Fitness**
 Websites that attract clients, showcase transformations, and turn visitors into loyal members
 
@@ -790,49 +868,49 @@ Selected sites and campaigns built for our clients.
 
 
 **Beyond Strength Fitness**
-A high-energy fitness website designed to attract clients and showcase transformation results.
+Help visitors understand Jon Micu’s personal-training approach. The preview brings custom programs, nutrition coaching, results, pricing, and a get-started path together.
 
-A powerful website built for a fitness professional ready to grow their client base. Clean design, fast load times, and clear calls-to-action make booking sessions effortless on any screen size.
+Help visitors understand Jon Micu’s personal-training approach. The preview brings custom programs, nutrition coaching, results, pricing, and a get-started path together.
 
 **Certified Bag Chasers**
-Modern e-commerce and brand showcase for an urban streetwear and lifestyle clothing line.
+Help learners find the right financial education and community. We organized the book, Discord membership, mentorship, and budgeting tool into clear paths from one website.
 
-We designed a sleek, high-contrast storefront that captures the brand's bold streetwear identity while delivering a seamless shopping experience across all devices.
+Help learners find the right financial education and community. We organized the book, Discord membership, mentorship, and budgeting tool into clear paths from one website.
 
 **Faria's Demolition**
-Industrial-grade site showcasing demolition services, safety standards, and rapid quoting.
+Help homeowners and contractors assess demolition and disposal services. We brought service details, before-and-after projects, and quote requests together in one place.
 
-We paired bold typography with credential highlights to help this demolition contractor build trust with municipal and commercial buyers.
+Help homeowners and contractors assess demolition and disposal services. We brought service details, before-and-after projects, and quote requests together in one place.
 
 **Hymanson Law**
-Professional legal website built to establish trust and drive consultations for a modern law practice.
+Help prospective clients find the right legal service. We organized estate planning, business, real estate, and litigation information with service-area guidance and direct contact options.
 
-A clean, authoritative presence designed to convert visitors into clients — built around credibility, clear service breakdowns, and frictionless contact.
+Help prospective clients find the right legal service. We organized estate planning, business, real estate, and litigation information with service-area guidance and direct contact options.
 
 **John's Pro Roofing**
-A trust-first roofing website built to turn local homeowners into booked estimates.
+Help property owners find roofing and paving services. We built clear paths for commercial roof systems, repairs, maintenance, asphalt work, and residential roofing inquiries.
 
-A conversion-focused roofing site with clear service paths, strong credibility signals, and estimate prompts designed to capture qualified leads from local homeowners.
+Help property owners find roofing and paving services. We built clear paths for commercial roof systems, repairs, maintenance, asphalt work, and residential roofing inquiries.
 
 **Koi Crest Marketing**
-A modern marketing agency website with bold branding and conversion-focused design.
+Help contractors compare marketing services. We organized website, SEO, content, and lead-generation offerings around the trades the agency serves, with a clear consultation path.
 
-A modern marketing agency website with bold branding and conversion-focused design to help attract and convert new clients.
+Help contractors compare marketing services. We organized website, SEO, content, and lead-generation offerings around the trades the agency serves, with a clear consultation path.
 
 **Koi Roofing and Solar**
-High-converting roofing and solar website focused on trust, financing clarity, and regional lead generation.
+Help homeowners compare roofing and solar options. We rebuilt the site around separate service paths, financing information, project examples, and estimate requests.
 
-A full-service contractor website designed to turn visitors into qualified leads with clear service paths, financing-first messaging, and strong credibility signals for homeowners and businesses.
+Help homeowners compare roofing and solar options. We rebuilt the site around separate service paths, financing information, project examples, and estimate requests.
 
 **Pablo's Peak Roofing**
-A conversion-ready roofing website with package breakdowns and financing prompts.
+Help homeowners explore roofing and exterior services. The website preview groups roof repairs and replacements, gutters, siding, solar add-ons, and quote requests into clear sections.
 
-Photo galleries, service tiers, and localized SEO sections help this roofing crew stand out in a competitive market.
+Help homeowners explore roofing and exterior services. The website preview groups roof repairs and replacements, gutters, siding, solar add-ons, and quote requests into clear sections.
 
 **Pronto Junk Removal**
-High-impact marketing site for a full-service hauling crew in New Jersey.
+Help local customers understand the hauling service and get in touch. Our recorded website build brings junk-removal services, coverage information, and contact prompts into one place.
 
-A bold single-page experience that highlights service areas, rapid response scheduling, and social proof for a busy junk removal team.
+Help local customers understand the hauling service and get in touch. Our recorded website build brings junk-removal services, coverage information, and contact prompts into one place.
 
 **Tok Secret Formula**
 Learn the very secrets of TikTok to turn your hobbies and ideas into millions of views across the for you page.
@@ -840,7 +918,9 @@ Learn the very secrets of TikTok to turn your hobbies and ideas into millions of
 Learn the very secrets of TikTok to turn your hobbies and ideas into millions of views across the for you page.
 
 **Universal Chillers**
-High-converting microsite for a nationwide chiller manufacturer with spec highlights and urgent-service CTAs.
+Help facility managers find commercial heating and cooling support. We organized chiller, boiler, and cooling-tower services around installation, repair, maintenance, and quote requests.
+
+Help facility managers find commercial heating and cooling support. We organized chiller, boiler, and cooling-tower services around installation, repair, maintenance, and quote requests.
 
 ### Promos
 
@@ -856,6 +936,44 @@ discount on a website project.
 \`secondaryHref\` is deliberately left unset — the resolver falls back to the
 site's booking CTA (\`contactCtaData.link\`), so the Calendly URL stays in one
 place rather than being duplicated per promo.
+
+### Services
+
+Websites, search and AI visibility, and AI agents for small businesses.
+
+
+**AI**
+AI that answers calls, qualifies leads, and books appointments while you're on the job.
+
+Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar.
+
+These are some of the tools and platforms we use to build and support websites.
+
+What an AI agent handles for you.
+
+Stay Informed. Read Our Latest Insights.
+
+**Visibility**
+Get found on Google, in AI Overviews, and in ChatGPT answers.
+
+Visibility isn't one ranking. It's showing up wherever your customers look, in Google results, the map pack and AI answers, and turning those searches into calls.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Here's what better visibility looks like.
+
+Stay Informed. Read Our Latest Insights.
+
+**Websites**
+Fast, clear websites that turn visitors into calls and booked jobs.
+
+Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
+
+These are some of the tools and platforms we use to build and support websites.
+
+Your website should help with things like this.
+
+Stay Informed. Read Our Latest Insights.
 
 ### By the numbers
 
