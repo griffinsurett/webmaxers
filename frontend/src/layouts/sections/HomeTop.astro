@@ -4,7 +4,7 @@
  * HomeTop — the homepage's entire opening region, self-contained:
  * 3D mark → hero copy → about/testimonials.
  *
- * Goes in CurtainReveal's `top` slot. index.astro renders <HomeTop /> and
+ * Goes in CurtainReveal's `top` slot. LandingPage renders <HomeTop /> and
  * nothing else for this stretch of the page — every layer, every prop and all
  * the layering rules live HERE, not spread across the page file.
  *
@@ -47,18 +47,37 @@ import HeroLogo3D from "@/components/HeroLogo3D/HeroLogo3D.astro";
 import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
 import AboutSection from "@/components/AboutSection/AboutSection.astro";
 import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
-import { contactCtaData, siteData } from "@/content/siteData";
+
+/** The hero copy. The page supplies it (homepage or a service page). */
+export interface HomeTopHero {
+  headline: string;
+  /** Optional second headline line, set on its own line under the first. */
+  headlineLine2?: string;
+  /** Quote card headline. Omit to keep the card's default line. */
+  quote?: string;
+  /** Quote card body text. */
+  quoteBody?: string;
+  ctaText: string;
+  ctaLink: string;
+  ctaExternal?: boolean;
+}
+
+/** The About statement and its two side paragraphs. */
+export interface HomeTopAbout {
+  statement: string;
+  leftText: string;
+  rightText: string;
+}
 
 interface Props {
+  hero: HomeTopHero;
+  about: HomeTopAbout;
   /** Extra classes for the region root. */
   class?: string;
   /** Anchor the hero's scroll-down button targets. */
   scrollTarget?: string;
 }
-const { class: className = "", scrollTarget = "#about" } = Astro.props;
-
-const heroDescription =
-  "Websites in the age of AI. Built for speed, trust, and growth.";
+const { hero, about, class: className = "", scrollTarget = "#about" } = Astro.props;
 ---
 
 <div class:list={["home-top", className]}>
@@ -72,11 +91,13 @@ const heroDescription =
   />
 <div class="flex flex-col gap-15 lg:gap-30">
   <FrontPageHero
-    headline="Launch a website"
-    headlineLine2="that actually works."
-    ctaText={contactCtaData.text}
-    ctaLink={contactCtaData.link}
-    bodyText={heroDescription}
+    headline={hero.headline}
+    headlineLine2={hero.headlineLine2}
+    quote={hero.quote}
+    ctaText={hero.ctaText}
+    ctaLink={hero.ctaLink}
+    ctaExternal={hero.ctaExternal}
+    bodyText={hero.quoteBody}
     scrollTarget={scrollTarget}
   />
 
@@ -85,12 +106,12 @@ const heroDescription =
       The testimonials carousel is revealed over that image via `expand-content`. */}
   <AboutSection
     id="about"
-    statement={`${siteData.title} builds fast, trustworthy websites that help local businesses get found, look credible, and win more work.`}
-    leftText="We design for clarity first, build it right the first time, and keep it fast long after launch."
-    rightText="Our goal is simple: a website that makes your business easier to trust, easier to find, and easier to contact."
+    statement={about.statement}
+    leftText={about.leftText}
+    rightText={about.rightText}
     ctaText="See What We Do"
     {/* Scrolls to the "Why Choose Us?" benefits section further down this page
-        (`id="benefits"`, set in index.astro) rather than leaving for
+        (`id="benefits"`, set in LandingPage.astro) rather than leaving for
         /capabilities — the copy above promises "things like this", and the
         answer is the next section, not another page. `scroll-smooth` on <html>
         makes it glide. */}

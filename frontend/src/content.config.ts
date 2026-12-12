@@ -249,21 +249,22 @@ export const collections = {
       }),
   }),
 
-  // ── industries ────────────────────────────────────────────
-  "industries": defineCollection({
-    loader: GlobLoad("industries"),
-    schema: ({ image }) =>
   // ── services ──────────────────────────────────────────────
   // The published offer: one page per service at a root URL (/websites,
-  // /visibility, /ai). Rendered by ServiceLayout.
+  // /visibility, /ai). ServiceLayout renders each in the homepage layout
+  // (LandingPage): `heading` is the hero headline, `description` the quote
+  // card line, `about` the About section, and the MDX body sits ahead of the
+  // benefits.
   "services": defineCollection({
     loader: GlobLoad("services"),
     schema: ({ image }) =>
       baseSchema({ image }).extend({
-        // Paragraph under the hero heading. `description` stays the short
-        // summary used for cards and search results.
-        heroDescription: z.string().optional(),
-        // The page's main call to action. Without one, the hero uses the
+        about: z.object({
+          statement: z.string(),
+          leftText: z.string(),
+          rightText: z.string(),
+        }),
+        // The hero's main call to action. Without one, the hero uses the
         // site-wide booking CTA (contactCtaData in siteData).
         primaryCta: z
           .object({
@@ -278,6 +279,10 @@ export const collections = {
   }),
 
   // ── technologies ──────────────────────────────────────────
+  // ── industries ────────────────────────────────────────────
+  "industries": defineCollection({
+    loader: GlobLoad("industries"),
+    schema: ({ image }) =>
   "technologies": defineCollection({
     loader: GlobLoad("technologies"),
     schema: ({ image }) =>

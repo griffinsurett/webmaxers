@@ -1,0 +1,239 @@
+---
+// src/layouts/sections/LandingPage.astro
+/**
+ * LandingPage — the homepage's full section run, shared by the homepage and
+ * the service pages (/websites, /visibility, /ai), which use the same layout.
+ *
+ *   curtain 1: HomeTop (hero + About/testimonials) lifts off the projects
+ *   curtain 2: [page content] → benefits → technologies → blog, lifting off
+ *              the closing CTA
+ *
+ * The page supplies the hero and About copy (`hero`, `about`); every other
+ * section is the same everywhere. A default-slot child (a service page's
+ * written sections) renders at the top of the second curtain's panel.
+ *
+ * Render it inside SiteLayout, as the page's only content.
+ */
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop, { type HomeTopHero, type HomeTopAbout } from "@/layouts/sections/HomeTop.astro";
+
+interface Props {
+  hero: HomeTopHero;
+  about: HomeTopAbout;
+}
+
+const { hero, about } = Astro.props;
+---
+
+  {/* The opening stretch of the page — backdrop, 3D mark, hero copy and
+      About/testimonials — is ONE component (HomeTop). It is the curtain's top
+      panel, so the curtain lifts every layer of it together to reveal the
+      work below. Everything that region needs lives in HomeTop, not here. */}
+  <CurtainReveal>
+    {/* The hero's scroll arrow goes to the section directly under it. */}
+    <HomeTop slot="top" scrollTarget="#about" hero={hero} about={about} />
+
+    {/* PROJECTS — the panel the curtain reveals. Benefits, technologies and
+        the blog moved to the next curtain's top panel (below). */}
+    <div slot="bottom" id="work" class="bg-gradient">
+      <ContentRenderer
+        query={byTag("projects", "featured").orderBy(sortByOrder())}
+        variant="FilmstripVariant"
+        title={"Selected work\n& explorations"}
+        collectionUrl="/projects"
+      />
+    </div>
+  </CurtainReveal>
+
+
+
+    {/* FAQs moved to /faq */}
+
+  {/* BENEFITS → TECHNOLOGIES → BLOG, then the CTA. The same curtain as the
+      top of the page: this whole run is ONE top panel, taller than the
+      viewport, so it scrolls in straight behind the filmstrip, scrolls
+      through, pins when the blog's bottom edge reaches the viewport bottom,
+      and lifts off the closing CTA. (A short top panel — the blog alone —
+      left the curtain's lead-in spacer showing as a blank band above it.) */}
+  <CurtainReveal>
+    <div slot="top" class="bg-gradient">
+      {/* Page-specific content (a service page's written sections) goes
+          first in this panel, ahead of the benefits. */}
+      {Astro.slots.has("default") && (
+        <div class="section-rule-t">
+          <slot />
+        </div>
+      )}
+      <div class="section-rule-t">
+        <ContentRenderer
+          query={query("benefits").orderBy(sortByOrder()).limit(8)}
+          variant="BenefitsCardStackVariant"
+          id="benefits"
+          heading="Your website should help with things like this."
+          description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+        />
+      </div>
+      <div class="bottom-content-section">
+        <ContentRenderer
+          query={byTag("technologies", "featured")
+            .orderBy(sortByOrder())
+            .limit(13)}
+          variant="TechnologiesVariant"
+          title="Featured Technologies"
+          description="These are some of the tools and platforms we use to build and support websites."
+        />
+      </div>
+      <!-- BLOG — editorial cards (webmaxers style) under a GWS SectionHeading. -->
+      <ContentRenderer
+        query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+        variant="BlogVariant"
+        {/* Roomier than the variant's default (py-4 / lg:py-12): matches the
+            site's standard section rhythm (outer-section is py-24). */}
+        className="section-rule-t py-16! lg:py-24!"
+        columns="auto"
+        showButtonSection={false}
+        eyebrow="Latest Articles"
+        title="Latest Articles"
+        heading={{
+          before: "Stay Informed. Read Our Latest Insights.",
+        }}
+      />
+    </div>
+    {/* CLOSING CTA — split panel with the spinning mark.
+        (The previous photo version is HomeFounderCtaSectionOld.) */}
+    <HomeCtaSection slot="bottom" />
+  </CurtainReveal>
+<!-- </div> -->
+
+{/*
+  Same-page anchors below the scroll-driven sections.
+
+  A plain `href="#benefits"` lands about 900px short here, and the cause is
+  layout rather than the link: several sections above are pinned/sticky and
+  only resolve their real height as they are scrolled through, so the
+  browser's one-shot jump uses a position that is still growing. Measured —
+  #benefits sits at 12295 from the top of the document, and at 13195 once
+  everything above has settled.
+
+  So: scroll, wait for the position to stop moving, and correct. The loop
+  re-measures each frame and stops once the target has been stable for a few
+  frames or the budget runs out, which also covers images finishing decode.
+
+  Only intercepts in-page hashes; modified clicks and normal links are left
+  to the browser. Delegated, so it survives islands hydrating late.
+*/}
+<script is:inline>
+  (function () {
+    var HEADER_GAP = 16;
+
+    function headerOffset() {
+      var v = getComputedStyle(document.documentElement)
+        .getPropertyValue("--site-header-height");
+      var n = parseFloat(v);
+      return (isNaN(n) ? 88 : n) + HEADER_GAP;
+    }
+
+    function settleTo(el) {
+      var offset = headerOffset();
+      var reduced =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function targetY() {
+        var region = el.closest("[data-about-expand]");
+        var pin = region && region.querySelector("[data-about-expand-pin]");
+        if (pin && !region.classList.contains("is-reduced")) {
+          // The carousel is inside a sticky overlay. Its DOM position is not
+          // the scroll position at which the image has finished expanding.
+          return Math.round(region.getBoundingClientRect().bottom + window.scrollY - pin.clientHeight);
+        }
+        return Math.round(el.getBoundingClientRect().top + window.scrollY - offset);
+      }
+
+      // Smooth-scroll to the current best guess, then WAIT for the page to
+      // stop moving before re-measuring.
+      //
+      // An earlier version re-issued scrollTo() every frame while the smooth
+      // scroll was still animating. Each call restarted the animation, the
+      // measured target never had a chance to settle, and the loop exited on
+      // a false "stable" reading — landing 900px short, on the section above.
+      //
+      // So the two phases are kept separate: animate, wait for scrollY to go
+      // quiet, re-measure, and correct if the target has moved. Repeat a few
+      // times, which is enough for the pinned sections above to resolve.
+      var passes = 0;
+      var MAX_PASSES = 6;
+
+      function go() {
+        var target = Math.max(
+          0,
+          targetY()
+        );
+
+        window.scrollTo({
+          top: target,
+          behavior: reduced ? "auto" : "smooth",
+        });
+
+        // Poll until scrollY has been unchanged for a few frames.
+        var lastY = null;
+        var quiet = 0;
+        var deadline = performance.now() + 1600;
+
+        function waitQuiet() {
+          var y = Math.round(window.scrollY);
+          quiet = y === lastY ? quiet + 1 : 0;
+          lastY = y;
+
+          if (quiet < 5 && performance.now() < deadline) {
+            requestAnimationFrame(waitQuiet);
+            return;
+          }
+
+          // Where does the target sit NOW that everything has settled?
+          var drift = Math.round(
+            targetY() - window.scrollY
+          );
+          passes++;
+          if (Math.abs(drift) > 2 && passes < MAX_PASSES) {
+            go();
+          }
+        }
+
+        requestAnimationFrame(waitQuiet);
+      }
+
+      go();
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+
+      if (a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
+      var url = new URL(a.href, window.location.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+      var hash = url.hash;
+      if (!hash || hash === "#") return;
+
+      var el = null;
+      try {
+        el = document.querySelector(hash);
+      } catch (_) {
+        return; // not a valid selector
+      }
+      if (!el) return;
+
+      e.preventDefault();
+      // Keep the URL honest without triggering the browser's own jump.
+      if (history.replaceState) history.replaceState(null, "", hash);
+      settleTo(el);
+    });
+  })();
+</script>

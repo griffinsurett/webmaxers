@@ -12,9 +12,10 @@ export interface Props {
   headlineLine2?: string;
   ctaText?: string;
   ctaLink?: string;
-  statLabel?: string;
-  statValue?: string;
-  statDescription?: string;
+  /** Open the CTA in a new tab (e.g. an external booking link). */
+  ctaExternal?: boolean;
+  /** Quote card headline. Omit to keep the card's default line. */
+  quote?: string;
   bodyText?: string;
   /** Anchor the scroll indicator jumps to. */
   scrollTarget?: string;
@@ -23,12 +24,11 @@ export interface Props {
 
 const {
   headline = "Built to",
-  headlineLine2 = "grow your business.",
+  headlineLine2,
   ctaText = ctaData.text ?? "Start a project",
   ctaLink = ctaData.link ?? "/contact-us",
-  statLabel = "EST. 2020",
-  statValue = "Web design",
-  statDescription = "Websites, AI products, and systems built for clarity and growth.",
+  ctaExternal = false,
+  quote,
   bodyText,
   scrollTarget = "#under-hero",
   id = "hero",
@@ -67,13 +67,13 @@ const {
         {/* Hero headline. heading-display sets the desktop clamp; on mobile we
             override to a smaller size so it doesn't dominate the viewport. */}
         <h1 class="heading-display text-halo text-[2.85rem]! sm:text-[2.75rem]! md:text-[clamp(2.8rem,6.5vw,6rem)]!">
-          {headline}<br />{headlineLine2}
+          {headline}{headlineLine2 && <><br />{headlineLine2}</>}
         </h1>
 
         {/* No supporting paragraph here — the hero is the headline alone, and
             that line now lives in the quote card (see the bottom row). */}
 
-        <HeroActions ctaText={ctaText} ctaLink={ctaLink} />
+        <HeroActions ctaText={ctaText} ctaLink={ctaLink} ctaExternal={ctaExternal} />
 
         {/* Mobile only: testimonial circles under the CTAs. */}
         <ContentRenderer
@@ -134,7 +134,7 @@ const {
            mobile too (above the scroll arrow, which is order-last there), so
            the stats are no longer desktop-only. -->
       <div class="shrink-0 w-full max-w-[30rem] lg:w-[30rem] lg:justify-self-end flex flex-col gap-6 lg:gap-4">
-        <HeroQuoteCard body={bodyText || statDescription} />
+        <HeroQuoteCard text={quote} body={bodyText} />
         {/* Side by side under the card on lg+, as on Hymanson, spread so the
             second stat ends on the card's right edge (the gap is only the
             minimum). nowrap because the column is only just wide enough —
