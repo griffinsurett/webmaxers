@@ -8,8 +8,8 @@
  *   description  → quote card line
  *   primaryCta   → hero button (falls back to the site-wide booking CTA)
  *   about        → About statement and side paragraphs
- *   MDX body     → written sections at the top of the second curtain panel,
- *                  ahead of the benefits
+ *   MDX body     → the page's middle sections (written copy, benefits,
+ *                  technologies, blog…), each declared with its own props
  *
  * The service is the page's schema subject.
  */
@@ -46,16 +46,6 @@ const headline = typeof data.heading === "string" && data.heading ? data.heading
     }}
     about={data.about}
   >
-    {
-      Content && (
-        <section class="outer-section">
-          <div class="inner-section">
-            <div class="written-rich-text mx-auto max-w-3xl">
-              <Content />
-            </div>
-          </div>
-        </section>
-      )
-    }
+    {Content && <Content />}
   </LandingPage>
 </SiteLayout>

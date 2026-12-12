@@ -16,6 +16,15 @@ order: 1
 icon: "fa6-solid:display"
 ---
 
+import WrittenSection from "@/components/WrittenSection.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
+
+{/* This page's middle sections, top to bottom. Each one is set here with its
+    own props (heading, description, query), so pages can differ freely. */}
+
+<WrittenSection class="section-rule-t">
+
 ## What makes a small-business website generate leads?
 
 It loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built.
@@ -44,3 +53,35 @@ It loads fast on a phone, says clearly what you do and where, shows real proof, 
 4. Build
 5. Launch
 6. Care
+
+</WrittenSection>
+
+<div class="section-rule-t">
+  <ContentRenderer
+    query={query("benefits").orderBy(sortByOrder()).limit(8)}
+    variant="BenefitsCardStackVariant"
+    id="benefits"
+    heading="Your website should help with things like this."
+    description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+  />
+</div>
+
+<div class="bottom-content-section">
+  <ContentRenderer
+    query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+    variant="TechnologiesVariant"
+    title="Featured Technologies"
+    description="These are some of the tools and platforms we use to build and support websites."
+  />
+</div>
+
+<ContentRenderer
+  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+  variant="BlogVariant"
+  className="section-rule-t py-16! lg:py-24!"
+  columns="auto"
+  showButtonSection={false}
+  eyebrow="Latest Articles"
+  title="Latest Articles"
+  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+/>

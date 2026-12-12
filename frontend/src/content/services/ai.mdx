@@ -13,6 +13,15 @@ order: 3
 icon: "fa6-solid:robot"
 ---
 
+import WrittenSection from "@/components/WrittenSection.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
+
+{/* This page's middle sections, top to bottom. Each one is set here with its
+    own props (heading, description, query), so pages can differ freely. */}
+
+<WrittenSection class="section-rule-t">
+
 ## What is an AI agent for a small business?
 
 It's software that answers your phone, texts, and website inquiries in natural conversation, collects the details you need, books appointments on your calendar, and passes anything complex to a real person.
@@ -41,3 +50,35 @@ After-hours intake and a short case summary for your team. No legal advice given
 ## Safe and in your control
 
 Callers are told it's AI. There's a recording notice. You control what it says. It hands off to a human. You decide how data is handled.
+
+</WrittenSection>
+
+<div class="section-rule-t">
+  <ContentRenderer
+    query={query("benefits").orderBy(sortByOrder()).limit(8)}
+    variant="BenefitsCardStackVariant"
+    id="benefits"
+    heading="Your website should help with things like this."
+    description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+  />
+</div>
+
+<div class="bottom-content-section">
+  <ContentRenderer
+    query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+    variant="TechnologiesVariant"
+    title="Featured Technologies"
+    description="These are some of the tools and platforms we use to build and support websites."
+  />
+</div>
+
+<ContentRenderer
+  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+  variant="BlogVariant"
+  className="section-rule-t py-16! lg:py-24!"
+  columns="auto"
+  showButtonSection={false}
+  eyebrow="Latest Articles"
+  title="Latest Articles"
+  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+/>

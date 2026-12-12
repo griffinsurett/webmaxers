@@ -1,9 +1,12 @@
 ---
 // src/pages/index.astro
-// The homepage: LandingPage's section run with the homepage's hero and About
-// copy. The service pages render the same LandingPage with their own copy.
+// The homepage: LandingPage with the homepage's hero and About copy, and its
+// middle sections declared here with their own props. The service pages use
+// the same LandingPage and declare theirs in their MDX bodies.
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import LandingPage from "@/layouts/sections/LandingPage.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 import { contactCtaData, siteData } from "@/content/siteData";
 ---
 
@@ -25,5 +28,33 @@ import { contactCtaData, siteData } from "@/content/siteData";
       leftText: "We design for clarity first, build it right the first time, and keep it fast long after launch.",
       rightText: "Our goal is simple: a website that makes your business easier to trust, easier to find, and easier to contact.",
     }}
-  />
+  >
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={query("benefits").orderBy(sortByOrder()).limit(8)}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="Your website should help with things like this."
+        description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+      />
+    </div>
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </LandingPage>
 </SiteLayout>

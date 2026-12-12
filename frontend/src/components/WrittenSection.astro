@@ -1,0 +1,26 @@
+---
+// src/components/WrittenSection.astro
+/**
+ * WrittenSection — a section of plain written copy (headings, paragraphs,
+ * lists) in the site's prose style, centred at a readable width.
+ *
+ * For markdown written straight into an MDX body alongside section
+ * components. Leave a blank line after the opening tag and before the closing
+ * one so MDX parses the children as markdown.
+ */
+interface Props {
+  id?: string;
+  /** Extra classes for the outer <section>, e.g. a section rule. */
+  class?: string;
+}
+
+const { id, class: className = "" } = Astro.props;
+---
+
+<section id={id} class:list={["outer-section", className]}>
+  <div class="inner-section">
+    <div class="written-rich-text mx-auto max-w-3xl">
+      <slot />
+    </div>
+  </div>
+</section>
