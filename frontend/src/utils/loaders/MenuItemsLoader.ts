@@ -302,7 +302,9 @@ async function processItemMenus(
           menu: menus,
           parent: resolvedParent,
           openInNewTab: menuConfig.openInNewTab ?? false,
-          order: data.order,
+          // An entry's addToMenu `order` places it in the menu; the item's own
+          // `order` (its position within its collection) is the fallback.
+          order: menuConfig.order ?? data.order,
           tags: data.tags,
         },
       });
