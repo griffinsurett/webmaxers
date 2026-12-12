@@ -5,10 +5,11 @@ hasPage: true
 itemsHasPage: true
 indexLayout: "../../layouts/collections/BlogIndexLayout.astro"
 itemsLayout: "../../layouts/collections/BlogLayout.astro"
-# Between FAQs (5) and Contact Us (6) in the main menu.
+# Last item in the main menu's Resources dropdown.
 addToMenu:
   - menu: "main-menu"
-    order: 5.5
+    parent: "resources"
+    order: 4
 seo:
   metaTitle: "Blog | Webmaxxers"
   metaDescription: "Latest articles and updates from our team on web design, development, and performance."

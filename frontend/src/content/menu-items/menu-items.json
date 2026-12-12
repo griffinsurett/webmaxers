@@ -17,7 +17,7 @@
   {
     "id": "resources",
     "title": "Resources",
-    "description": "About us, our projects, and answers to common questions",
+    "description": "About us, our projects, answers to common questions, and articles",
     "icon": "fa6-solid:book-open",
     "order": 2.5,
     "openInNewTab": false,
