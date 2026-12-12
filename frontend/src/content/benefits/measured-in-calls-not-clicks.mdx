@@ -1,0 +1,24 @@
+---
+title: "Measured in Calls, Not Clicks"
+description: "We track Google rankings, map pack position, AI citations across tested prompts, traffic from AI tools and calls, so you can see what the work brings in."
+icon: "fa6-solid:table-list"
+order: 5
+tags: ["visibility"]
+---
+
+import LeadsSpreadsheet from "@/components/AnimatedExamples/LeadsSpreadsheet";
+
+<LeadsSpreadsheet
+  title="Leads by Source"
+  leads={[
+    { name: "Sarah M.", source: "Google", status: "qualified" },
+    { name: "James R.", source: "Maps", status: "booked" },
+    { name: "Maria L.", source: "ChatGPT", status: "new" },
+    { name: "David K.", source: "Google", status: "converted" },
+    { name: "Emma T.", source: "Perplexity", status: "qualified" },
+    { name: "Michael B.", source: "Maps", status: "booked" },
+    { name: "Lisa P.", source: "Google", status: "new" },
+    { name: "Chris W.", source: "ChatGPT", status: "converted" },
+  ]}
+  client:visible
+/>

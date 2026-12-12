@@ -77,7 +77,7 @@ import { contactCtaData, siteData } from "@/content/siteData";
     <div slot="top" class="bg-gradient">
       <div class="section-rule-t">
         <ContentRenderer
-          query={query("benefits").orderBy(sortByOrder()).limit(8)}
+          query={byTag("benefits", "websites").orderBy(sortByOrder())}
           variant="BenefitsCardStackVariant"
           id="benefits"
           heading="Your website should help with things like this."

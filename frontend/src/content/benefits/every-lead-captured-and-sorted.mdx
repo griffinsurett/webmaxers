@@ -1,0 +1,24 @@
+---
+title: "Every Lead Captured and Sorted"
+description: "Every conversation is logged with who reached out, what they need and where it stands, so nothing slips through and follow-up takes minutes."
+icon: "fa6-solid:table-list"
+order: 3
+tags: ["ai"]
+---
+
+import LeadsSpreadsheet from "@/components/AnimatedExamples/LeadsSpreadsheet";
+
+<LeadsSpreadsheet
+  title="AI Agent Leads"
+  leads={[
+    { name: "Sarah M.", source: "Phone", status: "booked" },
+    { name: "James R.", source: "Text", status: "qualified" },
+    { name: "Maria L.", source: "Web chat", status: "booked" },
+    { name: "David K.", source: "Phone", status: "new" },
+    { name: "Emma T.", source: "Phone", status: "booked" },
+    { name: "Michael B.", source: "Text", status: "qualified" },
+    { name: "Lisa P.", source: "Web chat", status: "new" },
+    { name: "Chris W.", source: "Phone", status: "booked" },
+  ]}
+  client:visible
+/>

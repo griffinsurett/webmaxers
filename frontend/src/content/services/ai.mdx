@@ -99,11 +99,11 @@ Callers are told it's AI. There's a recording notice. You control what it says. 
 
     <div class="section-rule-t">
       <ContentRenderer
-        query={query("benefits").orderBy(sortByOrder()).limit(8)}
+        query={byTag("benefits", "ai").orderBy(sortByOrder())}
         variant="BenefitsCardStackVariant"
         id="benefits"
-        heading="Your website should help with things like this."
-        description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+        heading="What an AI agent handles for you."
+        description="Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar."
       />
     </div>
 

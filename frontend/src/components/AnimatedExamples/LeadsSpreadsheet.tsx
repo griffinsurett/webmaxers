@@ -3,11 +3,18 @@ import { useState, useEffect } from "react";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import DecorativeWrapper from "@/integrations/preferences/accessibility/ui/DecorativeWrapper";
 
+export type Lead = { name: string; source: string; status: string };
+
 export interface LeadsSpreadsheetProps {
   className?: string;
+  /** Rows to add, in order. Defaults to a mix of Google, Meta Ad, Direct and
+   *  Referral leads. Status styles: new, qualified, booked, converted. */
+  leads?: Lead[];
+  /** Dashboard title. */
+  title?: string;
 }
 
-const leadData = [
+const defaultLeads: Lead[] = [
   { name: "Sarah M.", source: "Google", status: "qualified" },
   { name: "James R.", source: "Meta Ad", status: "new" },
   { name: "Maria L.", source: "Direct", status: "qualified" },
@@ -18,7 +25,11 @@ const leadData = [
   { name: "Chris W.", source: "Meta Ad", status: "converted" },
 ];
 
-export default function LeadsSpreadsheet({ className = "" }: LeadsSpreadsheetProps) {
+export default function LeadsSpreadsheet({
+  className = "",
+  leads: leadData = defaultLeads,
+  title = "Leads Dashboard",
+}: LeadsSpreadsheetProps) {
   const prefersReducedMotion = useMotionPreference();
   const [visibleRows, setVisibleRows] = useState(0);
   const [totalLeads, setTotalLeads] = useState(0);
@@ -27,7 +38,7 @@ export default function LeadsSpreadsheet({ className = "" }: LeadsSpreadsheetPro
   useEffect(() => {
     if (prefersReducedMotion) {
       setVisibleRows(leadData.length);
-      setTotalLeads(247);
+      setTotalLeads(239 + leadData.length);
       return;
     }
 
@@ -53,12 +64,13 @@ export default function LeadsSpreadsheet({ className = "" }: LeadsSpreadsheetPro
     timers.push(resetTimer);
 
     return () => timers.forEach(t => clearTimeout(t));
-  }, [animationKey, prefersReducedMotion]);
+  }, [animationKey, prefersReducedMotion, leadData]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case "new": return "bg-blue-500/20 text-blue-400";
       case "qualified": return "bg-yellow-500/20 text-yellow-400";
+      case "booked": return "bg-primary/20 text-primary";
       case "converted": return "bg-green-500/20 text-green-400";
       default: return "bg-text/20 text-text/60";
     }
@@ -70,6 +82,13 @@ export default function LeadsSpreadsheet({ className = "" }: LeadsSpreadsheetPro
       case "Meta Ad": return "f";
       case "Direct": return "→";
       case "Referral": return "★";
+      case "Maps": return "⌖";
+      case "ChatGPT":
+      case "Perplexity":
+      case "AI answer": return "✦";
+      case "Phone": return "☎";
+      case "Text": return "✉";
+      case "Web chat": return "◌";
       default: return "•";
     }
   };
@@ -82,7 +101,7 @@ export default function LeadsSpreadsheet({ className = "" }: LeadsSpreadsheetPro
           <svg className="w-4 h-4 text-green-500" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 7h4v4H7V7zm0 6h4v4H7v-4zm6-6h4v4h-4V7zm0 6h4v4h-4v-4z"/>
           </svg>
-          <span className="text-xs font-medium text-text">Leads Dashboard</span>
+          <span className="text-xs font-medium text-text">{title}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />

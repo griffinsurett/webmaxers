@@ -98,7 +98,7 @@ It loads fast on a phone, says clearly what you do and where, shows real proof, 
 
     <div class="section-rule-t">
       <ContentRenderer
-        query={query("benefits").orderBy(sortByOrder()).limit(8)}
+        query={byTag("benefits", "websites").orderBy(sortByOrder())}
         variant="BenefitsCardStackVariant"
         id="benefits"
         heading="Your website should help with things like this."

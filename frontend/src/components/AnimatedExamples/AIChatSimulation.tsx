@@ -7,12 +7,21 @@ import DecorativeWrapper from "@/integrations/preferences/accessibility/ui/Decor
 export interface AIChatSimulationProps {
   /** Additional className */
   className?: string;
+  /** The assistant's message. Defaults to the 24/7 website-assistant line. */
+  message?: string;
+  /** Header name. */
+  title?: string;
+  /** Header status line. */
+  status?: string;
 }
 
-const fullMessage = "Hello there! I'm here to answer customer questions 24/7 — when you're sleeping, not paying attention, or just taking a well-deserved break. Your visitors get instant answers, and you never miss an opportunity.";
+const defaultMessage = "Hello there! I'm here to answer customer questions 24/7 — when you're sleeping, not paying attention, or just taking a well-deserved break. Your visitors get instant answers, and you never miss an opportunity.";
 
 export default function AIChatSimulation({
   className = "",
+  message: fullMessage = defaultMessage,
+  title = "AI Assistant",
+  status = "Always online",
 }: AIChatSimulationProps) {
   const prefersReducedMotion = useMotionPreference();
   // Final state: full message displayed, not typing
@@ -43,7 +52,7 @@ export default function AIChatSimulation({
       }, 4000);
       return () => clearTimeout(resetTimeout);
     }
-  }, [displayedText, prefersReducedMotion]);
+  }, [displayedText, prefersReducedMotion, fullMessage]);
 
   // Blinking cursor - skip for reduced motion
   useEffect(() => {
@@ -63,10 +72,10 @@ export default function AIChatSimulation({
           <Icon icon="lu:bot" size="sm" className="text-white" />
         </div>
         <div className="flex-1">
-          <div className="text-sm font-medium text-text">AI Assistant</div>
+          <div className="text-sm font-medium text-text">{title}</div>
           <div className="flex items-center gap-1.5">
             <div className={`w-2 h-2 rounded-full bg-green-500 ${prefersReducedMotion ? "" : "animate-pulse"}`} />
-            <span className="text-xs text-text/70">Always online</span>
+            <span className="text-xs text-text/70">{status}</span>
           </div>
         </div>
       </div>
