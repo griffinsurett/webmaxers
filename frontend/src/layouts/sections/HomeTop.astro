@@ -111,10 +111,11 @@ const {
     scrollTarget={scrollTarget}
   />
 
-  {/* SERVICES — transparent section, so the pinned 3D mark keeps spinning
-      behind the translucent cards. `z-1` keeps the
-      cards above the mark; the blur keeps their text readable over it. The mark's break range is measured from
-      About's own position, so it moves down with this section automatically. */}
+  {/* SERVICES — full-width row of solid cards, no heading. The section itself
+      is transparent, so the pinned 3D mark spins behind it and shows between
+      and around the cards; `z-1` keeps the cards above the mark. The mark's
+      break range is measured from About's own position, so it moves down with
+      this section automatically. */}
   {showServices && (
     <ContentRenderer
       id="home-services"
@@ -122,8 +123,10 @@ const {
       variant="CardVariant"
       columns={3}
       showButtonSection={false}
-      className="outer-section z-1"
-      card={{ innerClassName: "backdrop-blur-md" }}
+      showHeadingSection={false}
+      className="relative z-1 py-24"
+      contentClassName=""
+      card={{ innerClassName: "!bg-bg2", stretchToFill: true }}
     />
   )}
 
