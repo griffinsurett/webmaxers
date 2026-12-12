@@ -1,10 +1,9 @@
 ---
 // src/layouts/sections/HomeCtaSection.astro
-/** Closing CTA: hero-style copy and actions over the hero starfield. */
+/** Closing CTA: hero-style copy and actions beside the spinning 3D mark. */
 import Eyebrow from "@/components/Eyebrow";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import HeroActions from "@/components/HeroActions.astro";
-import HeroBackdrop from "@/components/HeroBackdrop/HeroBackdrop.astro";
 import HeroLogo3D from "@/components/HeroLogo3D/HeroLogo3D.astro";
 import { query, sortByOrder } from "@/utils/query";
 import { contactCtaData } from "@/content/siteData";
@@ -33,7 +32,6 @@ const {
 ---
 
 <section id={id} class="home-cta section-rule-t section-container">
-  <HeroBackdrop class="home-cta__background" />
   <div class="home-cta__mark" aria-hidden="true">
     <HeroLogo3D variant="spin" class="absolute inset-0" />
   </div>
@@ -102,11 +100,6 @@ const {
     align-items: center;
     justify-content: space-between;
     gap: 3rem;
-  }
-  :global(.home-cta__background) {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
   }
   @media (max-width: 767px) {
     .home-cta { min-height: auto; padding-block: 4rem 3rem; }

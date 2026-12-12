@@ -20,7 +20,6 @@ import Eyebrow from "@/components/Eyebrow";
 import Logo from "@/components/Logo/Logo.astro";
 import { Image } from "astro:assets";
 import footerImage from "@/assets/meoncomp.png";
-import HeroBackdrop from "@/components/HeroBackdrop/HeroBackdrop.astro";
 import RevealStack from "@/components/StickyStack/RevealStack.astro";
 
 const eyebrow = "Let's build work that inspires.";
@@ -170,7 +169,6 @@ const legalColClass = [
       it is the correct partner for a purely decorative lockup. The header's
       logo link is the real, focusable one — this is its oversized echo. */}
   <div slot="base" class="footer-wordmark" aria-hidden="true" inert>
-    <HeroBackdrop class="footer-stars" />
     {/* The same <Logo> lockup the header uses — mark plus the wordmark text
         the component already renders from
         siteData. Only the scale differs: the mark box comes from
@@ -210,7 +208,7 @@ const legalColClass = [
   /* The reveal mechanic (clip/sticky/stacking) lives in <RevealStack>. Here we
      only style the footer's own content + wordmark lockup. */
 
-  /* The upper photo panel reveals the starfield wordmark beneath it. */
+  /* The upper photo panel reveals the wordmark beneath it. */
   footer {
     background-color: var(--color-bg);
   }
@@ -220,8 +218,7 @@ const legalColClass = [
     position: relative;
     isolation: isolate;
   }
-  :global(.footer-photo),
-  :global(.footer-stars) {
+  :global(.footer-photo) {
     position: absolute;
     inset: 0;
     z-index: -1;

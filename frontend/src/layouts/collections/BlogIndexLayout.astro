@@ -11,7 +11,7 @@
  * - If no MDX Content → Renders default grid
  */
 import type { CollectionKey } from "astro:content";
-import CollectionIndexBackdrop from "./CollectionIndexBackdrop.astro";
+import CollectionIndexContent from "./CollectionIndexContent.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import { query, sortByDate } from "@/utils/query";
@@ -38,7 +38,7 @@ const {
 ---
 
 <SiteLayout {...seoProps}>
-  <CollectionIndexBackdrop>
+  <CollectionIndexContent>
     {/* No hero on the index: the article grid's own heading is the page h1. */}
     {/* Content - Either custom MDX or default grid */}
     <div>
@@ -65,5 +65,5 @@ const {
     </div>
 
      <DoubleCard />
-  </CollectionIndexBackdrop>
+  </CollectionIndexContent>
 </SiteLayout>

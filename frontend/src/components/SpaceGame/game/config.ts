@@ -112,8 +112,8 @@ export function createConfig(
     // NOTE on device pixel ratio: Phaser 3 has no `resolution` config key (it
     // was removed during v3 development). The Scale manager's FIT mode already
     // renders at the fixed 1280x720 backing size above and CSS-scales it, which
-    // caps the real cost regardless of DPR — the same effect StarfieldCanvas
-    // gets on the host by clamping DPR to 2.
+    // caps the real cost regardless of DPR — the same effect the loader and
+    // popup star fields get by clamping DPR to 2.
 
     physics: {
       default: "arcade",
