@@ -5,10 +5,12 @@
 
 import FilmstripCardMedia from "@/components/LoopComponents/FilmstripCardMedia.astro";
 import Button from "@/components/Button/Button";
+import ProjectSummary from "@/components/LoopComponents/Portfolio/ProjectSummary.astro";
 
 export interface Props {
   title: string;
   description?: string;
+  clientFeedback?: { summary: string; attribution: string };
   url?: string;
   featuredVideo?: string;
   fullSiteImage?: unknown;
@@ -24,6 +26,7 @@ export interface Props {
 const {
   title,
   description,
+  clientFeedback,
   url,
   featuredVideo,
   fullSiteImage,
@@ -77,11 +80,7 @@ const externalLabel = link?.label ?? "Visit";
     )}
   </div>
 
-  {/* Project description hidden for now.
-  {description && (
-    <p class="fs-card__desc">{description}</p>
-  )}
-  */}
+  <ProjectSummary description={description} clientFeedback={clientFeedback} />
 
 </article>
 
@@ -150,11 +149,9 @@ const externalLabel = link?.label ?? "Visit";
     text-overflow: ellipsis;
   }
 
-  .fs-card__desc {
-    font-size: clamp(0.7rem, 0.95vw, 0.8rem);
-    color: var(--fs-muted-col, rgba(212, 207, 200, 0.45));
-    line-height: 1.5;
-    max-width: 42ch;
-    margin: 0;
+  @media (min-width: 768px) {
+    .fs-card__media {
+      max-height: 45vh;
+    }
   }
 </style>

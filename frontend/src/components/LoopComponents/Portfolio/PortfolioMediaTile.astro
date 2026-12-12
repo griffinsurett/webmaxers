@@ -2,6 +2,7 @@
 import HoverScrollImage from "@/components/LoopComponents/Portfolio/HoverScrollImage";
 import HoverPlayVideo from "@/components/Video/HoverPlayVideo/HoverPlayVideo.astro";
 import Button from "@/components/Button/Button";
+import ProjectSummary from "./ProjectSummary.astro";
 import {
   generateResponsiveCroppedImage,
   generateResponsiveImage,
@@ -154,6 +155,7 @@ const fullImage = imageMetadata
           <h3 class="text-xl font-semibold leading-tight text-heading sm:text-2xl">
             {title}
           </h3>
+          <ProjectSummary description={entry.description} clientFeedback={entry.clientFeedback} />
 
           {
             metadataLink ? (

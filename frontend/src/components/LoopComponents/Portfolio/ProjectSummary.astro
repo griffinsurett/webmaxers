@@ -1,0 +1,16 @@
+---
+interface Props {
+  description?: string;
+  clientFeedback?: { summary: string; attribution: string };
+}
+const { description, clientFeedback } = Astro.props;
+---
+<div class="space-y-3 text-sm leading-relaxed text-text">
+  {description && <p>{description}</p>}
+  {clientFeedback && (
+    <div class="border-l border-accent/50 pl-3">
+      <p><span class="font-semibold text-heading">Client feedback: </span>{clientFeedback.summary}</p>
+      <p class="mt-1 text-xs text-text/80">{clientFeedback.attribution}</p>
+    </div>
+  )}
+</div>

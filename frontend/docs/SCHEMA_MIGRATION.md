@@ -160,3 +160,52 @@ Authenticated checks on the production alias and exact deployment matched the
 release build. Schema.org sampled markup had zero errors/warnings; all built
 breadcrumb destinations and UI trails passed. See
 [breadcrumb validation](schema-validation/breadcrumbs-2026-09-29.json).
+
+## Homepage and portfolio content audit — 2026-10-15
+
+Local changes, not a deployment record. Hero copy now explains local-business
+visibility, credibility and enquiries. Three FAQ entries (scope, timeline,
+pricing) cover project contents, scheduling factors and custom quotes; no
+unconfirmed price or turnaround is published. All four speed-comparison labels use Webmaxxers Average.
+
+Portfolio sources checked:
+
+- https://certifiedbagchasers.com — financial education, book, Discord community,
+  mentorship and budgeting resources. Corrected Authors/streetwear classification
+  to Financial Education.
+- https://fariasdemolition.com — demolition, junk removal, estate cleanouts,
+  before/after examples and quote paths.
+- https://koicrest.com — marketing for contractors, websites/SEO, social content
+  and lead generation.
+- https://koiroofingandsolar.com — roofing, solar, financing and project examples.
+- https://universalchillers.net — commercial/industrial HVAC installation,
+  service and maintenance; removed the unsupported manufacturer description.
+- Hymanson Law and John's Pro Roofing custom domains could not be fetched by the
+  web tool. Approved authenticated production-alias checks succeeded at
+  https://hymanson-law.vercel.app/ and https://johns-pro-roofing.vercel.app/.
+  Hymanson covers estate, business, real-estate and litigation services. John's
+  emphasizes commercial roofing and paving, with residential work secondary.
+  Authenticated responses do not prove anonymous domain availability.
+- https://prontojunkremoval.com redirects to a parking lander. Kept its portfolio
+  entry as a recorded build without adding a live link.
+- Beyond Strength Fitness and Pablo's Peak have no configured public URL.
+  Descriptions were checked against stored preview images and explicitly describe
+  those previews. No current live-site claim is made. The draft Tok project has
+  no outbound URL and remains unpublished.
+
+Project summaries state the website goal and delivered features. Four entries
+show attributed summaries of existing client testimonials under Client feedback;
+these are qualitative client reports, not independently measured conversion or
+revenue results. Existing videos and screenshots were not recaptured.
+
+Open owner inputs: the owner supplied years 2022–2026 for the $1M figure but has
+not defined whether it measures total business revenue or website-attributed
+revenue, supplied supporting records, or clarified the 2026 period. The statistic
+is retained as draft until clarified. Numeric starting price and typical delivery
+range also remain unconfirmed; the pricing FAQ uses custom-quote wording meanwhile.
+
+Validation: production builds and whitespace checks passed. Hero was visually
+checked in Chrome; planning-card content appeared correctly in the accessibility
+tree. Concurrent Chrome use interrupted further visual checks, so full filmstrip
+and mobile visual verification remain pending. The filmstrip media is capped on
+desktop and project panels can scroll vertically to accommodate expanded copy.
