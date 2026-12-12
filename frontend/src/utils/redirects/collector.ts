@@ -40,8 +40,16 @@ export function collectCollectionRedirects(
   const redirects: RedirectEntry[] = [];
   const meta = collection.meta;
 
-  // Only process if collection has a page
+  // No index page: optionally send /{collection} somewhere else (indexRedirect).
   if (meta.hasPage === false) {
+    if (typeof meta.indexRedirect === 'string' && meta.indexRedirect) {
+      redirects.push({
+        from: normalizePath(`/${collectionName}`),
+        to: normalizePath(meta.indexRedirect),
+        source: `${collectionName}/_meta.mdx (indexRedirect)`,
+        type: 'collection',
+      });
+    }
     return redirects;
   }
   

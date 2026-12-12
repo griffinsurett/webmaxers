@@ -1,0 +1,58 @@
+---
+// src/layouts/collections/ServiceLayout.astro
+/**
+ * ServiceLayout — item page for one service (/websites, /visibility, /ai).
+ *
+ * Hero: the entry's heading and heroDescription, its primaryCta (or the
+ * site-wide booking CTA when it has none) and the happy-clients counter.
+ * Body: the MDX content in the site's written-rich-text style.
+ *
+ * Breadcrumbs go Home → service: the services collection has no index page
+ * (/services redirects home), so there is no middle crumb to link to.
+ *
+ * The service is the page's schema subject.
+ */
+import Schema from "@/components/Schema/Schema.astro";
+import { resolveSubject } from "@/utils/schema/resolve";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import BreadcrumbHeroCenter from "@/layouts/heroes/BreadcrumbHeroCenter.astro";
+import { contactCtaData } from "@/content/siteData";
+import type { CollectionLayoutProps } from "./types";
+
+export const schemaKind = "service";
+
+const { entry, Content, seoProps = {} } = Astro.props as CollectionLayoutProps;
+
+const data = entry?.data ?? {};
+const subject = await resolveSubject(Astro, { kind: schemaKind, entry, seo: seoProps.seo });
+
+const primaryCTA = data.primaryCta ?? {
+  text: contactCtaData.text,
+  link: contactCtaData.link,
+};
+---
+
+<SiteLayout {...seoProps}>
+  <Schema node={subject} />
+
+  <BreadcrumbHeroCenter
+    title={data.title}
+    heading={data.heading ?? data.title}
+    description={data.heroDescription ?? data.description}
+    primaryCTA={primaryCTA}
+    breadcrumbs={[{ label: "Home", url: "/" }, { label: data.title }]}
+    minHeight="80vh"
+  />
+
+  {
+    Content && (
+      <section class="outer-section section-rule-t">
+        <div class="inner-section">
+          <div class="written-rich-text mx-auto max-w-3xl">
+            <Content />
+          </div>
+        </div>
+      </section>
+    )
+  }
+</SiteLayout>

@@ -253,6 +253,27 @@ export const collections = {
   "industries": defineCollection({
     loader: GlobLoad("industries"),
     schema: ({ image }) =>
+  // ── services ──────────────────────────────────────────────
+  // The published offer: one page per service at a root URL (/websites,
+  // /visibility, /ai). Rendered by ServiceLayout.
+  "services": defineCollection({
+    loader: GlobLoad("services"),
+    schema: ({ image }) =>
+      baseSchema({ image }).extend({
+        // Paragraph under the hero heading. `description` stays the short
+        // summary used for cards and search results.
+        heroDescription: z.string().optional(),
+        // The page's main call to action. Without one, the hero uses the
+        // site-wide booking CTA (contactCtaData in siteData).
+        primaryCta: z
+          .object({
+            text: z.string(),
+            link: z.string(),
+          })
+          .optional(),
+      }),
+  }),
+
       baseSchema({ image }),
   }),
 

@@ -445,6 +445,9 @@ export const metaSchema = ({ image }: { image: Function }) =>
     description: z.string().optional(),
     heading: headingSchema.optional(),
     hasPage: z.boolean().default(true),
+    // With hasPage: false, send visitors of /{collection} to this path instead
+    // of a 404 (e.g. "/" when the items live at root URLs).
+    indexRedirect: z.string().optional(),
     featuredImage: imageInputSchema({ image }).optional(),
     seo: seoSchema({ image }),
     addToMenu: z.array(AddToMenuFields({ image })).optional(),
