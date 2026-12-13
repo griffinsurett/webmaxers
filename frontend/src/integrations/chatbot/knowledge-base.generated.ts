@@ -315,90 +315,6 @@ URL: https://webmaxxers.com/game
 
 ---
 
-### Authors
-URL: https://webmaxxers.com/industries/authors
-> Websites for authors, coaches, speakers, and thought leaders that build an email list and sell books, courses, and sessions.
-
-Your website should keep working between launches. It should present you as the authority in your space, help new readers find you through search, and turn interest into subscribers and sales.
-
-These are some of the tools and platforms we use to build and support websites.
-
-Your author website should help with things like this.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
-### Contractors
-URL: https://webmaxxers.com/industries/contractors
-> Websites for roofers, remodelers, demolition crews, and other trades that turn local searches into estimate requests.
-
-Your website should keep the phone ringing while you're on a job. It should make you look established the moment someone lands on it, show up when people search for your trade nearby, and make the estimate request easy. Every contractor site we build is designed around those outcomes.
-
-These are some of the tools and platforms we use to build and support websites.
-
-A contractor website should help with things like this.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
-### Financial Education
-URL: https://webmaxxers.com/industries/financial-education
-> Websites for financial educators, course creators, and membership communities that organize books, courses, and memberships into clear paths.
-
-Your website should make it easy to trust you and easy to take the next step. It should explain your programs clearly, show up when people search for what you teach, and guide new visitors from a free resource to the offer that fits them.
-
-These are some of the tools and platforms we use to build and support websites.
-
-Your education website should help with things like this.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
-### Fitness
-URL: https://webmaxxers.com/industries/fitness
-> Websites for personal trainers, coaches, and gyms that make it easy to see your results and book a session.
-
-Your website should fill your schedule while you're coaching. It should show real results, appear when people nearby search for a trainer or gym, and make booking the first session simple.
-
-These are some of the tools and platforms we use to build and support websites.
-
-Your fitness website should help with things like this.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
-### Marketing Agencies
-URL: https://webmaxxers.com/industries/marketing-agencies
-> White-label design and development for marketing agencies that want to take on more website work without hiring.
-
-The sites we deliver under your brand should make your agency look good long after launch. They load fast, rank well, and turn your clients' visitors into enquiries, which makes renewals and referrals easier for you.
-
-These are some of the tools and platforms we use to build and support websites.
-
-What every site we build for your clients includes.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
-### Professional Services
-URL: https://webmaxxers.com/industries/professional-services
-> Websites for law firms, accountants, consultants, and advisors that make it easy to choose you and book a consultation.
-
-A professional-services website should do the first part of the consultation for you. It should show your expertise clearly, rank for the questions clients ask, and make the next step feel easy. Every firm website we build is designed around those outcomes.
-
-These are some of the tools and platforms we use to build and support websites.
-
-Your firm's website should help with things like this.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
 ### Law Firms
 URL: https://webmaxxers.com/law-firms
 > Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
@@ -742,6 +658,44 @@ New sites usually take time to be indexed after launch. We handle the technical 
 
 **Will my website be mobile-friendly?**
 Yes. Every site is optimized for mobile and every other screen size too, including tablets, desktops, and phone landscape layouts, so people can read, navigate, and take action without fighting the layout.
+
+### Industries
+
+Website work shaped around the needs of your industry.
+
+
+**Accountants & CPAs**
+Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team.
+
+Better-fit clients, easier intake, and a site your team can keep accurate.
+
+These are some of the tools and platforms we use to build and support websites.
+
+How we help accounting firms grow.
+
+Stay Informed. Read Our Latest Insights.
+
+**Law Firms**
+Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
+
+More of the right cases, smoother intake, and a site your staff can keep current.
+
+These are some of the tools and platforms we use to build and support websites.
+
+How we help law firms grow.
+
+Stay Informed. Read Our Latest Insights.
+
+**Roofing**
+Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job.
+
+More booked inspections, fewer missed calls, and a site your crew can keep current.
+
+These are some of the tools and platforms we use to build and support websites.
+
+How we help roofers grow.
+
+Stay Informed. Read Our Latest Insights.
 
 ### Projects
 

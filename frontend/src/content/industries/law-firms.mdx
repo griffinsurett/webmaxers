@@ -20,7 +20,7 @@ import AboutSection from "@/components/AboutSection/AboutSection.astro";
 import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
-import { query, sortByOrder, sortByDate, byTag, relatedThenTagged } from "@/utils/query";
+import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 import { contactCtaData } from "@/content/siteData";
 
 {/* The homepage's template with this industry's own copy: hero, the
@@ -55,9 +55,9 @@ import { contactCtaData } from "@/content/siteData";
 
   <div slot="bottom" id="work" class="bg-gradient">
     <ContentRenderer
-      query={relatedThenTagged("projects", "industry", "professional-services", "featured")}
+      query={byTag("projects", "featured").orderBy(sortByOrder())}
       variant="FilmstripVariant"
-      title={"Work for law firms\n& professional services"}
+      title={"Selected work\n& explorations"}
       collectionUrl="/projects"
     />
   </div>
