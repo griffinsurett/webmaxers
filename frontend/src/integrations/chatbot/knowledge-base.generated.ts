@@ -40,9 +40,23 @@ Summary index: https://webmaxxers.com/llms.txt
 
 ---
 
-### Fast, Secure Websites Built to Grow Your Business
+### Grow Your Business and Make the Work Easier
 URL: https://webmaxxers.com/
 > Every great business deserves a powerful online presence. We create websites that do more than just exist — they load instantly, showcase your brand, engage visitors, and grow alongside your business. We don’t just design your site — we make it lightning-fast, manage it, and protect it for the long term.
+
+---
+
+### Accountants & CPAs
+URL: https://webmaxxers.com/accountants
+> Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team.
+
+Better-fit clients, easier intake, and a site your team can keep accurate.
+
+These are some of the tools and platforms we use to build and support websites.
+
+How we help accounting firms grow.
+
+Stay Informed. Read Our Latest Insights.
 
 ---
 
@@ -385,9 +399,37 @@ Stay Informed. Read Our Latest Insights.
 
 ---
 
+### Law Firms
+URL: https://webmaxxers.com/law-firms
+> Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
+
+More of the right cases, smoother intake, and a site your staff can keep current.
+
+These are some of the tools and platforms we use to build and support websites.
+
+How we help law firms grow.
+
+Stay Informed. Read Our Latest Insights.
+
+---
+
 ### Projects
 URL: https://webmaxxers.com/projects
 > Selected sites and campaigns built for our clients.
+
+---
+
+### Roofing
+URL: https://webmaxxers.com/roofing
+> Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job.
+
+More booked inspections, fewer missed calls, and a site your crew can keep current.
+
+These are some of the tools and platforms we use to build and support websites.
+
+How we help roofers grow.
+
+Stay Informed. Read Our Latest Insights.
 
 ---
 
@@ -532,6 +574,15 @@ For local searches, the map listings get the calls. A complete Google Business P
 **Future-Ready & AI-Prepared**
 Your website is ready to support modern tools, automation, and AI-driven experiences when they make sense for your business — without disrupting what already works.
 
+**Get Booked**
+AI that answers inquiries and books appointments while you're busy.
+
+**Get Chosen**
+A fast, clear website that builds trust and makes calling or booking the obvious next step.
+
+**Get Found**
+Show up when people search Google or ask AI tools who to hire.
+
 **Instant Answers, Day or Night**
 Customers don't wait. Texts and website messages get a natural, immediate reply that collects what you need, instead of sitting until you can get back to them.
 
@@ -569,6 +620,9 @@ Your customers are searching for exactly what you offer. Built-in SEO foundation
 
 **Simple, Ongoing Site Care**
 Hosting and updates keep the site running smoothly so your portfolio stays current without frequent rebuilds.
+
+**Stay in Control**
+A site your team can update easily and that works with the tools you already use.
 
 **Stays Reliable as Sales Increase**
 The site remains stable as traffic, products, and orders grow.

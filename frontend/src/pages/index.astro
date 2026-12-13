@@ -16,18 +16,19 @@ import { contactCtaData, siteData } from "@/content/siteData";
 ---
 
 <SiteLayout
-  title="Fast, Secure Websites Built to Grow Your Business"
+  title="Grow Your Business and Make the Work Easier"
   description={siteData.description}
 >
   {/* CURTAIN 1 — hero → services → About lift off the projects. */}
   <CurtainReveal>
     <HomeTop slot="top">
       <FrontPageHero
-        headline="Launch a website"
-        headlineLine2="that actually works."
-        bodyText="Websites in the age of AI. Built for speed, trust, and growth."
-        ctaText={contactCtaData.text}
+        headline="Grow your business"
+        headlineLine2="and make the work easier."
+        bodyText="More of the right customers finding you and booking you — plus a website your team and AI tools can actually use and update without the usual headaches."
+        ctaText="Get a free growth review"
         ctaLink={contactCtaData.link}
+        ctaExternal={contactCtaData.external}
         scrollTarget="#about"
       />
 
@@ -47,9 +48,9 @@ import { contactCtaData, siteData } from "@/content/siteData";
 
       <AboutSection
         id="about"
-        statement={`${siteData.title} builds fast, trustworthy websites that help local businesses get found, look credible, and win more work.`}
-        leftText="We design for clarity first, build it right the first time, and keep it fast long after launch."
-        rightText="Our goal is simple: a website that makes your business easier to trust, easier to find, and easier to contact."
+        statement="Most local businesses leave money on the table online. Customers can't find them, the site doesn't convert, or calls go unanswered. At the same time, the website is often hard for the team to update, so things go stale."
+        leftText="We fix both. Better visibility and a clearer site bring in more of the right work."
+        rightText="Opening the site to your team (and the AI tools you already use) makes it easier to keep everything current without constant back-and-forth."
         ctaText="See What We Do"
         ctaLink="#benefits"
         showStats
@@ -70,7 +71,8 @@ import { contactCtaData, siteData } from "@/content/siteData";
     </div>
   </CurtainReveal>
 
-  {/* CURTAIN 2 — benefits → technologies → blog lift off the closing CTA.
+  {/* CURTAIN 2 — planning → outcomes → who we help → technologies → blog
+      lift off the closing CTA.
       Keep this panel taller than the viewport, or the curtain's lead-in
       spacer shows as a blank band above it. */}
   <CurtainReveal>
@@ -90,13 +92,24 @@ import { contactCtaData, siteData } from "@/content/siteData";
       />
       <div class="section-rule-t">
         <ContentRenderer
-          query={byTag("benefits", "websites").orderBy(sortByOrder())}
+          query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
           variant="BenefitsCardStackVariant"
           id="benefits"
-          heading="Your website should help with things like this."
-          description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
+          heading="What changes for your business."
+          description="More of the right work coming in, and less busywork keeping everything current."
         />
       </div>
+      <ContentRenderer
+        query={byTag("industries", "who-we-help").orderBy(sortByOrder())}
+        variant="CardVariant"
+        id="who-we-help"
+        title="Who we help"
+        heading="Built for businesses like yours."
+        description="See what growth looks like in your industry."
+        columns={3}
+        showButtonSection={false}
+        className="section-rule-t"
+      />
       <div class="bottom-content-section">
         <ContentRenderer
           query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
@@ -117,7 +130,11 @@ import { contactCtaData, siteData } from "@/content/siteData";
       />
     </div>
 
-    <HomeCtaSection slot="bottom" />
+    <HomeCtaSection
+      slot="bottom"
+      heading="Ready to grow the business and make the day-to-day easier?"
+      ctaText="Get a free growth review"
+    />
   </CurtainReveal>
 
   <AnchorScrollSettle />

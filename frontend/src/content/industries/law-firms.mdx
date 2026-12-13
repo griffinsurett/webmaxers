@@ -1,0 +1,102 @@
+---
+title: "Law Firms"
+description: "Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team."
+heading: "Bring in more of the right cases with less friction."
+order: 10
+icon: "fa6-solid:scale-balanced"
+# Served at /law-firms rather than /industries/law-firms.
+rootPath: true
+# Linked from the homepage's "Who we help" section.
+tags: ["who-we-help"]
+schema:
+  name: "Websites for Law Firms"
+  serviceType: "Websites, local visibility and AI agents"
+---
+
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import { query, sortByOrder, sortByDate, byTag, relatedThenTagged } from "@/utils/query";
+import { contactCtaData } from "@/content/siteData";
+
+{/* The homepage's template with this industry's own copy: hero, the
+    problem, how it helps (outcomes), then the closing CTA. */}
+
+{/* CURTAIN 1 — hero → the problem lift off the projects. */}
+<CurtainReveal>
+  <HomeTop slot="top">
+    <FrontPageHero
+      headline="Bring in more of the right cases with less friction."
+      bodyText="Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team."
+      ctaText="Get a free growth review"
+      ctaLink={contactCtaData.link}
+      ctaExternal={contactCtaData.external}
+      scrollTarget="#about"
+    />
+
+    <AboutSection
+      id="about"
+      statement="Potential clients often search or ask AI when something happens."
+      leftText="If they can't find you, or the path to contact you is unclear, they move on."
+      rightText="A stronger web presence helps the right people reach you, and opening the site to your team (plus optional AI intake) reduces the back-and-forth so staff can focus on the work that matters."
+      ctaText="See How It Helps"
+      ctaLink="#benefits"
+      showStats
+    >
+      <div slot="expand-content" class="w-full">
+        <TestimonialCarousel id="testimonials-law-firms" />
+      </div>
+    </AboutSection>
+  </HomeTop>
+
+  <div slot="bottom" id="work" class="bg-gradient">
+    <ContentRenderer
+      query={relatedThenTagged("projects", "industry", "professional-services", "featured")}
+      variant="FilmstripVariant"
+      title={"Work for law firms\n& professional services"}
+      collectionUrl="/projects"
+    />
+  </div>
+</CurtainReveal>
+
+{/* CURTAIN 2 — outcomes → technologies → blog lift off the closing CTA.
+    Keep this panel taller than the viewport. */}
+<CurtainReveal>
+  <div slot="top" class="bg-gradient">
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="How we help law firms grow."
+        description="More of the right cases, smoother intake, and a site your staff can keep current."
+      />
+    </div>
+
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
+
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </div>
+
+  <HomeCtaSection slot="bottom" ctaText="Get a free growth review" />
+</CurtainReveal>

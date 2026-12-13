@@ -1,0 +1,102 @@
+---
+title: "Roofing"
+description: "Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job."
+heading: "Grow your roofing business and stop losing jobs to missed calls."
+order: 8
+icon: "fa6-solid:house-chimney"
+# Served at /roofing rather than /industries/roofing.
+rootPath: true
+# Linked from the homepage's "Who we help" section.
+tags: ["who-we-help"]
+schema:
+  name: "Websites for Roofing Companies"
+  serviceType: "Websites, local visibility and AI agents"
+---
+
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import HomeTop from "@/layouts/sections/HomeTop.astro";
+import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
+import AboutSection from "@/components/AboutSection/AboutSection.astro";
+import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
+import { query, sortByOrder, sortByDate, byTag, relatedThenTagged } from "@/utils/query";
+import { contactCtaData } from "@/content/siteData";
+
+{/* The homepage's template with this industry's own copy: hero, the
+    problem, how it helps (outcomes), then the closing CTA. */}
+
+{/* CURTAIN 1 — hero → the problem lift off the projects. */}
+<CurtainReveal>
+  <HomeTop slot="top">
+    <FrontPageHero
+      headline="Grow your roofing business and stop losing jobs to missed calls."
+      bodyText="Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job."
+      ctaText="Get a free roofing growth review"
+      ctaLink={contactCtaData.link}
+      ctaExternal={contactCtaData.external}
+      scrollTarget="#about"
+    />
+
+    <AboutSection
+      id="about"
+      statement="Roofers lose work every week to missed calls, weak or outdated websites, and not showing up when people search or ask AI."
+      leftText="Storms create surges. The phone rings while the crew is already on a roof."
+      rightText="A stronger web presence turns those moments into booked work, and opening the site to your team makes it easier to keep information current without extra hassle."
+      ctaText="See How It Helps"
+      ctaLink="#benefits"
+      showStats
+    >
+      <div slot="expand-content" class="w-full">
+        <TestimonialCarousel id="testimonials-roofing" />
+      </div>
+    </AboutSection>
+  </HomeTop>
+
+  <div slot="bottom" id="work" class="bg-gradient">
+    <ContentRenderer
+      query={relatedThenTagged("projects", "industry", "contractors", "featured")}
+      variant="FilmstripVariant"
+      title={"Work for roofers\n& contractors"}
+      collectionUrl="/projects"
+    />
+  </div>
+</CurtainReveal>
+
+{/* CURTAIN 2 — outcomes → technologies → blog lift off the closing CTA.
+    Keep this panel taller than the viewport. */}
+<CurtainReveal>
+  <div slot="top" class="bg-gradient">
+    <div class="section-rule-t">
+      <ContentRenderer
+        query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        heading="How we help roofers grow."
+        description="More booked inspections, fewer missed calls, and a site your crew can keep current."
+      />
+    </div>
+
+    <div class="bottom-content-section">
+      <ContentRenderer
+        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+        variant="TechnologiesVariant"
+        title="Featured Technologies"
+        description="These are some of the tools and platforms we use to build and support websites."
+      />
+    </div>
+
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      className="section-rule-t py-16! lg:py-24!"
+      columns="auto"
+      showButtonSection={false}
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+    />
+  </div>
+
+  <HomeCtaSection slot="bottom" ctaText="Get a free roofing growth review" />
+</CurtainReveal>
