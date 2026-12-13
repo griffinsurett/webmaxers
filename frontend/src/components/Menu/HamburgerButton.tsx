@@ -1,74 +1,58 @@
-// src/components/HamburgerButton.tsx
-/**
- * Animated Hamburger Button (Checkbox-based)
- *
- * Uses a hidden checkbox for state control with pure CSS animations.
- * Three-line hamburger that transforms into a perfect X.
- */
+import type { ButtonHTMLAttributes, Dispatch, SetStateAction } from "react";
 
-import { memo } from "react";
-
-export interface HamburgerButtonProps {
+interface HamburgerButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "onChange"
+> {
   isOpen: boolean;
-  onChange: (isOpen: boolean) => void;
-  hamburgerTransform?: boolean;
+  onChange: ((isOpen: boolean) => void) | Dispatch<SetStateAction<boolean>>;
   className?: string;
+  hamburgerTransform?: boolean;
   ariaLabel?: string;
-  id?: string;
 }
 
-function HamburgerButton({
+export default function HamburgerButton({
   isOpen,
   onChange,
-  hamburgerTransform = true,
   className = "",
   ariaLabel = "Toggle menu",
-  id = "hamburger-menu",
+  hamburgerTransform = true,
+  ...props
 }: HamburgerButtonProps) {
   const shouldTransform = hamburgerTransform && isOpen;
 
   return (
-    <div className={`relative z-[100000] ${className}`}>
-      {/* Hidden checkbox - controls state */}
-      <input
-        type="checkbox"
-        id={id}
-        checked={isOpen}
-        onChange={(e) => onChange(e.target.checked)}
-        className="sr-only"
-        aria-label={ariaLabel}
-      />
-
-      {/* Label styled as hamburger button */}
-      <label
-        htmlFor={id}
-        className="cursor-pointer p-2 text-text hover:text-primary transition-colors inline-flex items-center justify-center"
-      >
-        <div className="w-6 h-5 relative flex items-center justify-center">
-          {/* Top line */}
-          <span
-            className={`absolute h-0.5 w-full bg-current rounded-full transition-all duration-300 ease-in-out origin-center ${
-              shouldTransform ? "rotate-45" : "-translate-y-2"
-            }`}
-          />
-
-          {/* Middle line */}
-          <span
-            className={`absolute h-0.5 w-full bg-current rounded-full transition-all duration-300 ease-in-out ${
-              shouldTransform ? "opacity-0 scale-0" : "opacity-100 scale-100"
-            }`}
-          />
-
-          {/* Bottom line */}
-          <span
-            className={`absolute h-0.5 w-full bg-current rounded-full transition-all duration-300 ease-in-out origin-center ${
-              shouldTransform ? "-rotate-45" : "translate-y-2"
-            }`}
-          />
-        </div>
-      </label>
-    </div>
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      aria-expanded={isOpen}
+      onClick={() => onChange(!isOpen)}
+      className={`group p-2 lg:p-0 cursor-pointer text-text hover:text-heading ${className}`.trim()}
+      {...props}
+    >
+      {/* Below lg: the old site's spacing (8px padding around a 24×16 icon,
+          lines 8px apart). lg and up: unchanged. */}
+      <span className="relative h-4 lg:h-6 w-6 lg:w-7 flex flex-col justify-between items-start">
+        <span
+          className={`block h-[0.5px] w-full bg-current transition-all duration-300 ${
+            shouldTransform ? "absolute top-1/2 -translate-y-1/2 rotate-45" : ""
+          }`}
+        />
+        <span
+          className={`block h-[0.5px] bg-current transition-all duration-300 ${
+            shouldTransform
+              ? "opacity-0 w-full"
+              : "opacity-100 w-5 group-hover:w-full"
+          }`}
+        />
+        <span
+          className={`block h-[0.5px] w-full bg-current transition-all duration-300 ${
+            shouldTransform
+              ? "absolute top-1/2 -translate-y-1/2 -rotate-45"
+              : ""
+          }`}
+        />
+      </span>
+    </button>
   );
 }
-
-export default memo(HamburgerButton);

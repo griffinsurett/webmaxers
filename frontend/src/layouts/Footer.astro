@@ -20,10 +20,8 @@
  */
 import Button from "@/components/Button/Button";
 import Logo from "@/components/Logo/Logo.astro";
-import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import { query } from "@/utils/query";
+import LegalLinks from "@/components/LegalLinks.astro";
 import { siteData, closingCtaData, contactCtaData, type ClosingCta } from "@/content/siteData";
-import CookiePreferencesButton from "@/integrations/preferences/consent/ui/CookiePreferencesButton";
 
 interface Props {
   /** This page's closing call to action; anything left out is sitewide. */
@@ -94,13 +92,7 @@ const linkAttrs = (link: string) =>
         <li>&copy; {new Date().getFullYear()} {siteData.legalName}</li>
         {siteData.dbaNotice && <li>{siteData.dbaNotice}</li>}
       </ul>
-      <div class="flex flex-col items-center gap-3 xl:items-end">
-        <ContentRenderer query={query("social-media")} variant="SocialMediaVariant" size="md" alignment="right" className="xl:-mr-2.5" />
-        <ul class="footer-links justify-center xl:justify-end">
-          <ContentRenderer query={query("legal")} variant="InlineLinksVariant" />
-          <li><CookiePreferencesButton client:visible className="inline-link" /></li>
-        </ul>
-      </div>
+      <LegalLinks class="xl:items-end" listClass="xl:justify-end" socialsClass="xl:-mr-2.5" />
     </div>
   </div>
 
@@ -180,50 +172,6 @@ const linkAttrs = (link: string) =>
     white-space: nowrap;
   }
 
-  /* The bar's type follows the header menu (src/styles/menu.css), a size
-     down: plain-case, regular weight, links resting in --color-text. */
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.875rem;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    color: var(--color-muted);
-  }
-  /* Copyright and DBA notice: two lines, left-aligned when side by side. */
-  .footer-links--stacked {
-    text-align: center;
-  }
-  @media (min-width: 80rem) {
-    .footer-links--stacked {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-      text-align: left;
-    }
-  }
-  /* "Hover one, mute the rest", as in the header menu. */
-  .footer-links :global(.inline-link) {
-    color: var(--color-text);
-    text-decoration: none;
-    letter-spacing: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    white-space: nowrap;
-    transition: color 200ms ease;
-  }
-  .footer-links:hover :global(.inline-link) {
-    color: var(--color-muted);
-  }
-  .footer-links :global(.inline-link:hover),
-  .footer-links :global(.inline-link:focus-visible) {
-    color: var(--color-heading);
-  }
 </style>
 
 <script>

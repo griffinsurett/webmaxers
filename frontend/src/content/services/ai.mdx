@@ -14,95 +14,167 @@ included:
   - "Hands anything complex to a real person"
   - "Tells callers it's AI, with a recording notice"
   - "You control what it says"
+seo:
+  metaTitle: "AI Agent for Calls and Booking | Webmaxxers"
+  metaDescription: "An AI agent that answers calls and inquiries, books appointments and texts you a summary. Callers are told it's AI. Book a free call to see how."
 # Old capability page (removed).
 redirectFrom:
   - "/capabilities/ai"
   - "/capabilities/ai-for-web"
+# Footer call to action for this page (fields left out use siteData's).
+footerCta:
+  heading: "Stop losing jobs to voicemail."
+  lead: "AI that answers, books and texts you the summary."
+  text: "Your AI agent picks up calls, texts and website inquiries, asks your questions and books the appointment while you're on the job."
+  closing: "Callers are told it's AI."
+  closingStrong: "You stay in control of what it says."
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
-import AboutSection from "@/layouts/sections/AboutSection.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 import { contactCtaData } from "@/content/siteData";
 
-{/* The page, section by section, in the same order as the homepage:
-    hero → About → projects → written copy → benefits → technologies →
-    blog → closing CTA. Every heading and description here is this page's own. */}
+{/* The page, section by section, built to sell the free call (same structure
+    as the Visibility page): hero → the scroll story (what a missed call
+    costs) lifting off the testimonials, which lift off the benefits (animated
+    examples) → before / after → process timeline → FAQ → closing call to
+    action → articles. Every heading and description here is this page's own. */}
 
 <FrontPageHero
-  title="Stop losing customers to voicemail."
-  description="AI that answers calls, qualifies leads, and books appointments while you're on the job."
-  primaryCTA={{ text: contactCtaData.text, link: contactCtaData.link }}
+  title="Stop losing jobs to voicemail."
+  description="Your AI agent answers calls and inquiries, books the appointment and texts you the summary while you're busy."
+  primaryCTA={{ text: "Book a free call", link: contactCtaData.link }}
+  checklist={[
+    "Answers calls, texts and website inquiries",
+    "Books appointments on your calendar",
+    "Callers are told it's AI",
+  ]}
+  scrollTarget="#ai-story"
+  testimonialsLink="#ai-testimonials"
 />
 
-<AboutSection
-  statement="Your AI agent answers calls, texts, and web inquiries, asks the right questions, books the appointment, and hands you a clean summary, day or night, while you're on the job."
-  leftText="Calls while you're on a roof or in a meeting. After-hours inquiries. Slow follow-up that sends customers to the next business."
-  rightText="It books appointments on your calendar and passes anything complex to a real person."
-  ctaText="See What We Do"
-  ctaLink="#benefits"
+{/* Two chained curtains, as on the homepage: the story ends on its call to
+    action and lifts off the testimonials, which lift off the benefits. */}
+<CurtainReveal class="relative z-10">
+  <div slot="top">
+    <ContentRenderer
+      items={[
+        { title: "A customer calls. You're on a roof, in a meeting, or asleep." },
+        { title: "The call hits voicemail, and they don't wait around." },
+        { title: "They call the next business on the list, and that business gets the job." },
+        { title: "You're not doing anything wrong. You can't answer every call yourself." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="ai-story"
+      revealTitle="Your AI agent picks up."
+      revealLead="Answered calls, booked appointments, summaries by text."
+      revealText="It answers, asks the questions you want answered, books the appointment on your calendar and sends you a short summary. Anything complex goes to a real person."
+      revealClosing="Callers are told it's AI."
+      revealClosingStrong="You control what it says."
+      ctaText="Book a free call"
+      ctaLink={contactCtaData.link}
+      stats={query("stats").orderBy(sortByOrder())}
+    />
+  </div>
+
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="ai-testimonials" />
+
+    <div slot="bottom" class="bg-bg section-rule-b">
+      <ContentRenderer
+        query={byTag("benefits", "ai").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        title="What you get"
+        heading="Answered calls and booked appointments."
+        description="The agent handles the first conversation, so customers don't hang up and call the next company. You stay in control of what it says, and it passes anything complicated to you or your team."
+      />
+    </div>
+  </CurtainReveal>
+</CurtainReveal>
+
+<ContentRenderer
+  items={[
+    { before: "Calls go to voicemail while you're working", after: "Your agent answers and starts the conversation" },
+    { before: "Customers hang up and call someone else", after: "The appointment lands on your calendar" },
+    { before: "You return calls hours later", after: "A text summary arrives right away" },
+    { before: "After-hours inquiries sit until morning", after: "Handled the same night" },
+    { before: "You repeat the same questions all day", after: "Your agent asks your questions for you" },
+    { before: "Complex calls get lost in the shuffle", after: "Handed straight to a real person" },
+    { before: "No record of what the caller needed", after: "A clear summary on your phone" },
+  ]}
+  variant="ComparisonVariant"
+  id="comparison"
+  title="From voicemail to booked."
+  description="What changes when every inquiry gets a reply."
+  beforeLabel="Right now"
+  afterLabel="With your AI agent"
+  ctaText="Book a free call"
+  ctaLink={contactCtaData.link}
+  clientsLink="#ai-testimonials"
 />
 
 <ContentRenderer
-  query={byTag("projects", "featured").orderBy(sortByOrder())}
-  variant="GridVariant"
-  id="work"
-  title={"Selected work\n& explorations"}
-/>
-
-<article class="container mx-auto px-4 py-16 prose prose-lg">
-
-## What is an AI agent for a small business?
-
-It's software that answers your phone, texts, and website inquiries in natural conversation, collects the details you need, books appointments on your calendar, and passes anything complex to a real person.
-
-## How it works
-
-1. A customer calls or messages
-2. The agent asks your questions
-3. The appointment is booked
-4. You get the summary by text
-
-## Built for your industry
-
-### Roofing and home improvement
-
-Storm and leak questions, inspection booking.
-
-### Accountants
-
-New-client intake, "what documents do I need," consultation booking. No tax advice.
-
-### Law firms
-
-After-hours intake and a short case summary for your team. No legal advice given.
-
-## Safe and in your control
-
-Callers are told it's AI. There's a recording notice. You control what it says. It hands off to a human. You decide how data is handled.
-
-</article>
-
-<ContentRenderer
-  query={byTag("benefits", "ai").orderBy(sortByOrder())}
-  variant="CardVariant"
-  id="benefits"
-  title="What an AI agent handles for you."
-  description="Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar."
+  items={[
+    {
+      title: "Free call",
+      description: "We look at how your calls and inquiries come in and where they get lost today.",
+      points: ["How calls, texts and forms reach you", "Where inquiries get missed", "The questions you ask every caller", "What it should always hand to you"],
+    },
+    {
+      title: "Setup",
+      description: "We load your questions, your calendar and your rules for when to hand off to a person.",
+      points: ["Your questions and answers", "Calendar connected for booking", "Handoff rules for complex calls", "AI disclosure and recording notice", "How caller data is handled"],
+    },
+    {
+      title: "Test calls",
+      description: "You hear sample conversations and adjust what the agent says before it goes live.",
+      points: ["Sample calls and messages", "Wording that sounds like your business", "Handoffs tested", "Your go-ahead before launch"],
+    },
+    {
+      title: "Live and improving",
+      description: "It answers real calls and texts while summaries land on your phone, and we adjust it as real conversations come in.",
+      points: ["Calls, texts and website inquiries answered", "Appointments on your calendar", "A text summary of every conversation", "Questions and handoff rules updated as needed"],
+    },
+  ]}
+  variant="ProcessTimelineVariant"
+  id="process"
+  pretitle="Our process"
+  heading="How it works."
+  description="Four steps from your first call to an agent that answers for you."
 />
 
 <ContentRenderer
-  query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-  variant="GridVariant"
-  columns={4}
-  title="Featured Technologies"
-  description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+  query={byTag("faq", "ai").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="ai-faq"
+  heading="Questions owners ask before they switch it on."
+  description="Straight answers on what callers hear, what it handles and what stays with you."
+  showCollectionCta={false}
 />
 
-<ContentRenderer
-  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-  variant="BlogVariant"
-  title="Latest Articles"
-  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+<CtaPanel
+  id="ai-cta"
+  eyebrow="Free call"
+  heading={["See how it would", "handle your calls."]}
+  text="On a free call we walk through how the agent would answer your actual inquiries, what it would ask and when it would hand off to you."
+  prompt="No obligation after the call."
+  primary={{ text: "Book the free call", link: contactCtaData.link }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
 />
+
+<div class="bg-bg">
+  <ContentRenderer
+    query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+    variant="BlogVariant"
+    className="py-16! lg:py-24!"
+    showButtonSection={false}
+    eyebrow="Latest Articles"
+    title="Latest Articles"
+    heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+  />
+</div>

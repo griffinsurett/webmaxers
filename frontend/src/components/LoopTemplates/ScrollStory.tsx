@@ -196,17 +196,17 @@ export default function ScrollStory({ lines, reveal = {}, stats = [] }: ScrollSt
     >
       <h2
         ref={titleRef}
-        className="hero-title-gradient inline-block m-0 text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tight leading-[1.05]"
+        className="hero-title-gradient inline-block m-0 text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tight leading-[1.05]"
       >
         {reveal.title}
       </h2>
       <div ref={bodyRef} className="flex flex-col items-center">
-        {reveal.lead && <p className="mt-8 mb-0 text-xl md:text-2xl font-semibold text-heading/85">{reveal.lead}</p>}
+        {reveal.lead && <p className="mt-4 md:mt-8 mb-0 text-xl md:text-2xl font-semibold text-heading/85">{reveal.lead}</p>}
         {reveal.text && (
-          <p className="mt-6 mb-0 max-w-3xl text-lg md:text-2xl font-light leading-relaxed text-heading/80">{reveal.text}</p>
+          <p className="mt-3 md:mt-6 mb-0 max-w-3xl text-lg md:text-2xl font-light leading-relaxed text-heading/80">{reveal.text}</p>
         )}
         {hasClosing && (
-          <p className="mt-8 mb-0 text-lg md:text-2xl font-light text-heading/85">
+          <p className="mt-4 md:mt-8 mb-0 text-lg md:text-2xl font-light text-heading/85">
             {reveal.closing}
             {reveal.closing && reveal.closingStrong && " "}
             {reveal.closingStrong && <strong className="font-semibold text-heading">{reveal.closingStrong}</strong>}
@@ -214,7 +214,7 @@ export default function ScrollStory({ lines, reveal = {}, stats = [] }: ScrollSt
         )}
       </div>
       {(hasPrimary || hasSecondary) && (
-        <div ref={ctaRef} className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+        <div ref={ctaRef} className="mt-6 md:mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
           {hasPrimary && (
             <Button
               href={reveal.ctaLink!}
@@ -243,7 +243,7 @@ export default function ScrollStory({ lines, reveal = {}, stats = [] }: ScrollSt
       {statList && (
         <div
           ref={statsRef}
-          className={enhanced ? "mt-8 md:mt-0 md:absolute md:z-10 md:bottom-12 md:right-12" : "mt-16"}
+          className={enhanced ? "mt-4 md:mt-0 md:absolute md:z-10 md:bottom-12 md:right-12" : "mt-8 md:mt-16"}
           style={enhanced ? { opacity: 0 } : undefined}
         >
           {statList}

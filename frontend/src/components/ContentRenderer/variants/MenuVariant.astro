@@ -4,7 +4,8 @@
  * Menu Variant - Responsive Navigation Menu
  * 
  * Now expects items to be passed with potential parent relationships.
- * Builds tree structure from flat items.
+ * Builds tree structure from flat items. The mobile drawer gets the legal
+ * links and social profiles (LegalLinks) for its bottom bar.
  */
 
 import type { BaseVariantProps } from "../ContentRenderer.types";
@@ -12,6 +13,7 @@ import MenuList from '@/components/LoopTemplates/Menu/MenuList.astro';
 import MobileMenuDrawer from '@/components/Menu/HamburgerMenuDrawer';
 import { buildMenuTree } from '@/utils/menuQueries';
 import { isTopLevelPlacement } from '@/utils/navigation/topLevelCheck';
+import LegalLinks from '@/components/LegalLinks.astro';
 
 type MenuMode = 'responsive' | 'flat-only' | 'hamburger-only';
 
@@ -34,6 +36,8 @@ const {
 
 // Build hierarchical tree from flat items
 const menuTree = buildMenuTree(items);
+// Marks the current page's link in the mobile menu.
+const currentPath = Astro.url.pathname;
 
 // Determine which versions to show based on mode
 const showDesktop = mode === 'responsive' || mode === 'flat-only';
@@ -71,26 +75,35 @@ const mobileHydrationStrategy =
       {mobileHydrationStrategy === 'load' && (
         <MobileMenuDrawer
           items={menuTree}
+          currentPath={currentPath}
           closeButton={closeButton}
           hamburgerTransform={hamburgerTransform}
           client:load
-        />
+        >
+          <LegalLinks class="inner-section py-6" />
+        </MobileMenuDrawer>
       )}
       {mobileHydrationStrategy === 'visible' && (
         <MobileMenuDrawer
           items={menuTree}
+          currentPath={currentPath}
           closeButton={closeButton}
           hamburgerTransform={hamburgerTransform}
           client:visible
-        />
+        >
+          <LegalLinks class="inner-section py-6" />
+        </MobileMenuDrawer>
       )}
       {mobileHydrationStrategy === 'media' && (
         <MobileMenuDrawer
           items={menuTree}
+          currentPath={currentPath}
           closeButton={closeButton}
           hamburgerTransform={hamburgerTransform}
           client:media="(max-width: 768px)"
-        />
+        >
+          <LegalLinks class="inner-section py-6" />
+        </MobileMenuDrawer>
       )}
     </div>
   )}

@@ -27,6 +27,11 @@ export interface ModalProps {
     | "bottom-right"
     | "top-left"
     | "top-right";
+  /** Panel enter/exit motion.
+   *  - "scale" (default): subtle scale + slight rise.
+   *  - "slide-up": rises up into view on open, slides back down on close
+   *    (the mobile menu). */
+  animation?: "scale" | "slide-up";
   ssr?: boolean;
 }
 
@@ -65,9 +70,14 @@ function Modal({
   ariaLabel,
   ariaDescribedBy,
   position = "center",
+  animation = "scale",
   ssr = true,
 }: ModalProps): ReactPortal | null {
   const [mounted, setMounted] = useState<boolean>(ssr ? isOpen : false);
+  // `entered` gates the open state for "slide-up": the panel first commits its
+  // closed (below the viewport) frame, then transitions in on the next frame,
+  // so a modal that mounts already open still rises instead of snapping.
+  const [entered, setEntered] = useState<boolean>(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -84,8 +94,19 @@ function Modal({
       setMounted(true);
       // Store previously focused element
       previousFocusRef.current = document.activeElement as HTMLElement;
+    } else {
+      setEntered(false);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (mounted && isOpen) {
+      const id = requestAnimationFrame(() => setEntered(true));
+      return () => cancelAnimationFrame(id);
+    }
+  }, [mounted, isOpen]);
+
+  const slideUp = animation === "slide-up";
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -178,7 +199,9 @@ function Modal({
     <div
       className={`fixed inset-0 z-[9999] ${
         POSITION_CLASSES[position]
-      } ${overlayClass} transform transition-opacity duration-300 ease-in-out ${
+      } ${overlayClass} transform transition-opacity ease-in-out ${
+        slideUp ? "duration-500" : "duration-300"
+      } ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOverlayClick}
@@ -190,10 +213,14 @@ function Modal({
     >
       <div
         ref={modalRef}
-        className={`relative ${className} ${modalPointerEventsClass} transform-gpu transition-all duration-300 ease-in-out origin-center ${
-          isOpen
+        className={`relative ${className} ${modalPointerEventsClass} transform-gpu transition-all origin-center ${
+          slideUp ? "duration-500 ease-out" : "duration-300 ease-in-out"
+        } ${
+          (slideUp ? entered && isOpen : isOpen)
             ? "scale-100 translate-y-0 opacity-100"
-            : "scale-95 translate-y-4 opacity-0"
+            : slideUp
+              ? "scale-100 translate-y-[110vh] opacity-100"
+              : "scale-95 translate-y-4 opacity-0"
         }`}
         onClick={handleModalClick}
         tabIndex={-1}

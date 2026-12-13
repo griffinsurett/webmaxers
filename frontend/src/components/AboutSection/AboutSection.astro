@@ -291,7 +291,13 @@ const hasExpandSlot = Astro.slots.has("expand-content");
             <p class="about-flow-text text-base font-normal leading-relaxed text-text">
               {rightText}
             </p>
-            <Button variant="secondary" href={ctaLink} className="shape-halo">
+            <Button
+              href={ctaLink}
+              variant="link"
+              size="lg"
+              rightIcon="lu:arrow-right"
+              className="shape-halo self-start !text-heading/80 hover:!text-heading hover:!no-underline gap-2"
+            >
               {ctaText}
             </Button>
           </div>

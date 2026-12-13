@@ -60,17 +60,35 @@ Stay Informed. Read Our Latest Insights.
 
 ---
 
-### AI
+### AI Agent for Calls and Booking
 URL: https://webmaxxers.com/ai
-> AI that answers calls, qualifies leads, and books appointments while you're on the job.
+> An AI agent that answers calls and inquiries, books appointments and texts you a summary. Callers are told it's AI. Book a free call to see how.
 
-AI that answers calls, qualifies leads, and books appointments while you're on the job.
+Your AI agent answers calls and inquiries, books the appointment and texts you the summary while you're busy.
 
-Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar.
+The agent handles the first conversation, so customers don't hang up and call the next company. You stay in control of what it says, and it passes anything complicated to you or your team.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+What changes when every inquiry gets a reply.
+
+Four steps from your first call to an agent that answers for you.
+
+Straight answers on what callers hear, what it handles and what stays with you.
+
+Answered calls and booked appointments.
+
+How it works.
+
+Questions owners ask before they switch it on.
 
 Stay Informed. Read Our Latest Insights.
+
+- We look at how your calls and inquiries come in and where they get lost today.
+
+- We load your questions, your calendar and your rules for when to hand off to a person.
+
+- You hear sample conversations and adjust what the agent says before it goes live.
+
+- It answers real calls and texts while summaries land on your phone, and we adjust it as real conversations come in.
 
 ---
 
@@ -490,6 +508,9 @@ Stay Informed. Read Our Latest Insights.
 Everything we build is made to bring in real work and take busywork off your plate.
 
 
+**Answers Every Inquiry**
+Picks up calls, texts and website inquiries in natural conversation, day or night, so customers get an answer instead of voicemail.
+
 **Answers Ready for Questions**
 Customers ask specific questions. We put clear, direct answers on your site that Google and AI tools can quote when someone asks one.
 
@@ -498,17 +519,14 @@ Short answer: it depends on the damage. Here's what affects the timeline, what h
 **Be the Result People Choose**
 Ranking is only half of it. Clear titles, local relevance and a strong next step make your listing the one people actually click.
 
+**Books the Appointment**
+Asks your questions, then puts the inspection or consultation on your calendar while you're on the job.
+
 **Designed to Grow With You**
 Your website is built to support change and expansion over time. As your business evolves, adding new pages, services, or features won't require an expensive rebuild or starting from scratch.
 
 **Designed to Stand Out on Every Device**
 Your website looks great and feels easy to use on phones, tablets, laptops, and desktops. No pinching, zooming, or awkward layouts — just a smooth experience that makes it easy for visitors to stay engaged and take action.
-
-**Every Call Answered**
-When you're on a roof, in a meeting or closed for the night, your AI agent picks up, asks your questions, books the appointment and texts you the summary.
-
-**Every Lead Captured and Sorted**
-Every conversation is logged with who reached out, what they need and where it stands, so nothing slips through and follow-up takes minutes.
 
 **Found in the Map Pack**
 For local searches, the map listings get the calls. We complete your Google Business Profile and keep your name, phone and services matching everywhere, so Google and AI tools trust what they find.
@@ -525,8 +543,8 @@ A fast, clear website that builds trust and makes calling or booking the obvious
 **Get Found**
 Show up when people search Google or ask AI tools who to hire.
 
-**Instant Answers, Day or Night**
-Customers don't wait. Texts and website messages get a natural, immediate reply that collects what you need, instead of sitting until you can get back to them.
+**Hands Off the Hard Ones**
+Anything complex or sensitive goes straight to a real person on your team, with the details already collected so the customer doesn't repeat themselves.
 
 **Lightning-Fast Websites**
 Built to load instantly and feel effortless from the very first interaction. Visitors move smoothly from page to page without interruptions, delays, or loading screens — keeping attention high and drop-offs low.
@@ -554,8 +572,14 @@ Beautiful animations, smooth transitions, and polished visuals that load instant
 **Support That Sticks Around**
 We don't just build your website and disappear. Your site stays hosted, maintained, and supported without inflated fees or surprise charges. Updates and changes are handled simply and fairly, so your website continues working as your business grows.
 
+**Texts You the Summary**
+Sends you a short recap of what each customer needed and logs every conversation, so you know what to expect and nothing slips through.
+
 **Visibility That Builds Over Time**
 Visibility compounds. Each fix to crawler access, reviews, speed and local pages adds to the last, so results keep building instead of resetting every month.
+
+**You Control What It Says**
+It tells every caller it's an AI agent and plays a recording notice. You decide what it asks, what it says and when it transfers the call.
 
 ### Capabilities
 
@@ -578,6 +602,9 @@ Questions about our websites, visibility on Google and in AI answers, AI agents,
 
 **Can I add pages or services later?**
 Yes. Sites are built so new pages, services and locations can be added without a redesign.
+
+**Can I change what it says later?**
+Yes. You can update its questions and responses anytime, and we help make the changes.
 
 **Can I do SEO myself later?**
 Yes. We can keep handling visibility for you, hand it over gradually, or leave you with a structure your team can keep working on without rebuilding the site first.
@@ -634,8 +661,14 @@ We make your business easy for AI tools to understand and trust: AI crawler acce
 **How long does a project take?**
 It depends on the work. A website's schedule comes down to page count, content readiness, integrations and review rounds. Visibility builds over months, not days. Tell us your target date on the first call and we'll agree on milestones before work starts.
 
+**How fast can it be ready?**
+Setup time depends on your questions, your calendar and your handoff rules. We test it with you, and you hear sample conversations, before it answers real calls.
+
 **How long until I see results?**
 Some fixes, like Google Business Profile updates, can start helping within weeks. AI citations and stronger rankings usually take longer, as search engines and AI tools re-crawl your site and trust builds. We track progress the whole time, so you can see what's moving.
+
+**How much does an AI agent cost?**
+It depends on how many channels it answers and how much setup your calls need. You get a written quote for the work you choose before anything starts, so you always know what you're paying for.
 
 **How much does visibility work cost?**
 It depends on what the free check finds and how much needs fixing. You get a written quote for the work you choose before anything starts, so you always know what you're paying for.
@@ -661,6 +694,9 @@ We preserve and build on the SEO work that already exists, including page struct
 **What happens if I do nothing?**
 Customers keep asking AI and Google who to hire, and the businesses that get named get the calls. Staying off that list means those jobs go to competitors who show up, usually without you ever knowing you were in the running.
 
+**What if it can't answer a question?**
+It transfers the call to you or someone on your team. You set the rules for when that handoff happens.
+
 **What's included in your ongoing support?**
 Ongoing support can include hosting, monitoring, backups, security updates, performance checks, software updates, and content or technical help when needed. The exact support path depends on whether you need lightweight care or more hands-on help.
 
@@ -669,6 +705,9 @@ You do. You decide what it says, what it asks, when it hands off to your team, a
 
 **Will callers know they're talking to AI?**
 Yes. Callers are told it's AI and hear a recording notice. It hands off to a real person whenever it should.
+
+**Will customers mind talking to an AI agent?**
+Callers are told right away that it's an AI agent, and they hear a recording notice. Instead of voicemail, they get an answer and a booked time, and anything complex still goes to a real person.
 
 **Will my site be secure?**
 Security is built into the stack from the start through SSL, software updates, backups, access controls, and a hosting setup that is easier to maintain safely over time.
@@ -798,13 +837,31 @@ Websites, search and AI visibility, and AI agents for small businesses.
 **AI**
 AI that answers calls, qualifies leads, and books appointments while you're on the job.
 
-AI that answers calls, qualifies leads, and books appointments while you're on the job.
+Your AI agent answers calls and inquiries, books the appointment and texts you the summary while you're busy.
 
-Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar.
+The agent handles the first conversation, so customers don't hang up and call the next company. You stay in control of what it says, and it passes anything complicated to you or your team.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+What changes when every inquiry gets a reply.
+
+Four steps from your first call to an agent that answers for you.
+
+Straight answers on what callers hear, what it handles and what stays with you.
+
+Answered calls and booked appointments.
+
+How it works.
+
+Questions owners ask before they switch it on.
 
 Stay Informed. Read Our Latest Insights.
+
+- We look at how your calls and inquiries come in and where they get lost today.
+
+- We load your questions, your calendar and your rules for when to hand off to a person.
+
+- You hear sample conversations and adjust what the agent says before it goes live.
+
+- It answers real calls and texts while summaries land on your phone, and we adjust it as real conversations come in.
 
 **Visibility**
 Get found on Google, in AI Overviews, and in ChatGPT answers.

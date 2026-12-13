@@ -1,0 +1,31 @@
+---
+// src/components/LegalLinks.astro
+/**
+ * Legal links — the social profiles above the legal pages and "Your Privacy
+ * Choices". Shared by the site footer's legal bar and the mobile menu's
+ * bottom bar (MenuVariant), so both render the same collections the same way.
+ * Centred; the footer right-aligns it from xl through the class props.
+ */
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query } from "@/utils/query";
+import CookiePreferencesButton from "@/integrations/preferences/consent/ui/CookiePreferencesButton";
+
+interface Props {
+  /** Classes on the wrapper (e.g. alignment at larger sizes). */
+  class?: string;
+  /** Classes on the legal links list. */
+  listClass?: string;
+  /** Classes on the social profiles row. */
+  socialsClass?: string;
+}
+
+const { class: className = "", listClass = "", socialsClass = "" } = Astro.props;
+---
+
+<div class:list={["flex flex-col items-center gap-3", className]}>
+  <ContentRenderer query={query("social-media")} variant="SocialMediaVariant" size="md" alignment="right" className={socialsClass} />
+  <ul class:list={["footer-links justify-center", listClass]}>
+    <ContentRenderer query={query("legal")} variant="InlineLinksVariant" />
+    <li><CookiePreferencesButton client:visible className="inline-link" /></li>
+  </ul>
+</div>

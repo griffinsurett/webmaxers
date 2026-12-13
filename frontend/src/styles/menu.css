@@ -80,3 +80,76 @@
   padding: 0.55rem 0.9rem;
   font-size: 1rem;
 }
+
+/* ───── Footer links ─────
+   The legal bar's lists (site footer and the mobile menu's bottom bar,
+   LegalLinks.astro). Type follows the header menu a size down: plain
+   case, regular weight, links resting in --color-text. */
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+  }
+  /* Copyright and DBA notice: two lines, left-aligned when side by side. */
+  .footer-links--stacked {
+    text-align: center;
+  }
+  @media (min-width: 80rem) {
+    .footer-links--stacked {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      text-align: left;
+    }
+  }
+  /* "Hover one, mute the rest", as in the header menu. */
+  .footer-links .inline-link {
+    color: var(--color-text);
+    text-decoration: none;
+    letter-spacing: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    white-space: nowrap;
+    transition: color 200ms ease;
+  }
+  .footer-links:hover .inline-link {
+    color: var(--color-muted);
+  }
+  .footer-links .inline-link:hover,
+  .footer-links .inline-link:focus-visible {
+    color: var(--color-heading);
+  }
+
+/* ───── Mobile menu (HamburgerMenuDrawer) ─────
+   The link area sits between the header and the bottom bar; its height is
+   keyed to the same header-height token as its `top` offset. */
+.mobile-menu-content {
+  max-height: calc(100vh - var(--site-header-height, 5rem));
+  max-height: calc(100dvh - var(--site-header-height, 5rem));
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .mobile-menu-content {
+    padding-block: 0.5rem;
+  }
+}
+
+/* While the menu is open the header sits above the panel (the modal layer is
+   z-index 9999), so the logo stays visible and the hamburger is the close
+   button. Transparent, so it never reads as a strip cut out of the menu. */
+.mobile-menu-open .site-header {
+  z-index: 10000;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+}
