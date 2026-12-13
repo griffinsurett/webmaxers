@@ -46,20 +46,6 @@ URL: https://webmaxxers.com/
 
 ---
 
-### Accountants & CPAs
-URL: https://webmaxxers.com/accountants
-> Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team.
-
-Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team.
-
-Better-fit clients, easier intake, and a site your team can keep accurate.
-
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
 ### AI Agent for Calls and Booking
 URL: https://webmaxxers.com/ai
 > An AI agent that answers calls and inquiries, books appointments and texts you a summary. Callers are told it's AI. Book a free call to see how.
@@ -414,34 +400,6 @@ URL: https://webmaxxers.com/faq
 ### Play for a Discount
 URL: https://webmaxxers.com/game
 > Beat Saucer Defender — score 10,000 points in 90 seconds — and claim a discount on your website project.
-
----
-
-### Law Firms
-URL: https://webmaxxers.com/law-firms
-> Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
-
-Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
-
-More of the right cases, smoother intake, and a site your staff can keep current.
-
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
-
-Stay Informed. Read Our Latest Insights.
-
----
-
-### Roofing
-URL: https://webmaxxers.com/roofing
-> Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job.
-
-Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job.
-
-More booked inspections, fewer missed calls, and a site your crew can keep current.
-
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
-
-Stay Informed. Read Our Latest Insights.
 
 ---
 

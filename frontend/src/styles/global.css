@@ -69,9 +69,15 @@ body {
 
 /* The header is fixed over the page (Header.astro). Every page starts below
    it; a hero opts in to running up behind the transparent header with
-   `.hero-under-header`. Keep in step with the header's h-20. */
+   `.hero-under-header`. Keep in step with the header's h-16 md:h-20. */
 :root {
-  --site-header-height: 5rem;
+  --site-header-height: 4rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --site-header-height: 5rem;
+  }
 }
 
 html {

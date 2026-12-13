@@ -86,10 +86,10 @@ export default function CookieConsentBanner() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                  variant="secondary"
+                  variant="primary"
                   onClick={handleRejectAll}
                   type="button"
-                  className="text-center"
+                  className="flex-1 text-center"
                   size="md"
                   disabled={isPending}
                 >
