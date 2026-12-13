@@ -43,6 +43,19 @@ Shared responsibilities stay in the existing utilities:
   local service areas from `service-areas`. Missing facts are omitted.
 - Replace starter identities before launch. Never use placeholder people as real
   founders or assume every contributing author works for the business.
+- For a personal/solo-artist site, use `schemaType: "Person"` and
+  `personAuthor: "author-id"` in siteData. The existing author record supplies the
+  name, role and biography. The WebSite and pages reference that same Person;
+  no Organization or self-founder relationship is fabricated. `defaultAuthor`
+  remains a separate blog preference. Missing/unpublished personAuthor fails the
+  build instead of silently emitting a different identity.
+  Testimonials without an explicit reviewed item remain visible but do not add
+  `review`/`aggregateRating` to a Person: those properties do not apply to Person.
+  Use an existing `reviewedItem` reference for a supported Service/Product/Course.
+- Physical business properties apply to known local types, not every unfamiliar
+  schema type. For another verified LocalBusiness subtype, set
+  `localBusiness: true`; `false` disables physical business fields. This setting
+  never makes a Person inherit business premises, opening hours or service areas.
 
 ## Rendering and ownership
 

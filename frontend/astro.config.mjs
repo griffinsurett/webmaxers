@@ -1,54 +1,48 @@
 // astro.config.mjs
-import { fileURLToPath } from "node:url";
-import { defineConfig } from "astro/config";
-import tailwindcss from "@tailwindcss/vite";
-import mdx from "@astrojs/mdx";
-import react from "@astrojs/react";
-import sitemap from "@astrojs/sitemap";
-import vercel from "@astrojs/vercel";
-import { buildRedirectConfig } from "./src/utils/redirects/index.ts";
-import { manualChunks, assetFileNames } from "./vite.chunks.js";
-import iconGeneratorIntegration from "./src/integrations/icons/icon-generator.integration.mjs";
-import clientDirectivesIntegration from "./src/integrations/client-directives/client-directives.integration.mjs";
-import conditionalPartytown from "./src/integrations/partytown/partytown.integration.mjs";
-import robotsLlmsIntegration from "./src/integrations/robots-llms/robots-llms.integration.ts";
+import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
+import tailwindcss from '@tailwindcss/vite';
+import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
+import { SITE_URL } from './src/content/siteDomain.js';
+import redirectChecks from './src/integrations/redirect-checks/index.mjs';
+import { buildRedirectConfig } from './src/utils/redirects';
+import { manualChunks, assetFileNames } from './vite.chunks.js';
+import iconGeneratorIntegration from './src/integrations/icons/icon-generator.integration.mjs';
+import clientDirectivesIntegration from './src/integrations/client-directives/client-directives.integration.mjs';
+import conditionalPartytown from './src/integrations/partytown/partytown.integration.mjs';
+import robotsLlmsIntegration from './src/integrations/robots-llms/robots-llms.integration.ts';
 import videoThumbnailsIntegration from "./src/integrations/video-thumbnails/video-thumbnails.integration.ts";
-// Chatbot knowledge-base generator (feeds the API-connected ChatBot). Must stay
-// enabled: /api/chat imports the file it writes, so leaving it off freezes the
-// KB (and its site name/URLs) at whatever was last committed.
+// Writes the Ask AI knowledge base that /api/chat imports. Must stay enabled, or
+// the chat answers from whatever copy was last committed.
 import chatbotKbIntegration from './src/integrations/chatbot/chatbot-kb.integration.ts';
-import { SITE_URL } from "./src/content/siteData.ts";
 
 const redirects = await buildRedirectConfig();
+const siteUrl = SITE_URL;
 
-console.log(`Site URL: ${SITE_URL}`);
+console.log(`Site URL: ${siteUrl}`);
 
 export default defineConfig({
-  site: SITE_URL,
-  trailingSlash: "never",
+  site: siteUrl,
+  trailingSlash: 'never',
   server: { port: 9999 },
   adapter: vercel(),
-  output: "static",
-
+  output: 'static',
+  
   vite: {
-    resolve: { alias: { "@site": fileURLToPath(new URL("./src", import.meta.url)) } },
-    plugins: [
-      tailwindcss(),
-      {
-        name: "windows-path-fix",
-        enforce: "pre",
-        resolveId(id) {
-          if (id && id.match(/^\.[/\\][A-Za-z]:[/\\]/)) {
-            return id.replace(/^\.[/\\]/, "").replace(/\\/g, "/");
-          }
-          return null;
-        },
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@site': fileURLToPath(new URL('./src', import.meta.url)),
       },
-    ],
+    },
+    plugins: [tailwindcss()],
     build: {
       assetsInlineLimit: 10240, // 10KB - will inline your 7.3KB CSS automatically
       cssCodeSplit: true,
-      cssMinify: "esbuild",
+      cssMinify: 'esbuild',
       // Vite 8 (Astro 7) bundles with Rolldown: `rollupOptions` became
       // `rolldownOptions`, and the `manualChunks` function became a
       // `codeSplitting` group — the same conversion Rolldown applied
@@ -66,16 +60,12 @@ export default defineConfig({
       devSourcemap: false,
     },
     optimizeDeps: {
-      include: [
-        "react",
-        "react-dom",
-        "react/jsx-runtime",
-        "react/jsx-dev-runtime",
-      ],
+      include: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
   },
-
+  
   integrations: [
+    redirectChecks(),
     clientDirectivesIntegration(),
     iconGeneratorIntegration(),
     mdx(),
@@ -91,42 +81,19 @@ export default defineConfig({
     conditionalPartytown(),
     robotsLlmsIntegration(),
     videoThumbnailsIntegration(),
+    // After robots-llms: it reads the llms-full.txt that integration writes.
     chatbotKbIntegration(),
-    {
-      name: "background-sync",
-      hooks: {
-        "astro:server:start": () => {
-          console.log(
-            "[Background Sync] Starting background sync interval (every 20 seconds)...",
-          );
-          const intervalId = setInterval(async () => {
-            try {
-              const { syncSupabaseKnowledge } =
-                await import("./src/utils/knowledgeSync.ts");
-              await syncSupabaseKnowledge();
-            } catch (err) {
-              // Fail silently or print error
-            }
-          }, 20000);
-
-          const shutdown = () => {
-            clearInterval(intervalId);
-            process.exit(0);
-          };
-          process.once("SIGINT", shutdown);
-          process.once("SIGTERM", shutdown);
-        },
-      },
-    },
   ],
-
+  
   build: {
-    inlineStylesheets: "always", // Inline CSS avoids render-blocking external stylesheets
+    inlineStylesheets: 'always',
     split: true,
   },
 
   prefetch: false,
-
+  
+  // Astro 7 changed the default to 'jsx' (JSX whitespace rules). `true` keeps
+  // the Astro 6 behaviour this site was built and verified against.
   compressHTML: true,
   redirects,
 

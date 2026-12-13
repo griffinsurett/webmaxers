@@ -1,0 +1,18 @@
+---
+// src/components/LoopComponents/InlineLink.astro
+/**
+ * One small uppercase text link, as a list item (InlineLinksVariant).
+ */
+interface Props {
+  title: string;
+  url?: string;
+}
+
+const { title, url } = Astro.props as Props;
+---
+
+{url && (
+  <li>
+    <a href={url} class="inline-link">{title}</a>
+  </li>
+)}

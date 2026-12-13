@@ -2,11 +2,19 @@
 title: "Websites"
 description: "Fast, clear websites that turn visitors into calls and booked jobs."
 heading: "A website that actually brings you customers."
-addToMenu:
-  - menu: "main-menu"
-    order: 2.1
 order: 1
-icon: "fa6-solid:display"
+icon: "lu:monitor"
+showcase: "portfolio"
+# One line each: the /services "What's included" card and this page's
+# "What you get" list.
+included:
+  - "Custom design that matches your business"
+  - "Copy that speaks to your customers"
+  - "Mobile-first build"
+  - "Click-to-call and booking options"
+  - "Forms that reach your phone"
+  - "Search and AI-ready structure"
+  - "Hosting and ongoing care"
 # Old capability pages (removed) and services folded into them.
 redirectFrom:
   - "/capabilities/web-design"
@@ -25,33 +33,45 @@ redirectFrom:
   - "/capabilities/performance-improvements"
   - "/capabilities/analytics-tracking"
   - "/solutions/analytics-tracking"
+# Footer call to action for this page (fields left out use siteData's).
+footerCta:
+  heading: "Ready for a website that brings in work?"
+  lead: "Fast, clear, and built to turn visitors into calls."
+  text: "Start with a free call or an instant estimate. We plan the pages, shape the words with you, build it mobile-first, and keep it running after launch."
+  closing: "Milestone payments."
+  closingStrong: "You always know where things stand."
+  secondaryCta:
+    text: "Get an instant estimate"
+    link: "/blueprint"
 ---
 
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
 import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
-import HomeTop from "@/layouts/sections/HomeTop.astro";
-import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
 import AboutSection from "@/components/AboutSection/AboutSection.astro";
 import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
 import WrittenSection from "@/components/WrittenSection.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 
-{/* The whole page, section by section, in the same order as the homepage.
-    Every heading, description and query is set here, so this page's copy
-    is its own. */}
+{/* The page, section by section: the site's front-page hero, then — for
+    continuity, since this page grew out of the old homepage — the old
+    homepage's About (the statement reveal and stats, then the photo that grows
+    into a full-bleed background behind the testimonials) lifting off the old
+    projects filmstrip. Then the old lower section: written copy → animated
+    examples (benefits) → tools → articles, before the site's footer.
+    Every heading and description here is this page's own. */}
 
-{/* CURTAIN 1 — hero → About lift off the projects. */}
+<FrontPageHero
+  title="A website that actually brings you customers."
+  description="Fast, clear websites that turn visitors into calls and booked jobs."
+  primaryCTA={{ text: "Get an instant estimate", link: "/blueprint" }}
+  scrollTarget="#about"
+  testimonialsLink="#about"
+/>
+
+{/* About lifts off the projects. */}
 <CurtainReveal>
-  <HomeTop slot="top">
-    <FrontPageHero
-      headline="A website that actually brings you customers."
-      quote="Fast, clear websites that turn visitors into calls and booked jobs."
-      ctaText="Get an instant estimate"
-      ctaLink="/blueprint"
-      scrollTarget="#about"
-    />
-
+  <div slot="top" class="relative isolate bg-bg pt-16 lg:pt-24">
     <AboutSection
       id="about"
       statement="Most small-business sites look fine and do nothing. We build fast, clear sites that earn trust in seconds and make it easy for the right customers to call, book, or request a quote."
@@ -62,25 +82,23 @@ import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
       showStats
     >
       <div slot="expand-content" class="w-full">
-        <TestimonialCarousel id="testimonials-home" />
+        <TestimonialCarousel id="testimonials-websites" />
       </div>
     </AboutSection>
-  </HomeTop>
+  </div>
 
-  <div slot="bottom" id="work" class="bg-gradient">
+  <div slot="bottom" id="work" class="bg-bg">
     <ContentRenderer
       query={byTag("projects", "featured").orderBy(sortByOrder())}
       variant="FilmstripVariant"
       title={"Selected work\n& explorations"}
-      collectionUrl="/projects"
     />
   </div>
 </CurtainReveal>
 
-{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
-    closing CTA. Keep this panel taller than the viewport. */}
-<CurtainReveal>
-  <div slot="top" class="bg-gradient">
+{/* The old site's lower section: written copy → animated examples →
+    tools → articles. The site's own footer follows. */}
+<div class="bg-bg">
 <WrittenSection class="section-rule-t">
 
 ## What makes a small-business website generate leads?
@@ -95,13 +113,9 @@ It loads fast on a phone, says clearly what you do and where, shows real proof, 
 
 ## What you get
 
-- Custom design that matches your business
-- Copy that speaks to your customers
-- Mobile-first build
-- Click-to-call and booking options
-- Forms that reach your phone
-- Search and AI-ready structure
-- Hosting and ongoing care
+<div class="not-prose">
+  <ContentRenderer items={props.included.map((title) => ({ title }))} variant="CheckListVariant" id="websites-included" />
+</div>
 
 ## Process
 
@@ -114,36 +128,30 @@ It loads fast on a phone, says clearly what you do and where, shows real proof, 
 
 </WrittenSection>
 
-    <div class="section-rule-t">
-      <ContentRenderer
-        query={byTag("benefits", "websites").orderBy(sortByOrder())}
-        variant="BenefitsCardStackVariant"
-        id="benefits"
-        heading="Your website should help with things like this."
-        description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
-      />
-    </div>
-
-    <div class="bottom-content-section">
-      <ContentRenderer
-        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-        variant="TechnologiesVariant"
-        title="Featured Technologies"
-        description="These are some of the tools and platforms we use to build and support websites."
-      />
-    </div>
-
+  <div class="section-rule-t">
     <ContentRenderer
-      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-      variant="BlogVariant"
-      className="section-rule-t py-16! lg:py-24!"
-      columns="auto"
-      showButtonSection={false}
-      eyebrow="Latest Articles"
-      title="Latest Articles"
-      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+      query={byTag("benefits", "websites").orderBy(sortByOrder())}
+      variant="BenefitsCardStackVariant"
+      id="benefits"
+      heading="Your website should help with things like this."
+      description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
     />
   </div>
 
-  <HomeCtaSection slot="bottom" />
-</CurtainReveal>
+  <ContentRenderer
+    query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+    variant="TechnologiesVariant"
+    title="Featured Technologies"
+    description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+  />
+
+  <ContentRenderer
+    query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+    variant="BlogVariant"
+    className="py-16! lg:py-24!"
+    showButtonSection={false}
+    eyebrow="Latest Articles"
+    title="Latest Articles"
+    heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+  />
+</div>

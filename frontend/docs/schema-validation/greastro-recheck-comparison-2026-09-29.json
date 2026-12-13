@@ -1,0 +1,133 @@
+{
+  "pages": [
+    {
+      "path": "404.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "about-us/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "blog/first-post/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "blog/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "contact-us/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "cookie-policy/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "faq/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "links/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "privacy-policy/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "projects/ecommerce-platform/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "projects/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "services/digital-marketing/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "services/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "terms-of-service/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "testimonials/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    },
+    {
+      "path": "web-development/index.html",
+      "jsonld_matches": true,
+      "text_matches": true,
+      "links_match": true,
+      "canonical_matches": true
+    }
+  ],
+  "generated_files_match": {
+    "robots.txt": true,
+    "llms.txt": true,
+    "llms-full.txt": true
+  },
+  "sitemaps_parse": {
+    "sitemap.xml": "{http://www.sitemaps.org/schemas/sitemap/0.9}sitemapindex",
+    "sitemap-index.xml": "{http://www.sitemaps.org/schemas/sitemap/0.9}sitemapindex",
+    "sitemap-0.xml": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset"
+  }
+}

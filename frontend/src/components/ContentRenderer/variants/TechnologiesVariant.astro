@@ -7,14 +7,9 @@ import { toArray } from "@/utils/array";
 
 interface Props extends BaseVariantProps {}
 
-const {
-  items = [],
-  title,
-  description,
-  className = "",
-  id,
-  collectionTitle,
-} = Astro.props as Props;
+// TechStackSection carries its own "We've mastered the tools that matter"
+// heading (ported as-is from the 2026 site), so only the items are passed.
+const { items = [], className = "", id } = Astro.props as Props;
 
 const safeItems = toArray(items);
 ---
@@ -24,15 +19,7 @@ const safeItems = toArray(items);
   animate={false}
   class={`outer-section relative overflow-hidden border-y border-border-soft ${className}`.trim()}
 >
-  <!-- <div class="section-dim-border"></div> -->
-
   {safeItems.length > 0 && (
-    <TechStackSection
-      client:visible
-      technologies={safeItems}
-      eyebrow={collectionTitle ?? title}
-      title={title ?? collectionTitle}
-      description={description}
-    />
+    <TechStackSection client:visible technologies={safeItems} />
   )}
 </Section>

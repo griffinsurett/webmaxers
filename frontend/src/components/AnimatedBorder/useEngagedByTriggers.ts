@@ -7,7 +7,7 @@ import {
   useState,
   type MutableRefObject,
 } from "react";
-import { useVisibility } from "@/hooks/animations/useVisibility";
+import { useVisibility, type VisibilityOptions } from "@/hooks/animations/useVisibility";
 import {
   useHoverInteraction,
   type HoverIntentOptions,
@@ -35,7 +35,7 @@ interface EngagementOptions {
   hoverDelay?: number;
   unhoverIntent?: HoverIntentOptions;
   visibleRootMargin?: VisibleRootMarginConfig;
-  visibilityOptions?: IntersectionObserverInit;
+  visibilityOptions?: VisibilityOptions;
 }
 
 const normalizePx = (value?: number | string): string => {

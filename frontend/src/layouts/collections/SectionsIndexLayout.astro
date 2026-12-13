@@ -1,0 +1,38 @@
+---
+// src/layouts/collections/SectionsIndexLayout.astro
+/**
+ * SectionsIndexLayout — a collection index page (e.g. /services) whose
+ * `_meta.mdx` body declares the whole page, hero included, section by
+ * section and full width, the way ServiceLayout's item pages do.
+ *
+ * Use it (`indexLayout` in `_meta.mdx`) when the index is a designed page
+ * rather than a list; CollectionIndexLayout stays the default, with its
+ * SecondaryHero and the body inside the content container. Without a body
+ * this falls back to the collection's items in GridVariant.
+ */
+import type { CollectionKey } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query } from "@/utils/query";
+
+export interface Props {
+  Content?: any;
+  collectionName: CollectionKey;
+  collectionMeta: any;
+  seoProps: any;
+  hasContent?: boolean;
+  [key: string]: any;
+}
+
+const { Content, collectionName, seoProps, hasContent = false } = Astro.props as Props;
+---
+
+<BaseLayout {...seoProps}>
+  <main class="flex-1">
+    {hasContent && Content ? (
+      <Content />
+    ) : (
+      <ContentRenderer query={query(collectionName)} variant="GridVariant" />
+    )}
+  </main>
+</BaseLayout>

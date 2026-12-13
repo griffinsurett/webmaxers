@@ -9,8 +9,8 @@ const GTM_ID = import.meta.env.PUBLIC_GTM_ID;
 {GTM_ID && (
   <script is:inline define:vars={{ GTM_ID }}>
     (function () {
-      if (window.__webmaxxersGtmBridge) return;
-      window.__webmaxxersGtmBridge = true;
+      if (window.__greastroGtmBridge) return;
+      window.__greastroGtmBridge = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
       let loaded = false;

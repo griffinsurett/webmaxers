@@ -52,7 +52,7 @@ export default function LanguageDropdown({
   if (!open) return null;
 
   const containerClasses = [
-    "absolute top-full z-[60] mt-3 min-w-[220px] rounded-2xl border card-bg p-3 shadow-2xl backdrop-blur-xl",
+    "absolute top-full z-[60] mt-3 min-w-[220px] rounded-2xl border border-text/10 bg-surface p-3 shadow-xl backdrop-blur-xl",
     className,
   ]
     .filter(Boolean)
@@ -107,7 +107,7 @@ export default function LanguageDropdown({
                 </span>
               </span>
               {isActive && (
-                <span className="text-primary" role="img" aria-label="Currently selected language">
+                <span className="text-primary" aria-label="Currently selected language">
                   <svg
                     viewBox="0 0 24 24"
                     className="w-4 h-4"

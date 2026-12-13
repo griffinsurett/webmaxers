@@ -1,62 +1,40 @@
 // src/components/LoopTemplates/Portfolio/PortfolioScreenShowcase.tsx
-// Refactored to use shared types and ScrollableViewport component
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import ClientImage from "@/components/ClientImage";
+/**
+ * Portfolio Screen Showcase — the old site's portfolio carousel, inside a
+ * computer screen. Each project plays its desktop video to the end (or
+ * scrolls its full-site screenshot to the bottom), then slides left to make
+ * way for the next one, looping.
+ *
+ * The variant renders the first project as a still behind this island; it is
+ * hidden once the island mounts. With reduced motion the island renders
+ * nothing, so that still stays as a static preview.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
 import ScrollableViewport from "@/components/LoopComponents/Portfolio/ScrollableViewport";
-import KeyboardNavigableContainer from "./KeyboardNavigableContainer";
-import {
-  type PortfolioItemData,
-  type PortfolioMediaEntry,
-  normalizeItems,
-} from "@/components/LoopComponents/Portfolio/types";
+import type { PortfolioItemData, PortfolioMediaEntry } from "@/components/LoopComponents/Portfolio/types";
+import { useMotionPreference } from "@/hooks/useMotionPreference";
 
 interface PortfolioScreenShowcaseProps {
   items?: PortfolioItemData[];
-  className?: string;
   mediaEntries?: (PortfolioMediaEntry | undefined)[];
-  optimizeFirstImage?: boolean;
-  showDevOverlay?: boolean;
 }
 
-interface ScreenProps {
+interface SlideProps {
   item: PortfolioItemData;
   mediaEntry?: PortfolioMediaEntry;
-  totalSlides: number;
-  onCycleComplete: () => void;
+  onCycleComplete?: () => void;
   isActive: boolean;
-  isTransitioning?: boolean;
-  showDevOverlay?: boolean;
+  isTransitioning: boolean;
 }
 
 const SLIDE_TRANSITION_DURATION_MS = 750;
-const SHOWCASE_READY_EVENT = "portfolio-showcase:ready";
-const SHOWCASE_READY_DELAY_MS = 800;
+type Stage = "idle" | "pre" | "animating";
 
-function ComputerScreen({
-  item,
-  mediaEntry,
-  totalSlides,
-  onCycleComplete,
-  isActive,
-  isTransitioning = false,
-  showDevOverlay = false,
-}: ScreenProps) {
-  const [isHydrated, setIsHydrated] = useState(false);
+function Slide({ item, mediaEntry, onCycleComplete, isActive, isTransitioning }: SlideProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Restart the video when its slide arrives; pause it as it leaves.
   useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-
-  // Reset + play/pause video when slide activates/deactivates
-  useEffect(() => {
-    if (!isHydrated) return;
     const video = videoRef.current;
     if (!video) return;
     if (isActive && !isTransitioning) {
@@ -65,236 +43,116 @@ function ComputerScreen({
     } else {
       video.pause();
     }
-  }, [isActive, isTransitioning, isHydrated]);
+  }, [isActive, isTransitioning]);
 
-  const isVideo = typeof item.featuredVideo === "string" && item.featuredVideo.length > 0;
-  const handleCycleComplete = totalSlides > 1 ? onCycleComplete : undefined;
-
-  if (!isHydrated) {
+  if (item.featuredVideo) {
     return (
-      <div className="h-full w-full bg-linear-to-b from-bg2 via-bg to-bg/80" />
+      <video
+        ref={videoRef}
+        src={item.featuredVideo}
+        poster={mediaEntry?.src}
+        muted
+        playsInline
+        preload="metadata"
+        onEnded={onCycleComplete}
+        aria-hidden="true"
+        className="block h-full w-full object-cover object-top bg-black"
+      />
     );
   }
 
-  // Video slide: play to end, then advance
-  if (isVideo) {
-    return (
-      <div className="relative h-full w-full overflow-hidden bg-black">
-        <video
-          ref={videoRef}
-          src={item.featuredVideo}
-          muted
-          playsInline
-          preload="metadata"
-          onEnded={handleCycleComplete}
-          className="block h-full w-full object-cover object-top"
-        />
-      </div>
-    );
-  }
-
-  // Image slide: scroll to end via ScrollableViewport, then advance
-  if (!mediaEntry?.src) {
-    return (
-      <div className="flex h-full w-full items-center justify-center bg-linear-to-b from-bg2 via-bg to-bg/80 text-white/30">
-        Preview coming soon
-      </div>
-    );
-  }
+  if (!mediaEntry?.src) return <div className="h-full w-full bg-black" />;
 
   return (
-    <ScrollableViewport
-      isActive={isActive}
-      isTransitioning={isTransitioning}
-      onScrollComplete={handleCycleComplete}
-      resetOnActivate={true}
-      showDevOverlay={showDevOverlay}
-    >
-      <ClientImage
-        src={mediaEntry?.src}
-        srcSet={mediaEntry?.srcSet}
-        sizes={mediaEntry?.sizes}
-        sources={mediaEntry?.sources}
-        alt={mediaEntry?.alt || item.alt || item.title || "Project preview"}
-        width={mediaEntry?.width}
-        height={mediaEntry?.height}
-        loading={mediaEntry?.loading || "lazy"}
-        decoding={mediaEntry?.decoding || "async"}
-        fetchPriority={mediaEntry?.fetchPriority || "auto"}
-        draggable={false}
-        className="block h-auto min-h-full w-full select-none object-cover object-top"
-      />
+    <ScrollableViewport isActive={isActive} isTransitioning={isTransitioning} onScrollComplete={onCycleComplete}>
+      <picture>
+        {mediaEntry.sources?.map((source) => (
+          <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={source.sizes ?? mediaEntry.sizes} />
+        ))}
+        <img
+          src={mediaEntry.src}
+          srcSet={mediaEntry.srcSet}
+          sizes={mediaEntry.sizes}
+          alt=""
+          width={mediaEntry.width}
+          height={mediaEntry.height}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="block h-auto min-h-full w-full select-none object-cover object-top"
+        />
+      </picture>
     </ScrollableViewport>
   );
 }
 
-export default function PortfolioScreenShowcase({
-  items = [],
-  className = "",
-  mediaEntries: mediaEntriesProp = [],
-  showDevOverlay = false,
-}: PortfolioScreenShowcaseProps) {
-  const slides = useMemo(() => normalizeItems(items), [items]);
-  const mediaEntries = useMemo(() => normalizeItems(mediaEntriesProp), [mediaEntriesProp]);
-
+export default function PortfolioScreenShowcase({ items = [], mediaEntries = [] }: PortfolioScreenShowcaseProps) {
+  const reduceMotion = useMotionPreference();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
-  const [transitionStage, setTransitionStage] = useState<"idle" | "pre" | "animating">("idle");
-  const transitionTimerRef = useRef<number | null>(null);
-  const transitionFrameRef = useRef<number | null>(null);
-  const readyEventSentRef = useRef(false);
+  const [stage, setStage] = useState<Stage>("idle");
+  const timerRef = useRef<number | null>(null);
+  const frameRef = useRef<number | null>(null);
 
-  // Hide SSR placeholder when component mounts
+  // Once mounted, hide this screen's server-rendered still.
   useEffect(() => {
-    const container = document.querySelector('[data-portfolio-container]');
-    const placeholder = container?.querySelector('[data-ssr-placeholder]');
-    if (placeholder instanceof HTMLElement) {
-      placeholder.style.opacity = '0';
-      placeholder.style.visibility = 'hidden';
-      placeholder.style.pointerEvents = 'none';
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!slides.length || readyEventSentRef.current) return;
-    readyEventSentRef.current = true;
-    const timer = window.setTimeout(() => {
-      window.dispatchEvent(new CustomEvent(SHOWCASE_READY_EVENT));
-    }, SHOWCASE_READY_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [slides.length]);
-
-  useEffect(() => {
-    if (!slides.length) {
-      setActiveIndex(0);
-      setPrevIndex(null);
-      setTransitionStage("idle");
-      return;
-    }
-    setActiveIndex((prev) => (prev >= slides.length ? 0 : prev));
-  }, [slides.length]);
+    if (reduceMotion) return;
+    const still = rootRef.current?.closest("[data-portfolio-container]")?.querySelector("[data-ssr-placeholder]");
+    if (still instanceof HTMLElement) still.style.visibility = "hidden";
+    return () => {
+      if (still instanceof HTMLElement) still.style.visibility = "";
+    };
+  }, [reduceMotion]);
 
   useEffect(
     () => () => {
-      if (transitionTimerRef.current) {
-        window.clearTimeout(transitionTimerRef.current);
-        transitionTimerRef.current = null;
-      }
-      if (transitionFrameRef.current) {
-        cancelAnimationFrame(transitionFrameRef.current);
-        transitionFrameRef.current = null;
-      }
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
     },
     [],
   );
 
-  const startSlideTransition = useCallback(
-    (targetIndex: number) => {
-      if (typeof window === "undefined") return;
-      setPrevIndex(activeIndex);
-      setActiveIndex(targetIndex);
-      setTransitionStage("pre");
+  const advance = useCallback(() => {
+    if (items.length <= 1 || stage !== "idle") return;
+    setPrevIndex(activeIndex);
+    setActiveIndex((activeIndex + 1) % items.length);
+    setStage("pre");
+    // Two frames so the incoming slide paints off-screen before it slides in.
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = requestAnimationFrame(() => setStage("animating"));
+    });
+    timerRef.current = window.setTimeout(() => {
+      setStage("idle");
+      setPrevIndex(null);
+    }, SLIDE_TRANSITION_DURATION_MS);
+  }, [activeIndex, items.length, stage]);
 
-      if (transitionFrameRef.current) {
-        cancelAnimationFrame(transitionFrameRef.current);
-        transitionFrameRef.current = null;
-      }
-
-      transitionFrameRef.current = requestAnimationFrame(() => {
-        transitionFrameRef.current = requestAnimationFrame(() => {
-          setTransitionStage("animating");
-        });
-      });
-
-      if (transitionTimerRef.current) {
-        window.clearTimeout(transitionTimerRef.current);
-        transitionTimerRef.current = null;
-      }
-
-      transitionTimerRef.current = window.setTimeout(() => {
-        setTransitionStage("idle");
-        setPrevIndex(null);
-      }, SLIDE_TRANSITION_DURATION_MS);
-    },
-    [activeIndex],
-  );
-
-  const handleCycleComplete = useCallback(() => {
-    if (!slides.length || slides.length <= 1) return;
-    if (transitionStage !== "idle") return;
-    const nextIndex = (activeIndex + 1) % slides.length;
-    startSlideTransition(nextIndex);
-  }, [activeIndex, slides.length, startSlideTransition, transitionStage]);
-
-  const goToPrevious = useCallback(() => {
-    if (!slides.length || slides.length <= 1) return;
-    if (transitionStage !== "idle") return;
-    const prevIdx = activeIndex === 0 ? slides.length - 1 : activeIndex - 1;
-    startSlideTransition(prevIdx);
-  }, [activeIndex, slides.length, startSlideTransition, transitionStage]);
-
-  const goToNext = useCallback(() => {
-    if (!slides.length || slides.length <= 1) return;
-    if (transitionStage !== "idle") return;
-    const nextIdx = (activeIndex + 1) % slides.length;
-    startSlideTransition(nextIdx);
-  }, [activeIndex, slides.length, startSlideTransition, transitionStage]);
-
-  if (!slides.length) return null;
-
-  const baseTransitionClass =
-    "absolute inset-0 transition-transform transition-opacity duration-[750ms] ease-[cubic-bezier(0.4,0,0.2,1)]";
+  if (!items.length || reduceMotion) return null;
 
   return (
-    <KeyboardNavigableContainer
-      onPrevious={goToPrevious}
-      onNext={goToNext}
-      className={`portfolio-showcase-mounted relative h-full ${className}`.trim()}
-      ariaLabel="Portfolio showcase. Use left and right arrow keys to navigate."
-    >
-      <div className="relative h-full w-full overflow-hidden">
-        {slides.map((item, slideIndex) => {
-          const isActive = slideIndex === activeIndex;
-          const isPrev = slideIndex === prevIndex;
-          const isVisible = isActive || (isPrev && transitionStage !== "idle");
+    <div ref={rootRef} className="relative h-full w-full overflow-hidden">
+      {items.map((item, i) => {
+        const isActive = i === activeIndex;
+        const isLeaving = i === prevIndex && stage !== "idle";
+        if (!isActive && !isLeaving) return null;
 
-          const shouldMount = isActive || (isPrev && transitionStage !== "idle");
-          if (!shouldMount) return null;
-
-          let translateClass = "translate-x-full";
-          if (isPrev && transitionStage !== "idle") {
-            translateClass = "-translate-x-full";
-          } else if (isActive) {
-            if (transitionStage === "idle" || prevIndex === null) {
-              translateClass = "translate-x-0";
-            } else if (transitionStage === "pre") {
-              translateClass = "translate-x-full";
-            } else {
-              translateClass = "translate-x-0";
-            }
-          }
-
-          return (
-            <div
-              key={item.id ?? slideIndex}
-              className={`${baseTransitionClass} shadow-2xl ${translateClass} ${
-                isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
-              }`}
-              aria-hidden={isActive ? "false" : "true"}
-            >
-              <ComputerScreen
-                item={item}
-                mediaEntry={mediaEntries[slideIndex]}
-                totalSlides={slides.length || 1}
-                onCycleComplete={handleCycleComplete}
-                isActive={isActive}
-                isTransitioning={transitionStage !== "idle"}
-                showDevOverlay={showDevOverlay}
-              />
-            </div>
-          );
-        })}
-      </div>
-    </KeyboardNavigableContainer>
+        const position = isLeaving ? "-translate-x-full" : stage === "pre" ? "translate-x-full" : "translate-x-0";
+        return (
+          <div
+            key={item.id ?? i}
+            className={`absolute inset-0 transition-transform duration-[750ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${position}`}
+          >
+            <Slide
+              item={item}
+              mediaEntry={mediaEntries[i]}
+              onCycleComplete={items.length > 1 ? advance : undefined}
+              isActive={isActive}
+              isTransitioning={stage !== "idle"}
+            />
+          </div>
+        );
+      })}
+    </div>
   );
 }

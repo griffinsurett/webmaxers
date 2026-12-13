@@ -2,39 +2,65 @@
 // src/layouts/BaseLayout.astro
 /**
  * Base Layout - Root HTML Structure
+ * 
+ * The foundation layout for all pages in the application.
+ * Provides:
+ * - HTML document structure
+ * - Head section with meta tags, SEO, theme setup
+ * - Body with main content slot, header and footer
+ * - The cookie consent banner (always, whatever the footer)
+ * - Global styles import
  *
- * Minimal document layout shared by all pages.
- * Site-specific chrome such as the header and footer should be composed
- * in higher-level layouts built on top of this one.
+ * Footer per page or page type (a page, or a collection layout):
+ * - default: the site footer (Footer.astro)
+ * - a different footer: pass it in the footer slot,
+ *     <BaseLayout …><MinimalFooter slot="footer" /></BaseLayout>
+ * - no footer: <BaseLayout footer={false}>
+ * `header={false}` drops the header the same way (full-screen pages).
+ * `footerCta` swaps the site footer's call to action (any fields).
+ * 
+ * All other layouts should extend or use this as their base.
+ * Ensures consistent structure and metadata across the entire site.
  */
 
-// Note: fonts.css and global.css are imported in Theme.astro
-import SchemaBoundary from "@/components/Schema/SchemaBoundary.astro";
-import { initializeBreadcrumbs } from "@/utils/breadcrumbs";
-import { setPageCanonicalUrl } from "@/utils/seo";
+import "../styles/global.css";
+import HeadTags from "./HeadTags.astro";
 import SEO from "./SEO.astro";
-import { siteData } from "@/content/siteData";
+import { siteData } from "@site/content/siteData";
 import Theme from "./Theme.astro";
-
-// Integration bundles - consolidate all integration scripts
-import IntHeadScripts from "@/integrations/IntHeadScripts.astro";
-import IntBodyScripts from "@/integrations/IntBodyScripts.astro";
+import BodyTags from "./BodyTags.astro";
+import Header from "./Header.astro"; 
+import Footer from "./Footer.astro";
+import type { ClosingCta } from "@/content/siteData";
+import SchemaBoundary from "@/components/Schema/SchemaBoundary.astro";
 import IntFooterScripts from "@/integrations/IntFooterScripts.astro";
 import PreferencesLayout from "./PreferencesLayout.astro";
 import PlayForDiscountPopupHost from "@/components/PlayForDiscountPopup/PlayForDiscountPopupHost.astro";
+import { initializeBreadcrumbs } from "@/utils/breadcrumbs";
+import { setPageCanonicalUrl } from "@/utils/seo";
 
 export interface Props {
-  [key: string]: any;
+  /** Site header. `false` for full-screen pages such as /game. */
+  header?: boolean;
+  /** Footer: `false` for none. To use a different footer, pass it in the
+   *  `footer` slot instead (it replaces the site footer). */
+  footer?: boolean;
+  /** This page's footer call to action (site footer only); fields left out
+   *  use the sitewide `closingCtaData`. */
+  footerCta?: Partial<ClosingCta>;
+  /** Drop floating furniture (the Ask AI bar and the promo popup). */
+  noChat?: boolean;
+  /** Replaces the <body> classes. */
+  bodyClass?: string;
+  [key: string]: any;  // Accept any props for SEO component
 }
 
 const {
-  bodyClass = "antialiased",
-  mainClass = "",
-  mainId = "main-content",
-  mainRole = "main",
-  mainAriaLabel = "Main content",
-  showSkipLink = true,
+  header = true,
+  footer = true,
+  footerCta,
   noChat = false,
+  bodyClass = "antialiased bg-bg text-text",
   ...seoProps
 } = Astro.props;
 setPageCanonicalUrl(Astro.locals, Astro.url.pathname, seoProps.seo);
@@ -46,14 +72,19 @@ await initializeBreadcrumbs(Astro, { title: seoProps.title, items: seoProps.brea
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <Theme />
     <meta name="generator" content={Astro.generator} />
 
+    {/* Theme setup (favicons, theme color) */}
+    <Theme />
+    
     {/* SEO meta tags */}
     <SEO title={seoProps.title} {...seoProps} />
+    
+    {/* Additional head tags (analytics scripts, etc.) */}
+    <HeadTags />
 
-    {/* Integration head scripts (GTM, Consent, Accessibility, Language Detection) */}
-    <IntHeadScripts />
+    {/* Page-specific head content from layouts (e.g. a page subject's schema). */}
+    <slot name="head" />
 
     {/* Optional noindex for unpublished content */}
     {seoProps.noindex && <meta name="robots" content="noindex,nofollow" />}
@@ -61,44 +92,29 @@ await initializeBreadcrumbs(Astro, { title: seoProps.title, items: seoProps.brea
 
   <body class={bodyClass}>
     <SchemaBoundary>
-    {showSkipLink && (
-      <a
-        href={`#${mainId}`}
-        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-9999 focus:px-6 focus:py-3 focus:bg-primary focus:text-white focus:font-semibold focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-heading focus:ring-offset-2"
-      >
-        Skip to main content
-      </a>
-    )}
+    {header && <Header />}
 
-    {/* Integration body scripts (Vercel Analytics, Translation) */}
-    <IntBodyScripts />
+    {/* Body-level scripts and elements */}
+    <BodyTags />
 
-    <slot name="before-main" />
-
-    <main
-      id={mainId}
-      class={mainClass}
-      tabindex="-1"
-      role={mainRole}
-      aria-label={mainAriaLabel}
-    >
+    {/* Main app container with flex column for sticky footer */}
+    <div id="app" class="min-h-screen flex flex-col">
+      {/* Page content goes here */}
       <slot />
-    </main>
+      
+      {/* Footer at bottom: the page's own (the `footer` slot), else the site
+          footer; none when `footer={false}`. */}
+      {footer && <slot name="footer"><Footer cta={footerCta} /></slot>}
+    </div>
 
-    <slot name="after-main" />
+    {/* Consent banner and its scripts, independent of the footer: consent is a
+        legal requirement, never switched off. The visible "Your Privacy
+        Choices" control lives in the site footer's legal links. */}
+    <PreferencesLayout showButtons={false} />
 
-    {/* Integration footer scripts (chat widget, etc.) */}
+    {/* Floating furniture: the Ask AI bar and the "Play for a discount" popup */}
     {!noChat && <IntFooterScripts />}
-
-    {/* "Play for a discount" popup — INSIDE the noChat gate, unlike consent:
-        this is promotional, not a legal requirement, so any page that rejects
-        floating furniture (the game itself) rejects this too. The host adds a
-        /game check of its own and reads all copy/timing from siteData. */}
     {!noChat && <PlayForDiscountPopupHost />}
-
-    {/* Consent banner — outside the noChat gate on purpose: consent is a legal
-        requirement and must not be switchable off with the chat widget. */}
-    <PreferencesLayout />
-      </SchemaBoundary>
+    </SchemaBoundary>
   </body>
 </html>

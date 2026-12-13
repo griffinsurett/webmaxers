@@ -1,0 +1,61 @@
+---
+// src/layouts/sections/AboutSection.astro
+/**
+ * About band under a page hero: the page's own statement and two supporting
+ * paragraphs, then the headline stats and client testimonials (both from
+ * their collections). Used on service and industry pages; every page passes
+ * its own copy, so no two pages share it.
+ */
+import Button from "@/components/Button/Button";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder } from "@/utils/query";
+
+interface Props {
+  id?: string;
+  statement: string;
+  leftText?: string;
+  rightText?: string;
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+const {
+  id = "about",
+  statement,
+  leftText,
+  rightText,
+  ctaText,
+  ctaLink,
+} = Astro.props as Props;
+---
+
+<section id={id} class="container mx-auto px-4 py-16 lg:py-24">
+  <p class="text-2xl md:text-3xl leading-snug text-heading max-w-4xl">{statement}</p>
+
+  {(leftText || rightText) && (
+    <div class="mt-10 grid gap-8 md:grid-cols-2 max-w-4xl">
+      {leftText && <p class="text-lg text-text">{leftText}</p>}
+      {rightText && <p class="text-lg text-text">{rightText}</p>}
+    </div>
+  )}
+
+  {ctaText && ctaLink && (
+    <div class="mt-10">
+      <Button href={ctaLink} variant="secondary">{ctaText}</Button>
+    </div>
+  )}
+
+  <ContentRenderer
+    query={query("stats").orderBy(sortByOrder())}
+    variant="StatCountersVariant"
+    id={`${id}-stats`}
+    showHeadingSection={false}
+    className="mt-14"
+  />
+
+  <ContentRenderer
+    query={query("testimonials").orderBy(sortByOrder())}
+    variant="TestimonialVariant"
+    id={`${id}-testimonials`}
+  />
+</section>

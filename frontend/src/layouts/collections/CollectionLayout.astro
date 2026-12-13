@@ -2,18 +2,18 @@
 // src/layouts/collections/CollectionLayout.astro
 /**
  * Collection Layout - Default Item Page Layout
- *
+ * 
  * The standard layout for individual collection items.
  * Features:
- * - Uses BreadcrumbHeroCenter
+ * - Uses SecondaryHero with bannerImage (or default)
  * - Metadata display (date, author, reading time)
  * - MDX content rendering
  */
-import SiteLayout from "@/layouts/SiteLayout.astro";
-import BreadcrumbHeroCenter from "@/layouts/heroes/BreadcrumbHeroCenter.astro";
-import type { CollectionLayoutProps } from "./types";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SecondaryHero from '@/layouts/SecondaryHero.astro';
+import type { CollectionLayoutProps } from './types';
 
-const {
+const { 
   entry,
   collection,
   collectionMeta,
@@ -25,24 +25,28 @@ const {
 
 const data = entry?.data || {};
 ---
-
-<SiteLayout {...seoProps}>
+<BaseLayout {...seoProps}>
+  {/* Lets a wrapping routed layout add to <head> (e.g. a page subject's schema). */}
+  <slot name="head" slot="head" />
+  <main class="flex-1">
     {/* Hero section - always displayed */}
-    <BreadcrumbHeroCenter
+    <SecondaryHero
       title={data.title}
       heading={data.heading}
       description={data.description}
-      minHeight="60vh"
+      image={data.bannerImage}
+      publishDate={data.publishDate}
+      author={data.author}
+      readingTime={data.readingTime}
     />
 
     {/* MDX content */}
-    {
-      Content && (
-        <article class="container mx-auto px-4 py-8 md:py-12">
-          <div class="prose prose-lg max-w-4xl mx-auto">
-            <Content />
-          </div>
-        </article>
-      )
-    }
-</SiteLayout>
+    {Content && (
+      <article class="container mx-auto px-4 py-8 md:py-12">
+        <div class="prose prose-lg max-w-4xl mx-auto">
+          <Content />
+        </div>
+      </article>
+    )}
+  </main>
+</BaseLayout>

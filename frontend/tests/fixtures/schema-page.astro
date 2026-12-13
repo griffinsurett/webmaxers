@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
+import ContentBridge from '@/components/ContentRenderer/ContentBridge/ContentBridge.astro';
+import { resolveSubject, resolveSchema } from '@/utils/schema/resolve';
+import Schema from '@/components/Schema/Schema.astro';
+import { query } from '@/utils/query';
+const service = await query('services').first();
+const course = await resolveSchema({ kind: 'course', entry: { id: 'example-course', title: 'Example course', description: 'A schema validation example', instructor: 'jane-doe', courseMode: 'Online', courseWorkload: 'PT4H', price: '$20.00', length: 'Monthly' }, pathname: Astro.url.pathname, locals: Astro.locals });
+const product = await resolveSchema({ kind: 'product', entry: { id: 'example-product', title: 'Example product', description: 'A schema validation example', price: '0' }, pathname: Astro.url.pathname, locals: Astro.locals });
+const subject = service ? await resolveSubject(Astro, { kind: 'service', entry: service }) : null;
+---
+<BaseLayout title="Schema lifecycle fixture" noindex>
+  <Schema node={subject} />
+  <Schema node={course} />
+  <Schema node={product} />
+  <ContentRenderer items={[{ id: "review-a", title: "Reviewer A", description: "Rated review", rating: 4 }]} variant="TestimonialVariant" />
+  <ContentRenderer items={[{ id: "review-b", title: "Reviewer B", description: "Unrated review" }]} variant="TestimonialVariant" />
+  <ContentRenderer query={query('faq').limit(1)} variant="AccordionVariant" />
+  <ContentRenderer query={query('faq')} variant="AccordionVariant" />
+  <ContentBridge schema="faq" includeDescription descriptionClassName="mb-4" bridgeId="description-fixture" items={[
+    { id: 'description-only', title: 'Description only?', description: 'A < B & C' },
+    { id: 'description-and-body', title: 'Introduction and body?', description: 'Start here.', content: '<p>Then read <strong>these details</strong>.</p>' },
+  ]} />
+  <ContentBridge schema="faq" bridgeId="no-description-fixture" items={[
+    { id: 'description-not-displayed', title: 'Undisplayed description?', description: 'This description is not rendered.' },
+  ]} />
+  <ContentRenderer items={[{ id: 'not-faq', title: 'Not a question', content: 'Not an answer' }]} variant="AccordionVariant" />
+</BaseLayout>

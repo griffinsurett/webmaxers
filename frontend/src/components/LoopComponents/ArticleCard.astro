@@ -2,13 +2,12 @@
 // src/components/LoopComponents/ArticleCard.astro
 /**
  * Article Card — the editorial (webmaxers) blog card: hairline cover image,
- * date · tag meta, light title, 2-line description, "Read article" link.
+ * date · tag meta, light title, 2-line description, "Read article →" link.
  * The single card look for BlogVariant.
  */
 
 import { resolveImageMetadata, getImageAlt } from "@/utils/images";
 import { getImage } from "astro:assets";
-import Button from "@/components/Button/Button";
 
 export interface Props {
   title: string;
@@ -105,17 +104,12 @@ const dateLabel = displayDate
   {description && <p class="ac-dark__desc">{description}</p>}
 
   {url && (
-    <Button
-      variant="secondary"
-      href={url}
-      size="sm"
-      // mt-auto pins the link to the card's foot, so cards in one row line
-      // their links up even when the titles wrap to different heights; pt-4
-      // keeps the gap above it that the old mt-4 gave.
-      className="ac-dark__link mt-auto pt-4 self-start"
-    >
-      Read article
-    </Button>
+    // The site's card link ("Learn more →" on the icon and feature cards).
+    // mt-auto pins it to the card's foot so links in one row line up.
+    <a href={url} class="mt-auto pt-6 self-start inline-flex items-center gap-2 text-heading font-medium no-underline">
+      Read article<span class="sr-only">: {title}</span>
+      <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+    </a>
   )}
 </article>
 

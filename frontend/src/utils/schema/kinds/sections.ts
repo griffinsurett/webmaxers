@@ -51,6 +51,9 @@ export const reviews: ListKind = {
     for (const item of items) {
       if (!item.author || !item.body || (item.hasTarget && !item.target)) continue;
       const target = item.target ?? { "@id": BUSINESS_ID, "@type": BUSINESS_TYPE, name: BUSINESS_NAME, url: BUSINESS_URL };
+      // Person does not support review/aggregateRating. A personal site can
+      // still review a referenced Service/Product/Course; never rate its owner.
+      if (target["@type"] === "Person") continue;
       const group: { target: Record<string, any>; reviews: Record<string, any>[] } = groups.get(target["@id"]) ?? { target, reviews: [] };
       group.reviews.push({
         "@type": "Review",

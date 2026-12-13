@@ -6,26 +6,17 @@
  * Consolidates all integration components that should appear in/near the footer.
  * This is primarily for UI components that need to be at the end of the DOM.
  *
- * Currently a placeholder - add footer-level integration components here as needed.
- * Examples of what could go here:
- * - Cookie consent banner (if not lazy-loaded elsewhere)
- * - Chat widgets
- * - Feedback modals
- * - Any deferred UI that should render last
+ * Add other deferred, end-of-DOM UI (feedback modals, widgets) here too.
  *
- * Usage in BaseLayout.astro:
+ * Mounted in BaseLayout.astro after the app container:
  *   <Footer />
  *   <IntFooterScripts />
  */
 
-// Import footer-level integration components here as needed
-// Chat widget: the webmaxers "Ask AI" UI — a fixed bottom-centre "Ask a question"
-// bar that opens a centered modal with suggestion chips + input. UI-ONLY (no
-// backend; submitting/chips just fill the field). Replaces the old ChatBot widget.
-// The previous ChatBot lives at @/integrations/chatbot/chatbot.integration.astro
-// if it's ever needed again.
+// Ask AI: the fixed bottom-centre "Ask a question" bar. It shows once the hero
+// is scrolled past, hides while the footer is on screen, and opens a chat modal
+// answered by /api/chat from the site's generated knowledge base.
 import AskAi from "@/components/AskAi/AskAi";
-import ChatBot from "@/integrations/chatbot/chatbot.integration.astro";
 ---
 
 <!-- Footer-level integration components -->

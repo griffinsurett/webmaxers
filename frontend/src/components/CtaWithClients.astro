@@ -1,0 +1,67 @@
+---
+// src/components/CtaWithClients.astro
+/**
+ * CTA With Clients — the centered action row from the homepage hero: the
+ * primary button beside the testimonial circles (featured client faces and the
+ * happy-client counter, linking to the page's testimonials). Shared by
+ * FrontPageHero and ComparisonVariant so both rows stay identical.
+ */
+import Button from "@/components/Button/Button";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query } from "@/utils/query";
+
+interface Props {
+  id: string;
+  ctaText?: string;
+  ctaLink?: string;
+  /** Quieter second button (ghost), e.g. the hero's secondary action. */
+  secondaryText?: string;
+  secondaryLink?: string;
+  /** Show the client circles + counter beside the button (default true). */
+  showClients?: boolean;
+  /** Where the client circles link: the page's testimonials section. */
+  clientsLink?: string;
+  class?: string;
+}
+
+const {
+  id,
+  ctaText,
+  ctaLink,
+  secondaryText,
+  secondaryLink,
+  showClients = true,
+  clientsLink = "#about-testimonials",
+  class: className = "",
+} = Astro.props as Props;
+
+const linkAttrs = (link: string) =>
+  /^https?:\/\//.test(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<div class:list={["flex flex-wrap items-center justify-center gap-x-8 gap-y-6", className]}>
+  {ctaText && ctaLink && (
+    <Button href={ctaLink} variant="primary" size="lg" rightIcon="lu:arrow-up-right" {...linkAttrs(ctaLink)}>
+      {ctaText}
+    </Button>
+  )}
+  {secondaryText && secondaryLink && (
+    <Button href={secondaryLink} variant="ghost" size="lg" {...linkAttrs(secondaryLink)}>
+      {secondaryText}
+    </Button>
+  )}
+  {showClients && (
+    <ContentRenderer
+      query={query("testimonials").where((entry) => entry.data.featured === true).limit(3)}
+      variant="TestimonialCirclesCounterVariant"
+      id={`${id}-clients`}
+      className="text-left"
+      counterStart={10}
+      counterEnd={100}
+      counterDuration={1800}
+      counterSuffix="+"
+      counterLabel="Happy Clients"
+      link={clientsLink}
+    />
+  )}
+</div>

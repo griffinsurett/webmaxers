@@ -1,10 +1,13 @@
 ---
 // src/components/ContentRenderer/variants/AccordionVariant.astro
 /**
- * AccordionVariant
- * Full-width editorial accordion with centered heading and minimal row styling.
- * Uses ContentBridge so React accordions can consume Astro content.
- * Registers the rendered FAQ answers through ContentBridge.
+ * AccordionVariant — the FAQ layout: a centred SectionHeading (with the site
+ * eyebrow), then FaqAccordion's full-width question rows.
+ *
+ * Answers are MDX rendered through ContentBridge, which hands them to the
+ * React accordion. For FAQ collections the bridge also registers the same
+ * rendered answers with the page's schema collector; other accordions opt in
+ * with `schema`.
  */
 
 import type { BaseVariantProps } from "../ContentRenderer.types";
@@ -12,17 +15,18 @@ import ContentBridge from "../ContentBridge/ContentBridge.astro";
 import FaqAccordion from "@/components/LoopTemplates/FaqAccordion";
 import Button from "@/components/Button/Button";
 import SectionHeading from "@/components/SectionHeading.astro";
-import Section from "@/components/Section.astro";
+import type { KindName } from "@/utils/schema/kinds";
 import { shouldShowCollectionCTA } from "../utils/helpers";
-import { toArray } from "@/utils/array";
 
 interface Props extends BaseVariantProps {
   allowMultiple?: boolean;
-  ctaHref?: string;
-  ctaText?: string;
-  /** Defaults on for the FAQ collection. Other question collections can opt in. */
-  schema?: boolean;
+  /** Structured data for what this accordion shows: questions → "faq" (the
+   *  inferred only for the faq collection). */
+  schema?: KindName | false;
   collectionName?: string;
+  /** The "View All" link under the questions. Off when the page offers its own
+   *  way on (e.g. the homepage's "Still have a question?" panel). */
+  showCollectionCta?: boolean;
 }
 
 const {
@@ -32,78 +36,57 @@ const {
   description,
   className = "",
   allowMultiple = false,
+  collectionName,
+  schema = collectionName === "faq" ? "faq" : false,
   collectionUrl,
   collectionTitle,
   id,
-  ctaHref,
-  ctaText,
-  showButtonSection = true,
-  collectionName,
-  schema = collectionName === "faq",
+  showCollectionCta = true,
 } = Astro.props as Props;
 
-const safeItems = toArray(items);
-const sectionTitle = title ?? collectionTitle;
-const showHeader = Boolean(sectionTitle || heading || description);
+const viewAllText = `View All ${collectionTitle || ""}`.trim();
+// On the FAQ page the page hero is the header, so the section adds no
+// heading and only a little space of its own.
+const showHeader = Boolean(title || heading || description);
+const bridgeId = id || "accordion";
 ---
 
-<Section
-  id={id}
-  class={`outer-section relative ${className}`.trim()}
->
-  <div class="inner-section mx-auto max-w-7xl">
-    {
-      showHeader && (
-        <div class="mx-auto mb-14 max-w-3xl text-center md:mb-16">
-          <SectionHeading
-            title={sectionTitle}
-            heading={heading}
-            description={description}
-            className="text-center max-w-3xl"
-            titleClassName="tracking-[0.25em]"
-            headingClassName="h2 mb-4"
-            descriptionClassName="large-text text-text"
-          />
-        </div>
-      )
-    }
+<section id={id} class:list={[showHeader ? "py-24 md:py-32" : "py-8", className]}>
+  <div class="container mx-auto px-6 max-w-6xl">
+    {showHeader && (
+      <SectionHeading title={title} heading={heading} description={description} class="mb-14 md:mb-16" />
+    )}
 
     {
-      safeItems.length > 0 && (
-        <ContentBridge items={safeItems} bridgeId={id} schema={schema ? "faq" : false} includeDescription descriptionClassName="mb-4">
-          <Fragment slot="default">
-            <FaqAccordion
-              items={safeItems.map((item, index) => ({
-                id: item.id,
-                title: item.title || "Untitled",
-                contentSlotId: `${id}-slot-${index}`,
-              }))}
-              allowMultiple={allowMultiple}
-              className="mx-auto max-w-6xl"
-              client:visible
-            />
-          </Fragment>
+      items.length > 0 && (
+        <ContentBridge
+          items={items}
+          bridgeId={bridgeId}
+          schema={schema}
+          includeDescription
+          descriptionClassName="mb-4"
+        >
+          <FaqAccordion
+            items={items.map((item, index) => ({
+              id: item.id,
+              title: item.title || "Untitled",
+              contentSlotId: `${bridgeId}-slot-${index}`,
+            }))}
+            allowMultiple={allowMultiple}
+            client:visible
+          />
         </ContentBridge>
       )
     }
 
     {
-      showButtonSection &&
-        shouldShowCollectionCTA(collectionUrl, safeItems.length) &&
-        (ctaText || title || collectionTitle) &&
-        (ctaHref || collectionUrl) && (
-          <div class="buttons-section-center mt-10">
-            <Button
-              client:visible
-              href={ctaHref ?? collectionUrl}
-              rightIcon="lu:arrow-right"
-              variant="secondary"
-              size="lg"
-            >
-              {ctaText ?? `View All ${(title ?? collectionTitle ?? "").trim()}`}
-            </Button>
-          </div>
-        )
+      showCollectionCta && shouldShowCollectionCTA(collectionUrl, items.length) && (
+        <div class="mt-12 text-center">
+          <Button href={collectionUrl} rightIcon="lu:arrow-up-right" variant="primary" size="lg">
+            {viewAllText}
+          </Button>
+        </div>
+      )
     }
   </div>
-</Section>
+</section>

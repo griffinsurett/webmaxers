@@ -1,0 +1,104 @@
+---
+// src/layouts/sections/CtaPanel.astro
+/**
+ * CTA Panel — a box with the cards' lit accent border and glow (held on, not
+ * on hover: .accent-card--lit) that offers the visitor a next step: eyebrow,
+ * a large heading and a short line on the left; a prompt, the actions and an
+ * optional small note on the right (stacked on phones). Every page passes its
+ * own copy. Used under the homepage FAQ ("see more questions, or ask yours").
+ *
+ * Actions use the site's call-to-action buttons: the main one is the white
+ * pill with the up-right arrow, the second the quieter text link beside it.
+ */
+import Button from "@/components/Button/Button";
+
+interface Action {
+  text: string;
+  link: string;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  /** Each entry is its own line of the heading. */
+  heading: string[];
+  text?: string;
+  /** Short line above the actions. */
+  prompt?: string;
+  primary: Action;
+  secondary?: Action;
+  /** Small print under the actions, with an optional trailing link. */
+  note?: { text: string; linkText?: string; link?: string };
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  heading,
+  text,
+  prompt,
+  primary,
+  secondary,
+  note,
+  class: className = "",
+} = Astro.props as Props;
+
+const linkAttrs = (link?: string) =>
+  link && /^https?:\/\//.test(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<section id={id} class:list={["px-6 pb-24 md:pb-32", className]}>
+  <div class="cta-panel accent-card accent-card--lit container mx-auto max-w-6xl rounded-2xl p-8 md:p-12 lg:p-16 grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div>
+      {eyebrow && <span class="section-pretitle !mb-6">{eyebrow}</span>}
+      <h2 class="m-0 text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.1] text-heading">
+        {heading.map((line) => <span class="block">{line}</span>)}
+      </h2>
+      {text && <p class="mt-6 mb-0 max-w-xl text-lg md:text-xl font-light leading-relaxed text-heading/80">{text}</p>}
+    </div>
+
+    <div>
+      {prompt && <p class="mt-0 mb-6 text-lg md:text-xl text-heading">{prompt}</p>}
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <Button href={primary.link} variant="primary" size="lg" rightIcon="lu:arrow-up-right" {...linkAttrs(primary.link)}>
+          {primary.text}
+        </Button>
+        {secondary && (
+          <Button
+            href={secondary.link}
+            variant="link"
+            size="lg"
+            rightIcon="lu:arrow-right"
+            className="!text-heading/80 hover:!text-heading hover:!no-underline gap-2"
+            {...linkAttrs(secondary.link)}
+          >
+            {secondary.text}
+          </Button>
+        )}
+      </div>
+      {note && (
+        <p class="mt-6 mb-0 text-sm text-text/70">
+          {note.text}
+          {note.linkText && note.link && (
+            <Fragment>
+              {" "}
+              <a href={note.link} class="underline underline-offset-2 hover:text-heading" {...linkAttrs(note.link)}>{note.linkText}</a>.
+            </Fragment>
+          )}
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Raised surface easing into the page, as on the reference panel. */
+  .cta-panel {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface) 0%,
+      color-mix(in oklch, var(--color-surface) 40%, var(--color-bg)) 100%
+    );
+  }
+</style>

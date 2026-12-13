@@ -29,6 +29,7 @@ import {
   defaultLanguage,
   type Language,
 } from "../utils/languages";
+import { requestCookieSettings } from "@/integrations/preferences/consent/core/hooks/useZestConsent";
 
 
 // Functional consent, read from Zest. Only the Google Translate fallback needs
@@ -160,7 +161,7 @@ export function useLanguageSwitcher(): UseLanguageSwitcherReturn {
   }, []);
 
   const openConsentModal = useCallback(() => {
-    (window as any).Zest?.showSettings?.();
+    requestCookieSettings();
   }, []);
 
   const resetLanguage = useCallback(() => {

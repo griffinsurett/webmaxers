@@ -7,54 +7,35 @@
 @import "../integrations/preferences/language/styles/language-switcher.css";
 @import "../integrations/preferences/shared/styles/preferences.css";
 @import "../integrations/preferences/accessibility/styles/accessibility.css";
-@import "./legal.css";
-@import "./system.css";
-@import "./menu.css";
-
-/* ============================================================
- * 1. COLOR MODES & TOKENS
- * ============================================================ */
-@custom-variant light  (&:where([data-theme="light"], [data-theme="light"] *));
-@custom-variant dark   (&:where([data-theme="dark"],  [data-theme="dark"]  *));
+@import "@/styles/fonts.css";
+@import "@/styles/legal.css";
+@import "@/styles/system.css";
+@import "@/styles/menu.css";
 
 @theme {
-  /* Underline wipe for the SecondaryButton. Defined as a theme token so
-     Tailwind generates a composable `animate-underline-sweep` utility that the
-     button's `hover:after:animate-underline-sweep` variant can target on the
-     ::after pseudo-element. */
-  --animate-underline-sweep: underline-sweep 600ms ease;
-
-    /* Base palette */
-  --color-primary-dark: #080808;
-  --color-secondary-dark: #030303;
-  --color-tertiary-dark: var(--color-zinc-900);
-  --color-primary-light: var(--color-zinc-50);
-  --color-secondary-light: var(--color-zinc-100);
-  --color-tertiary-light: var(--color-zinc-200);
-  --main-accent: #5e76f6;
-
-  /* ───── ACCENT – secondary / interactive ───── */
-  --color-accent: #5e76f6;  /* complementary accent color */
-
   /* ───── PRIMARY – change ONLY this one line for the brand ───── */
-  --color-primary: var(--color-accent);   /* keep in sync with accent picker */
-    --color-primary-secondary: color-mix(
-    in srgb,
-    var(--color-primary) 85%,
-    var(--primary-dark)
-    );
+  --color-primary: var(--color-accent);   /* Webmaxxers blue */
+  /* ───── ACCENT – secondary / interactive ───── */
+  --color-accent: #5e76f6;  /* Webmaxxers blue — gradients, emphasis, links */
 
-  /* ───── Neutrals ───── */
-  /* Text colors */
-  --color-heading: var(--color-tertiary-dark);
-  --color-text: var(--color-zinc-200);
-  --color-muted: color-mix(in srgb, var(--color-text) 55%, transparent);
+  /* Webmaxxers type: TikTok Sans (src/styles/fonts.css), metric-matched fallback. */
+  --font-sans: "TikTok Sans", "TikTok Sans Fallback", system-ui, -apple-system, sans-serif;
 
-  /* Background surfaces */
-  --color-bg: var(--color-primary-dark);
-  --color-bg2: var(--color-secondary-dark);
-  --color-bg3: var(--color-tertiary-dark);
-  --color-surface: oklch(97.5% 0.006 260); /* cards, nav, modals */
+  /* ───── Neutrals (dark theme) ───── */
+  --color-text:         var(--color-zinc-300);
+  --color-heading:      var(--color-zinc-50);
+  --color-muted:        color-mix(in srgb, var(--color-text) 55%, transparent);
+  --color-bg:           #080808;            /* page background */
+  --color-bg-raised:    #0e1417;            /* top of the hero gradient + header */
+  --color-surface:      #121417;            /* cards, nav, modals */
+  /* Ported from the 2026 site for its About, testimonials and filmstrip
+     sections (used on /websites). */
+  --color-bg3:          var(--color-surface);
+  --color-border:        color-mix(in srgb, var(--color-heading) 10%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-heading) 16%, transparent);
+  /* Fixed light/dark text, independent of theme (logo wordmark). */
+  --color-primary-light: var(--color-zinc-50);
+  --color-primary-dark:  #080808;
 
   /* color helpers */
   --color-primary-50:   oklch(from var(--color-primary) calc(l + 0.40) c h);
@@ -80,314 +61,94 @@
   --color-accent-800:  oklch(from var(--color-accent) calc(l - 0.25) c h);
   --color-accent-900:  oklch(from var(--color-accent) calc(l - 0.35) c h);
   --color-accent-950:  oklch(from var(--color-accent) calc(l - 0.45) c h);
-
-    /* Extras */
-  --color-border: color-mix(in srgb, var(--color-heading) 10%, transparent);
-  --color-border-strong: color-mix(in srgb, var(--color-heading) 16%, transparent);
-  --color-border-soft: var(--color-border);
-  --color-border-soft-strong: var(--color-border-strong);
-  --color-border-dim: var(--color-border-strong);
-  --font-header: "TikTok Sans", "TikTok Sans Fallback", system-ui, -apple-system, sans-serif;
-  --font-body: "TikTok Sans", "TikTok Sans Fallback", system-ui, -apple-system, sans-serif;
 }
 
-html, body {
-  overflow-x: clip;
+body {
+  @apply overflow-x-hidden;
 }
 
+/* The header is fixed over the page (Header.astro). Every page starts below
+   it; a hero opts in to running up behind the transparent header with
+   `.hero-under-header`. Keep in step with the header's h-20. */
 :root {
-  --site-header-height: 5.5rem;
-  --site-header-clearance: calc(var(--site-header-height) + clamp(1.5rem, 3vw, 2.5rem));
+  --site-header-height: 5rem;
 }
 
 html {
   scroll-padding-top: calc(var(--site-header-height) + 1rem);
 }
 
-body {
-  font-family: var(--font-body, "TikTok Sans", Helvetica, Arial, sans-serif);
+#app {
+  padding-top: var(--site-header-height);
 }
 
-@layer components {
-    button, a {
-    @apply cursor-pointer;
-    }
-
-  /* Base button styles */
-  .btn-base {
-    @apply inline-flex items-center justify-center gap-2;
-    @apply font-semibold rounded-lg transition-all duration-200;
-    @apply focus:outline-none;
-    @apply disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .btn-base:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--color-bg, #0f0f0f) 75%, transparent),
-      0 0 0 4px color-mix(in srgb, var(--color-primary) 80%, transparent);
-  }
-
-  /* Size variants */
-  .btn-none {
-    @apply p-0 text-sm;
-  }
-
-  .btn-sm {
-    @apply px-4 py-2 lg:px-8 lg:py-3 text-xs sm:text-sm;
-  }
-
-  .btn-md {
-    @apply px-6 py-3 lg:px-10 lg:py-4 text-sm sm:text-base;
-  }
-
-  .btn-lg {
-    @apply px-10 py-4 lg:px-12 lg:py-5 text-base lg:text-lg xl:text-xl;
-  }
-
-  /* Link base styles */
-  .link-base {
-    @apply inline-flex items-center gap-1 tracking-wide;
-    @apply text-text hover:text-primary hover:underline;
-    @apply bg-transparent font-normal;
-    @apply transition-colors duration-200;
-    @apply focus:outline-none focus:ring-0 focus:ring-offset-0;
-    @apply disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .link-base:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--color-bg, #0f0f0f) 75%, transparent),
-      0 0 0 4px color-mix(in srgb, var(--color-primary) 80%, transparent);
-  }
-
-  /* Link sizes (no padding) */
-  .link-sm {
-    @apply text-sm;
-  }
-  
-  .link-md {
-    @apply text-base;
-  }
-  
-  .link-lg {
-    @apply text-lg;
-  }
-
-  /* Logo Link styles */
-  .logo-link-base {
-    @apply inline-flex items-center gap-1 tracking-wide;
-    @apply text-primary hover:text-primary-700;
-    @apply bg-transparent font-normal;
-    @apply transition-colors duration-200;
-    @apply focus:outline-none focus:ring-0 focus:ring-offset-0;
-    @apply disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .logo-link-base:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px color-mix(in srgb, var(--color-bg, #0f0f0f) 75%, transparent),
-      0 0 0 4px color-mix(in srgb, var(--color-primary) 80%, transparent);
-  }
-
-  .logo-link-icon {
-    @apply inline-flex items-center justify-center;
-    @apply w-0 opacity-0 overflow-hidden;
-    @apply transition-all duration-300 ease-out;
-  }
-
-  .logo-link-icon img {
-    @apply transition-transform duration-300 ease-out;
-    transform: rotate(0deg);
-  }
-  .circle-checkbox-input:focus-visible + .circle-checkbox-visual {
-    outline: 2px solid color-mix(in srgb, var(--color-primary) 85%, #ffffff00);
-    outline-offset: 3px;
-  }
-
-  .logo-link-text {
-    @apply inline-block transition-all duration-300 ease-out;
-  }
-
-  .logo-link-base:hover .logo-link-icon {
-    @apply w-5 opacity-100 mr-1;
-  }
-
-  .logo-link-base:hover .logo-link-icon img {
-    transform: rotate(-720deg);
-  }
+.hero-under-header {
+  margin-top: calc(-1 * var(--site-header-height));
+  padding-top: var(--site-header-height);
 }
 
-@layer utilities {
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" 1, "lnum" 1;
-  }
-
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-
-}
-
-@property --ab-progress {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-/* ============================================================
- * 2. BASE LAYER & THEME SWITCHING
- * ============================================================ */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    /* overscroll-behavior: none; */
-    background: transparent;
-  }
-
-  body {
-    font-family: var(--font-body, "TikTok Sans", Helvetica, Arial, sans-serif);
-    /* The page background: one flat brand colour. This was a horizontal bg3→bg
-       gradient with `background-attachment: fixed`, which forces the browser to
-       repaint the whole body background on every scroll frame — a real scroll
-       cost for something that read as a single tone anyway. Anything that paints
-       its own opaque backing to cover a transparent gap (the footer, the menu
-       panel) uses this same flat colour so there is no seam where it begins. */
-    background-color: var(--color-bg);
-    /* overscroll-behavior: none; */
-    @apply overflow-x-hidden;
-  }
-
-  /* Drop the UA outline only for mouse/programmatic focus (:focus, not
-     :focus-visible), so it never lingers on click — but ALWAYS keep a visible
-     indicator for keyboard focus. Components with richer rings (.btn-base,
-     .link-base, .logo-link-base, etc.) override this later as enhancements. */
-  :focus:not(:focus-visible) {
-    outline: none;
-  }
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: 3px;
-  }
-
-  ::selection {
-    color: var(--color-accent);
-    transition: all 0.3s ease-in-out;
-  }
-
-  /* Theme-specific overrides */
-  [data-theme="light"] {
-    --color-primary: var(--color-zinc-900);
-    --color-heading: var(--color-tertiary-dark);
-    --color-text: var(--color-zinc-600);
-    /* zinc-600: AA on every light ground incl. bg3 cards (≥6:1). Replaces the
-       broken `var(--text-gray-500)` (undefined token → invalid muted color). */
-    --color-muted: var(--color-zinc-600);
-    --color-bg: var(--color-primary-light);
-    --color-bg2: var(--color-secondary-light);
-    --color-bg3: var(--color-tertiary-light);
-    --color-border: color-mix(in srgb, var(--color-heading) 10%, transparent);
-    --color-border-strong: color-mix(in srgb, var(--color-heading) 16%, transparent);
-    --color-border-soft: var(--color-border);
-    --color-border-soft-strong: var(--color-border-strong);
-    --color-border-dim: var(--color-border-strong);
-  }
-
-  [data-theme="dark"] {
-    --color-primary: var(--color-accent);
-    --color-heading: var(--color-primary-light);
-    --color-text: var(--color-zinc-200);
-    --color-muted: color-mix(in srgb, var(--color-text) 55%, transparent);
-    --color-bg: var(--color-primary-dark);
-    --color-bg2: var(--color-secondary-dark);
-    --color-bg3: var(--color-tertiary-dark);
-  }
-}
-
-/* ============================================================
- * 3. UTILITY SHORTCUTS
- * ============================================================ */
-
-/* Text & color helpers */
-@utility muted-text {
-  @apply dark:text-zinc-200 light:text-zinc-600;
-}
-
-@utility bottom-image-fade {
-  @apply [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_85%,rgba(0,0,0,0.35)_92%,rgba(0,0,0,0)_96%)] [-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_85%,rgba(0,0,0,0.35)_92%,rgba(0,0,0,0)_96%)] sm:[mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_70%,rgba(0,0,0,0.35)_85%,rgba(0,0,0,0)_92%)] sm:[-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_70%,rgba(0,0,0,0.35)_85%,rgba(0,0,0,0)_92%)]
-}
-
-/* todo:make top image fade */
-/* @utility bottom-image-fade {
-  @apply [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_55%,rgba(0,0,0,0.35)_78%,rgba(0,0,0,0)_92%)] [-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_55%,rgba(0,0,0,0.35)_78%,rgba(0,0,0,0)_92%)]
-} */
-
-/* Horizontal edge fade - for filter tabs and horizontal scrollable content */
-@utility horizontal-edge-fade {
-  mask-image: linear-gradient(
-    to right,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,1) 8%,
-    rgba(0,0,0,1) 92%,
-    rgba(0,0,0,0) 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,1) 8%,
-    rgba(0,0,0,1) 92%,
-    rgba(0,0,0,0) 100%
+/* Hero field (FrontPageHero, SecondaryHero, the homepage services panel): continues the header colour at
+   the top and settles into the page background at the bottom. */
+.hero-field {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-raised) 0%,
+    color-mix(in oklch, var(--color-bg-raised) 45%, var(--color-bg)) 55%,
+    var(--color-bg) 100%
   );
 }
 
-/* Hide scrollbar while keeping scroll functionality */
-@utility scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
+/* Hero headline: white on the left, fading through a pale blue into the
+   brand blue, painted through the letters. */
+.hero-title-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-heading) 0%,
+    var(--color-heading) 18%,
+    var(--color-accent-200) 48%,
+    var(--color-accent) 88%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em; /* keep descenders inside the painted box */
+}
+@media (forced-colors: active) {
+  .hero-title-gradient {
+    background: none;
+    color: CanvasText;
   }
 }
 
-/* Fade around entire border - vignette effect from center outward */
-@utility border-image-fade {
-  mask-image: radial-gradient(
-    ellipse 70% 60% at 30% 35%,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,1) 50%,
-    rgba(0,0,0,0.4) 75%,
-    rgba(0,0,0,0) 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 70% 60% at 30% 35%,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,1) 50%,
-    rgba(0,0,0,0.4) 75%,
-    rgba(0,0,0,0) 100%
-  );
+/* Faint fill for small pills (check marks): 5% of the heading colour. */
+@utility faded-bg {
+  background-color: color-mix(in srgb, var(--color-heading) 5%, transparent);
 }
 
-@utility heading-accent-text {
-  color: var(--color-primary);
+/* Light-to-base accent gradient (e.g. emphasized words). */
+@utility secondary-gradient {
+  @apply bg-linear-to-r from-accent-300 to-accent;
 }
 
-/* Text color for use on primary/accent backgrounds (buttons, gradients, etc.) */
-@utility text-bg {
-  @apply dark:text-primary-light light:text-primary-dark;
+/* ── Ported from the 2026 site, for the old homepage sections on /websites
+   (AboutSection, TestimonialCarousel, FilmstripVariant). ── */
+
+/* Side padding of those sections. */
+@utility section-container {
+  @apply px-6 md:px-[80px];
 }
 
-/* A soft halo in the page background colour, for text that sits over the 3D
-   mark. The mark and the text share a colour on both themes (white on dark,
-   black on light), so a shadow of the page colour is what cuts the letters out
-   of it. Invisible over plain background. Only on text with an opaque fill — on
-   translucent text the halo shows through the glyphs. */
+/* Their eyebrow labels: small, uppercase, widely tracked. */
+@utility eyebrow-text {
+  @apply text-xs lg:text-sm leading-tight uppercase tracking-[0.2em];
+}
+
+/* Light-to-base primary gradient (the eyebrow fill). */
+@utility secondary-primary-gradient {
+  @apply bg-linear-to-r from-primary-300 to-primary;
+}
+
+/* Soft dark halo that keeps text legible over moving imagery. */
 @utility text-halo {
   text-shadow:
     0 0 2px var(--color-bg),
@@ -395,10 +156,7 @@ body {
     0 0 28px color-mix(in srgb, var(--color-bg) 80%, transparent);
 }
 
-/* The same halo for shapes, not just glyphs: a text-shadow cannot reach an
-   underline drawn as a pseudo-element or an SVG arrow, so this is a filter
-   drop-shadow over the whole element. Used on the secondary (underline)
-   buttons that sit over the 3D mark. */
+/* The same halo for shapes (underlines, SVG arrows). */
 @utility shape-halo {
   filter:
     drop-shadow(0 0 1px var(--color-bg))
@@ -406,112 +164,104 @@ body {
     drop-shadow(0 0 14px color-mix(in srgb, var(--color-bg) 80%, transparent));
 }
 
-@utility logo-class {
-  @apply light:invert;
-}
-
-/* Background & border helpers */
-@utility faded-bg {
-  @apply dark:bg-white/5 dark:hover:bg-white/8;
-  @apply light:bg-black/5 light:hover:bg-black/8;
-  @apply transition-all hover:transform main-duration;
-}
-
-@utility faded-bg2 {
-  @apply bg-primary-light/20 hover:bg-primary-dark/50;
-}
-
-@utility faded-accent-border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--color-border);
-}
-
-@utility border-soft {
-  border-color: var(--color-border);
-}
-
-@utility border-soft-strong {
-  border-color: var(--color-border-strong);
-}
-
-@utility input-bg {
-  @apply dark:bg-primary-light/3 light:bg-primary-dark/3 transition-all main-duration;
-}
-
-@utility card-bg {
-  @apply dark:bg-primary-light/3 light:bg-primary-dark/3 faded-accent-border transition-all main-duration;
-}
-
-@utility card-bg-2 {
-  @apply bg-bg3 faded-accent-border transition-all main-duration;
-}
-
-/* @utility hover-card-bg {
-  @apply hover:bg-transparent hover:border-primary/50;
-} */
-
-@utility border-off-hover {
-  @apply hover:border-transparent;
-}
-
-@utility rounded-border {
-  @apply inline-block text-primary rounded-full font-medium;
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--color-border);
-}
-
-@utility faded-border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--color-border);
-}
-
-/* Layout & spacing */
-@utility paragraph-spacing {
-  @apply max-w-3xl mx-auto;
-}
-
-@utility button-style {
-  @apply rounded-full cursor-pointer;
-}
-
-/* Section boundary rule — the hairline drawn BETWEEN stacked sections. Applied
-   per-placement on the PAGE (not baked into a variant), so a section can opt in
-   where a divider is wanted and omit it where it isn't. Use the single-edge
-   variants when stacking bordered sections so adjacent rules don't double up. */
-@utility section-rule-y {
-  border-block: 1px solid var(--color-border);
-}
+/* Section scaffolding and rules of the old sections. */
 @utility section-rule-t {
   border-top: 1px solid var(--color-border);
 }
+
 @utility section-rule-b {
   border-bottom: 1px solid var(--color-border);
 }
 
-@utility footer-cta-block {
-  @apply inline-flex w-full items-center justify-center gap-3 px-6 py-6 text-center text-xl font-normal text-heading transition-all duration-300 md:px-8 md:py-7 md:text-[1.7rem] lg:w-auto lg:justify-start lg:px-10 lg:text-left;
+@utility heading-padding {
+  @apply lg:px-20;
 }
 
-@utility footer-cta-hover-gradient {
-  @apply hover:bg-linear-to-r hover:from-primary hover:to-primary-700 hover:text-bg focus-visible:bg-linear-to-r focus-visible:from-primary focus-visible:to-primary-700 focus-visible:text-bg;
+@layer components {
+  .outer-section {
+    @apply relative py-24 px-2;
+  }
+
+  .inner-section {
+    @apply w-9/10 lg:max-w-7xl lg:px-2 mx-auto;
+  }
+
+  .buttons-section-center {
+    @apply text-center mt-12 w-2/3 lg:w-1/2 mx-auto;
+  }
+
+  .text-section {
+    @apply text-center mb-8;
+  }
+
+  /* Heading sizes the old components set by class (Heading.tsx adds them
+     automatically), in this site's light, tight heading style. */
+  .h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-heading;
+  }
+  .h3 {
+    @apply text-2xl md:text-3xl font-light tracking-tight text-heading;
+  }
+  .h4 {
+    @apply text-xl font-light text-heading;
+  }
+
+  /* WrittenSection: plain written copy in the old site's prose style. */
+  .written-rich-text {
+    @apply space-y-8 text-lg leading-relaxed text-muted;
+  }
+  .written-rich-text > *:first-child {
+    @apply mt-0;
+  }
+  .written-rich-text h2 {
+    @apply text-3xl lg:text-4xl font-semibold text-heading leading-tight mt-0;
+  }
+  .written-rich-text h3 {
+    @apply text-2xl font-semibold text-heading mt-10;
+  }
+  .written-rich-text p {
+    @apply text-muted text-lg leading-relaxed;
+  }
+  .written-rich-text ul,
+  .written-rich-text ol {
+    @apply pl-6 space-y-3 text-muted;
+  }
+  .written-rich-text ul {
+    @apply list-disc;
+  }
+  .written-rich-text ol {
+    @apply list-decimal;
+  }
+  .written-rich-text li {
+    @apply text-base lg:text-lg leading-relaxed;
+  }
+  .written-rich-text strong {
+    @apply text-heading font-semibold;
+  }
+  .written-rich-text a {
+    @apply text-primary underline decoration-primary/40 transition-colors duration-200 hover:decoration-primary;
+  }
+  .written-rich-text code {
+    @apply rounded-md bg-heading/10 px-1.5 py-0.5 text-[0.9em] text-heading;
+  }
+  .written-rich-text table {
+    @apply block w-full overflow-x-auto border-collapse text-base;
+  }
+  .written-rich-text th,
+  .written-rich-text td {
+    @apply border-b border-heading/10 px-4 py-3 text-left align-top first:pl-0;
+  }
+  .written-rich-text th {
+    @apply font-medium text-heading;
+  }
 }
 
-@utility section-border-styles {
-  @apply absolute top-0 left-0 right-0 h-px;
-}
-
-@utility main-duration {
-  @apply duration-450;
-}
-
-/* Form controls — themed to match the AskAi input (bg-bg2 surface, heading/15
-   hairline, primary focus ring, subtle placeholder). Shared by every form input
-   project-wide, so this is the single source for the input look. */
+/* Logo images that are white artwork: inverted on the light theme. */
+/* Form controls (ported from the previous site): rounded hairline fields, a
+   primary focus border and a subtle placeholder. Shared by every form input
+   (components/Form/inputs), so this is the single source for the input look. */
 @utility form-field {
-  @apply w-full rounded-xl px-4 py-3 focus:outline-none main-duration transition-all;
+  @apply w-full rounded-xl px-4 py-3 focus:outline-none transition-all duration-[450ms];
   @apply border border-heading/15 shadow-sm;
   /* The entered value is content — it must meet 4.5:1, so use solid text, not
      muted. Only the placeholder (a hint) is muted. */
@@ -539,606 +289,140 @@ body {
   @apply bg-bg text-heading;
 }
 
-@utility bg-gradient {
-  @apply bg-linear-to-r from-bg3 to-bg;
-}
-
-@utility primary-gradient {
-  @apply bg-linear-to-r from-primary to-primary-700;
-}
-
-@utility accent-primary-gradient {
-@apply bg-linear-to-r from-accent to-accent-700;
-}
-
-@utility accent-gradient-static {
-  @apply bg-linear-to-r from-accent to-accent-700 text-white;
-}
-
-@utility secondary-gradient {
-  @apply bg-linear-to-r from-accent-300 to-accent;
-}
-
-/* Same gradient SHAPE as secondary-gradient (lighter stop → base), but on the
-   PRIMARY scale instead of accent. In dark mode --color-primary === accent, so
-   this looks identical to secondary-gradient; in light mode --color-primary is
-   near-black, so it stays WCAG-AA readable on the light bg. */
-@utility secondary-primary-gradient {
-  @apply bg-linear-to-r from-primary-300 to-primary;
-}
-
-@utility gradient-disappear-on-hover {
-  @apply hover:bg-transparent hover:from-transparent hover:to-transparent
-}
-
-@utility inner-card-transition {
-    @apply opacity-0 group-hover:opacity-0 transition-opacity main-duration;
-  }
-
-  @utility inner-card-style {
-    @apply absolute;
-  }
-
-  @utility inner-card-color {
-    @apply inset-0 bg-transparent;
-  }
-
-  /* Full-bleed bottom banner. Width is unconstrained here so the notice spans
-     the viewport; the inner card re-constrains its CONTENT to the site container
-     width, so copy doesn't stretch edge-to-edge on wide displays. */
-  @utility consent-banner {
-  @apply w-full bg-transparent border-0 p-0 shadow-none;
-}
-
-  @utility hero-spacing {
-    @apply space-y-3 lg:space-y-2.5;
-  }
-
-/* Hero spacing landscape adjustments - small landscape devices only */
-.hero-spacing {
-  @media (orientation: landscape) and (max-height: 700px) {
-    gap: 0rem; /* space-y-2 */
-    padding-top: 2rem; /* pt-4 */
+@utility logo-class {
+  [data-theme="light"] & {
+    filter: invert(1);
   }
 }
 
-/* ============================================================
- * LANDSCAPE VIEWPORT ADJUSTMENTS
- * For hero sections and menus on landscape devices
- * Only targets mobile/tablet - excludes desktop via max-width
- * ============================================================ */
-.landscape-hero {
-  /* Landscape phones/tablets with short viewports */
-  @media (orientation: landscape) and (max-height: 700px) and (max-width: 1024px) {
-    padding-top: 6rem;
-    min-height: auto !important;
-  }
-
-  @media (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) {
-    padding-top: 6rem;
-    padding-bottom: 2rem;
-  }
-}
-
-  @utility heading-padding {
-    @apply lg:px-20;
-  }
-
-  @utility sticky-section {
-    @apply lg:sticky lg:top-17;
-  }
-
-  @utility head-foot-section {
-    @apply w-19/20 mx-auto;
-  }
-
-/* ============================================================
- * 4. COMPONENT PATTERNS
- * ============================================================ */
 @layer components {
-  /* Hero & decorative elements */
-  .hero-gradient-bg {
-    @apply bg-cover bg-center;
-    background-image: linear-gradient(
-      323.34deg,
-      var(--color-accent) -85.13%,
-      var(--color-bg) 40.1%
+  /* ───── Accent card ─────
+     The dark card panel (FeatureCard, NumberedCard): a faint diagonal fill
+     and hairline border that light up in the accent, with a soft glow, on
+     hover or keyboard focus. Children with .accent-card__reveal fade/slide
+     in at the same time. `.accent-card--lit` holds that lit state at rest
+     (CtaPanel). */
+  .accent-card {
+    border: 1px solid color-mix(in srgb, var(--color-heading) 7%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-heading) 4%, var(--color-bg)),
+      color-mix(in srgb, var(--color-heading) 1.5%, var(--color-bg))
     );
+    transition: border-color 400ms ease, box-shadow 400ms ease;
   }
-
-  .text-border {
-    -webkit-text-stroke: 2px var(--color-primary);
+  .accent-card:hover,
+  .accent-card:focus-within,
+  .accent-card--lit {
+    border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+    box-shadow: 0 0 60px -12px color-mix(in srgb, var(--color-accent) 35%, transparent);
   }
-
-  /* Section scaffolding */
-  .outer-section {
-    @apply relative py-24 px-2;
+  .accent-card__reveal {
+    color: var(--color-accent);
+    opacity: 0;
+    transform: translateX(-0.25rem);
+    transition: opacity 300ms ease, transform 300ms ease;
   }
-
-  .inner-section {
-    @apply w-9/10 lg:max-w-7xl lg:px-2 mx-auto;
-  }
-
-  .inner-section-sm {
-    @apply w-8/10 mx-auto;
-  }
-
-  .section-box {
-    @apply rounded-3xl p-8 lg:p-12 relative overflow-hidden;
-  }
-
-  .buttons-section-center {
-    @apply text-center mt-12 w-2/3 lg:w-1/2 mx-auto;
-  }
-
-  .section-dim-border {
-    @apply section-border-styles bg-gradient-to-r from-transparent to-transparent;
-    background-image: linear-gradient(
-      to right,
-      transparent,
-      var(--color-border-dim),
-      transparent
-    );
-  }
-
-  .section-color-border {
-    @apply section-border-styles bg-gradient-to-r from-transparent via-primary to-transparent;
-  }
-
-  /* Vertical gradient line for blockquotes - matches section-color-border style */
-  .blockquote-gradient-line {
-    @apply relative pl-6;
-  }
-
-  .blockquote-gradient-line::before {
-    content: "";
-    @apply absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary to-transparent;
-  }
-
-  .text-section {
-    @apply text-center mb-8;
-  }
-
-  .written-rich-text {
-    @apply space-y-8 text-lg leading-relaxed text-muted;
-  }
-
-  .written-rich-text > *:first-child {
-    @apply mt-0;
-  }
-
-  .written-rich-text h2 {
-    @apply text-3xl lg:text-4xl font-semibold text-heading leading-tight mt-0;
-  }
-
-  .written-rich-text h3 {
-    @apply text-2xl font-semibold text-heading mt-10;
-  }
-
-  .written-rich-text h4 {
-    @apply text-xl font-semibold text-heading mt-8;
-  }
-
-  .written-rich-text p {
-    @apply text-muted text-lg leading-relaxed;
-  }
-
-  .written-rich-text ul,
-  .written-rich-text ol {
-    @apply pl-6 space-y-3 text-muted;
-  }
-
-  .written-rich-text ul {
-    @apply list-disc;
-  }
-
-  .written-rich-text ol {
-    @apply list-decimal;
-  }
-
-  .written-rich-text li {
-    @apply text-base lg:text-lg leading-relaxed;
-  }
-
-  .written-rich-text blockquote {
-    @apply border-l-2 pl-5 italic text-heading text-xl leading-tight;
-    border-color: var(--color-border-strong);
-  }
-
-  .written-rich-text strong {
-    @apply text-heading font-semibold;
-  }
-
-  .written-rich-text a {
-    @apply text-primary underline decoration-primary/40 transition-colors duration-200 hover:decoration-primary;
-  }
-
-  /* Markdown tables. `display: block` + overflow lets a wide table scroll
-     sideways on a phone instead of squeezing every cell to a word per line.
-     The rows keep their column alignment (the browser wraps them in one
-     anonymous table box); the cell min-widths are what make it overflow and
-     scroll rather than shrink. */
-  .written-rich-text table {
-    display: block;
-    overflow-x: auto;
-    max-width: 100%;
-    margin-block: 1.75rem;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-  }
-  .written-rich-text th,
-  .written-rich-text td {
-    min-width: 7rem;
-    padding: 0.75rem 1rem;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .written-rich-text th {
-    @apply text-heading font-medium;
-    border-bottom-color: var(--color-border-strong);
-    white-space: nowrap;
+  .accent-card:hover .accent-card__reveal,
+  .accent-card:focus-within .accent-card__reveal {
+    opacity: 1;
+    transform: none;
   }
 
   .emphasized-text {
     @apply text-transparent secondary-gradient bg-clip-text;
   }
 
-  .hover-emphasis-text {
-    @apply text-heading hover:text-transparent hover:secondary-gradient hover:bg-clip-text
-  }
-  
-  .text-primary-gradient {
-    @apply text-transparent primary-gradient bg-clip-text;
-  }
-
-  /* Card shells */
-  .outer-card-transition {
-    @apply transition-all hover:transform main-duration;
-  }
-
-  .outer-card-color {
-    @apply card-bg;
-  }
-
-  .outer-card-style {
-    @apply relative overflow-hidden shadow-xl hover:shadow-2xl rounded-3xl p-9;
-  }
-
-  .inner-card-transition {
-    @apply opacity-0 group-hover:opacity-0 transition-opacity main-duration;
-  }
-
-  .inner-card-style {
-    @apply absolute;
-  }
-
-  .inner-card-color {
-    @apply inset-0 bg-transparent;
-  }
-
-  .card-icon-color {
-    @apply bg-gradient-to-br border-primary border-2 from-primary light:to-bg2 dark:to-primary/25 text-bg;
-  }
-
-  .card-icon-color-2 {
-    @apply bg-gradient-to-br border-primary border-2 from-primary light:to-bg2 dark:to-primary text-bg;
-  }
-
-  /* Filter icon wrapper - card-bg with accent, primary style on hover/active */
-  .filter-icon-wrapper {
-    @apply card-bg text-accent transition-all main-duration;
-  }
-
-  .filter-icon-wrapper.active,
-  .group:hover .filter-icon-wrapper {
-    @apply bg-gradient-to-br border-primary border-2 from-primary light:to-bg2 dark:to-primary/25 text-bg;
-  }
-
-  /* Grid helpers */
-  .max-2-primary {
-    @apply grid lg:grid-cols-2 gap-6 lg:gap-12;
-  }
-
-  .max-3-primary {
-    @apply grid sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:mb-16;
-  }
-
-  .max-3-secondary {
-    @apply grid lg:grid-cols-2 xl:grid-cols-3 gap-8 lg:mb-16;
-  }
-
-  /* Card hover modes */
-  .card-hover-large {
-    @apply hover:-translate-y-3 hover:shadow-2xl hover:border-accent;
-  }
-
-  .card-hover-small {
-    @apply hover:-translate-y-2 hover:shadow-xl hover:border-accent;
-  }
-
-/* Icon sizing */
-  .icon-large {
-    @apply w-16 h-16 text-xl lg:text-2xl flex items-center justify-center rounded-full relative;
-  }
-
-  .icon-medium {
-    @apply w-14 h-14 rounded-full flex items-center justify-center text-lg font-semibold shrink-0;
-  }
-
-  .icon-small {
-    @apply relative rounded-full w-8 h-8 lg:w-12 lg:h-12 flex items-center justify-center text-lg lg:text-xl;
-  }
-
-  .icon-xsmall {
-    @apply w-8 h-8 rounded-full flex items-center justify-center;
-  }
-
-  .icon-2xl {
-    @apply w-20 h-20 text-2xl lg:text-3xl flex items-center justify-center rounded-full relative;
-  }
-
-  .icon-3xl {
-    @apply w-24 h-24 text-3xl lg:text-4xl flex items-center justify-center rounded-full relative;
-  }
-
-  /* Border callouts */
-  .border-title {
-    @apply border-2 px-5 py-2 text-sm uppercase tracking-wider mb-6 rounded-border;
-  }
-
-  .tag-title {
-    @apply px-3 py-1 text-xs uppercase tracking-wider rounded-border;
-  }
-
-  button {
+  button, a {
     @apply cursor-pointer;
   }
 
-  /* Typography helpers */
-  .h1 {
-    @apply text-4xl md:text-5xl leading-tight text-heading;
+  /* ───── Section heading ─────
+     The one "top of section" header treatment, consumed by
+     SectionHeading.astro. Intentionally neutral — future sites override
+     these four classes (weight, case, spacing, color) to match their brand.
+     The red/italic emphasis on the accent word lives in SectionHeading's
+     `emphasisClass` default (`italic text-accent`), not here. */
+  .section-header {
+    @apply text-center max-w-[900px] mx-auto mb-12;
   }
 
-  .h2 {
-    @apply text-3xl md:text-4xl lg:text-5xl text-heading;
+  .section-pretitle {
+    @apply block mb-3 text-sm font-semibold uppercase tracking-wider text-accent;
   }
 
-  .h3 {
-    @apply text-2xl md:text-3xl text-heading;
+  /* Light, large, and painted with the hero's white→blue gradient. Inline-block
+     so the gradient spans the words, not the full column. */
+  .section-title {
+    @apply inline-block text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.08] text-heading;
   }
 
-  .h4 {
-    @apply text-xl text-heading;
+  .section-description {
+    @apply mt-5 text-lg leading-relaxed text-text/80;
   }
 
-  .h5 {
-    @apply text-lg text-heading;
+  /* Base button styles */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply font-semibold rounded-full transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  .h1 {
-    @apply font-header tracking-wide font-semibold;
+  /* Size variants */
+  .btn-none {
+    @apply p-0 text-sm;
   }
 
-  .h2,
-  .h3,
-  .h4,
-  .h5 {
-    @apply font-header tracking-wide font-medium;
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
   }
 
-  p {
-    @apply text-text;
+  .btn-md {
+    @apply px-4 py-2 text-base;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  strong,
-  b {
-    @apply font-semibold;
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
   }
 
-  /* .hero-heading {
-    @apply text-4xl md:text-5xl lg:text-6xl xl:text-7xl;
-  } */
-
-  .hero-text {
-    @apply text-sm sm:text-xl md:text-2xl leading-relaxed;
+  /* Link base styles */
+  .link-base {
+    @apply inline-flex items-center gap-1;
+    @apply text-primary hover:text-primary-700 hover:underline;
+    @apply bg-transparent font-normal;
+    @apply transition-colors duration-200;
+    @apply focus:outline-none focus:ring-0 focus:ring-offset-0;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  .small-text {
-    @apply text-sm lg:text-base leading-relaxed;
+  /* Link sizes (no padding) */
+  .link-sm {
+    @apply text-sm;
   }
 
-  .large-text {
-    @apply text-xl lg:text-2xl leading-relaxed;
+  .link-md {
+    @apply text-base;
   }
 
-  /* Buttons */
-  .button-transition {
-    @apply transition-all main-duration hover:transform hover:shadow-2xl;
+  .link-lg {
+    @apply text-lg;
   }
-
-  .button-hover-transition {
-    @apply transition-all duration-700 ease-out hover:shadow-2xl;
-  }
-
-  .primary-button-transition {
-    @apply transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-2xl;
-  }
-
-  /* Animated border skin */
-  .animated-border-overlay {
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    -webkit-mask-composite: xor;
-    padding: var(--ab-border-width, 2px);
-    background: conic-gradient(
-      from 0deg,
-      var(--ab-color, var(--color-accent)) 0deg,
-      var(--ab-color, var(--color-accent)) var(--ab-progress, 0deg),
-      transparent var(--ab-progress, 0deg),
-      transparent 360deg
-    );
-  }
-
-  .animated-border-overlay.is-solid {
-    background: var(--ab-color, var(--color-accent));
-  }
-
-  .animated-border-overlay.progress {
-    transition:
-      opacity var(--ab-fade-duration, 220ms) cubic-bezier(.2, 0, 0, 1),
-      --ab-progress var(--ab-duration, 2000ms) linear;
-  }
-
-  .animated-border-overlay.progress-b-f {
-    transition: --ab-progress var(--ab-duration, 2000ms) cubic-bezier(.45, 0, .25, 1);
-  }
-
-  .animated-border-overlay.progress-infinite {
-    animation: ab-border-progress var(--ab-duration, 2000ms) linear infinite;
-  }
-}
-
-/* ============================================================
- * 5. ANIMATIONS
- * ============================================================ */
-
-/* ── Chatbot widget ─────────────────────────────────────── */
-@keyframes chatbot-in {
-  from { opacity: 0; transform: translateY(5px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes chatbot-dot {
-  0%,60%,100% { transform: translateY(0);    opacity: .4; }
-  30%          { transform: translateY(-4px); opacity: 1; }
-}
-@keyframes chatbot-badge {
-  from { transform: scale(0); }
-  to   { transform: scale(1); }
-}
-@keyframes chatbot-pulse {
-  0%,100% { opacity: 1; }
-  50%     { opacity: .4; }
-}
-@keyframes chatbot-emoji-open {
-  0%   { opacity: 0; transform: scaleY(.6) scaleX(.92) translateY(8px); }
-  60%  { opacity: 1; }
-  100% { opacity: 1; transform: scaleY(1) scaleX(1) translateY(0); }
-}
-@keyframes chatbot-emoji-close {
-  0%   { opacity: 1; transform: scaleY(1) scaleX(1) translateY(0); }
-  100% { opacity: 0; transform: scaleY(.6) scaleX(.92) translateY(8px); }
 }
 
 @layer utilities {
-  .animate-chatbot-in         { animation: chatbot-in .22s ease; }
-  .animate-chatbot-dot        { animation: chatbot-dot 1.2s ease-in-out infinite; }
-  .animate-chatbot-badge      { animation: chatbot-badge .3s cubic-bezier(.34,1.56,.64,1); }
-  .animate-chatbot-pulse      { animation: chatbot-pulse 2.2s ease-in-out infinite; }
-  .animate-chatbot-emoji-open { animation: chatbot-emoji-open .32s cubic-bezier(.34,1.56,.64,1) forwards; }
-  .animate-chatbot-emoji-close{ animation: chatbot-emoji-close .22s cubic-bezier(.4,0,1,1) forwards; }
-}
-
-  .EmojiPickerReact {
-    --epr-bg-color: var(--color-bg) !important;
-    --epr-category-label-bg-color: var(--color-bg) !important;
-    --epr-hover-bg-color: color-mix(in srgb, var(--color-accent) 12%, transparent) !important;
-    --epr-search-input-bg-color: color-mix(in srgb, var(--color-primary-light) 5%, transparent) !important;
-    --epr-search-border-color: var(--color-border) !important;
-    --epr-text-color: var(--color-text) !important;
-    --epr-border-color: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    width: 100% !important;
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-@keyframes ab-border-progress {
-  0% {
-    --ab-progress: 0deg;
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
   }
-  100% {
-    --ab-progress: 360deg;
-  }
-}
-
-/* Disable animated borders for reduced motion (accessibility) */
-@media (prefers-reduced-motion: reduce) {
-  .animated-border-overlay {
-    display: none !important;
-  }
-}
-
-[data-a11y-motion="reduced"] .animated-border-overlay {
-  display: none !important;
-}
-
-/* ============================================================
- * 6. MASONRY GRID LAYOUT
- * ============================================================ */
-.masonry-grid {
-  display: flex;
-  gap: 1rem;
-}
-
-.masonry-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Individual masonry cards */
-.masonry-card {
-  @apply card-bg rounded-2xl p-6 flex flex-col;
-}
-
-/* Responsive: mobile - single column */
-@media (max-width: 768px) {
-  .masonry-grid {
-    flex-direction: column;
-  }
-}
-
-/* ============================================================
- * AboutSection port (from webmaxers) — shared utilities the ported
- * AboutSection / EyebrowSection / Marquee / SecondaryButton rely on.
- * ============================================================ */
-
-/* Horizontal section inset, matching the ported components' expectations. */
-@utility section-container {
-  @apply px-6 md:px-[80px];
-}
-
-/* Large display heading — the footer "Ready to build…" scale (ported from
-   webmaxers). Single source of truth for the footer-top heading. */
-@utility heading-display {
-  @apply text-[clamp(2.8rem,5vw,4rem)] font-light leading-[0.9] tracking-tight text-heading;
-}
-
-/* Eyebrow / label text — matches the logo's "WEB SERVICES" typography exactly:
-   size text-xs lg:text-sm, uppercase, tracking-[0.2em]. Font-weight/color are set
-   by the caller (the eyebrow label uses font-light + emphasized-text to fully
-   mirror the logo). */
-@utility eyebrow-text {
-  @apply text-xs lg:text-sm leading-tight uppercase tracking-[0.2em];
-}
-
-/* Underline wipe used by the SecondaryButton: collapses out to the right,
-   then re-enters from the left — one continuous sweep on hover. The composable
-   `animate-underline-sweep` utility comes from the --animate-underline-sweep
-   theme token above (so it works under the button's hover:after: variant). */
-@keyframes underline-sweep {
-  0%   { transform: scaleX(1); transform-origin: right; }
-  50%  { transform: scaleX(0); transform-origin: right; }
-  51%  { transform: scaleX(0); transform-origin: left; }
-  100% { transform: scaleX(1); transform-origin: left; }
 }

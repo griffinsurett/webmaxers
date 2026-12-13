@@ -1,0 +1,73 @@
+---
+// src/components/ContentRenderer/variants/ScrollStoryVariant.astro
+/**
+ * Scroll Story Variant — items (each a `title` line) told one at a time on a
+ * pinned screen, ending in a reveal heading, copy and call to action. The
+ * interaction lives in the ScrollStory React template; this variant only maps
+ * items and props onto it. See ScrollStory.tsx for the motion and fallback.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import ScrollStory from "@/components/LoopTemplates/ScrollStory";
+
+interface Props extends BaseVariantProps {
+  revealTitle?: string;
+  revealLead?: string;
+  revealText?: string;
+  /** Plain first half of the closing line. */
+  revealClosing?: string;
+  /** Bold second half of the closing line. */
+  revealClosingStrong?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+  /** Query for the final screen's stats (e.g. `query("stats")`). */
+  stats?: { all: () => Promise<any[]> };
+}
+
+const {
+  items = [],
+  className = "",
+  id,
+  revealTitle,
+  revealLead,
+  revealText,
+  revealClosing,
+  revealClosingStrong,
+  ctaText,
+  ctaLink,
+  secondaryCtaText,
+  secondaryCtaLink,
+  stats,
+} = Astro.props as Props;
+
+const lines = items.map((item) => item.title).filter(Boolean) as string[];
+const statItems = stats
+  ? (await stats.all()).map(({ data }) => ({
+      value: data.value,
+      title: data.title,
+      prefix: data.prefix,
+      suffix: data.suffix,
+      decimals: data.decimals,
+    }))
+  : [];
+---
+
+<section id={id} class={`relative ${className}`}>
+  <ScrollStory
+    client:visible
+    lines={lines}
+    stats={statItems}
+    reveal={{
+      title: revealTitle,
+      lead: revealLead,
+      text: revealText,
+      closing: revealClosing,
+      closingStrong: revealClosingStrong,
+      ctaText,
+      ctaLink,
+      secondaryCtaText,
+      secondaryCtaLink,
+    }}
+  />
+</section>

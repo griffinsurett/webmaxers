@@ -61,8 +61,10 @@ export default function Heading({
 
   const isPropBased =
     before !== undefined || text !== undefined || after !== undefined;
-  const hasSegmented =
-    segmented !== undefined && segmented !== null;
+  // A segmented heading is the object form; a plain string renders as children.
+  const seg =
+    segmented && typeof segmented === "object" ? segmented : undefined;
+  const hasSegmented = seg !== undefined;
 
   const mergeProps = (
     idFromProp: string | undefined,
@@ -86,19 +88,19 @@ export default function Heading({
     <TagComponent className={`${finalClassName} capitalize`} {...props}>
       {hasSegmented ? (
         <>
-          {segmented?.before !== undefined && (
+          {seg?.before !== undefined && (
             <span {...mergeProps(beforeId, beforeClass, beforeProps)}>
-              {`${segmented.before} `}
+              {`${seg!.before} `}
             </span>
           )}
-          {segmented?.text !== undefined && (
+          {seg?.text !== undefined && (
             <span {...mergeProps(textId, textClass, textProps)}>
-              {`${segmented.text} `}
+              {`${seg!.text} `}
             </span>
           )}
-          {segmented?.after !== undefined && (
+          {seg?.after !== undefined && (
             <span {...mergeProps(afterId, afterClass, afterProps)}>
-              {segmented.after}
+              {seg!.after}
             </span>
           )}
         </>

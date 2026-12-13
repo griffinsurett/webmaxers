@@ -8,7 +8,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { query, sortBy } from '@/utils/query';
 
-
 /**
  * Build hierarchical menu tree from flat items
  */

@@ -1,7 +1,7 @@
 ---
 // src/components/Logo/TextLogoStatic.astro
 // The logo wordmark. When `animateOutText` is set, it fades away on scroll —
-// that behaviour lives in <ScrollFadeOut>, which the header's Ask-AI trigger
+// that behaviour lives in <ScrollFadeOut>, which the header's inline menu
 // shares, so the two animate out together as one lockup.
 
 import ScrollFadeOut from "@/components/ScrollFadeOut.astro";
@@ -80,7 +80,7 @@ const hasAtSign = firstWordParts.length > 1;
 
   /* The scroll-fade behaviour itself (keyframes, fallback transition, reduced
      motion) lives in @/components/ScrollFadeOut.astro, which also drives the
-     header's Ask-AI trigger — the wordmark and that button fade out together as
+     header's inline menu — the wordmark and that menu fade out together as
      one lockup. This file only marks the element; ScrollFadeOut's global script
      picks up every [data-scroll-fade-css] on the page. */
 </style>

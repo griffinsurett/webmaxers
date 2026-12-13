@@ -265,34 +265,6 @@ export const related = <T extends CollectionKey>(
 };
 
 /**
- * Items that reference a specific entry first, then other items carrying a tag.
- *
- * Example: projects for the "contractors" industry, topped up with featured
- * projects so the list is never empty
- * relatedThenTagged("projects", "industry", "contractors", "featured")
- *
- * @param collection - The collection to query (e.g., "projects")
- * @param field - The reference field name (e.g., "industry")
- * @param targetId - The ID of the target entry (e.g., "contractors")
- * @param tag - Tag that admits the remaining items (e.g., "featured")
- */
-export const relatedThenTagged = <T extends CollectionKey>(
-  collection: T,
-  field: string,
-  targetId: string,
-  tag: string
-) => {
-  const targetNormalized = normalizeId(targetId);
-  const isRelated = (entry: { data: unknown }) =>
-    matchesRef((entry.data as any)[field], targetNormalized);
-  const byOrder = sortByOrder<T>();
-
-  return query(collection)
-    .where((entry) => isRelated(entry) || ((entry.data as any).tags ?? []).includes(tag))
-    .orderBy((a, b) => Number(isRelated(b)) - Number(isRelated(a)) || byOrder(a, b));
-};
-
-/**
  * Root-level items (no parent) that reference a specific entry via a field.
  *
  * Example: Get root capabilities related to the "blogs" solution

@@ -8,14 +8,14 @@
  * - Clean, professional typography
  * - Date display (Last Updated + Effective Date)
  * - Print-friendly styling
- * - SecondaryHero header (title / heading / description)
+ * - No hero section (gets right to content)
  * 
  * Specify in _meta.mdx with: itemsLayout: "@/layouts/collections/LegalLayout.astro"
  */
 
-import SiteLayout from '@/layouts/SiteLayout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import LastUpdated from '@/integrations/preferences/consent/ui/PrivacyPolicy/LastUpdated.astro';
-import SecondaryHero from '@/layouts/heroes/SecondaryHero.astro';
+import SecondaryHero from '@/layouts/SecondaryHero.astro';
 import type { CollectionLayoutProps } from './types';
 
 const { 
@@ -44,11 +44,15 @@ const lastUpdated = formatDate(data.publishDate);
 const effectiveDate = formatDate(data.effectiveDate);
 ---
 
-<SiteLayout {...seoProps}>
+<BaseLayout {...seoProps}>
+  <main class="flex-1">
     <SecondaryHero
       title={data.title}
       heading={data.heading}
       description={data.description}
+      image={data.bannerImage}
+      publishDate={data.publishDate}
+      minHeight="45vh"
     />
 
     <article class="legal-document prose prose-lg max-w-4xl mx-auto py-12 px-6">
@@ -64,4 +68,5 @@ const effectiveDate = formatDate(data.effectiveDate);
       {/* Legal Content */}
       {Content && <Content />}
     </article>
-</SiteLayout>
+  </main>
+</BaseLayout>

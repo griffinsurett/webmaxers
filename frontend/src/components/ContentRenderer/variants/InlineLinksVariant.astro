@@ -1,0 +1,15 @@
+---
+// src/components/ContentRenderer/variants/InlineLinksVariant.astro
+/**
+ * Inline Links Variant — entries as a run of small uppercase text links.
+ * Renders bare <li> items with no wrapper, so the caller supplies the <ul>
+ * and can mix several collections (and its own items) into one row, as the
+ * footer bar does.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import InlineLink from "@/components/LoopComponents/InlineLink.astro";
+
+const { items = [] } = Astro.props as BaseVariantProps;
+---
+
+{items.map((item: any) => <InlineLink title={item.title} url={item.url} />)}

@@ -19,22 +19,34 @@ import { resolveAuthorEntry } from "@/utils/seo";
 
 /** The company's home — a parent URL for multi-site brands, else this site. */
 export const BUSINESS_URL = canonicalWebUrl(siteData.parentUrl ?? siteData.url, siteData.url);
-export const BUSINESS_ID = `${BUSINESS_URL}#business`;
 export const BUSINESS_TYPE = siteData.schemaType;
 export const BUSINESS_NAME = siteData.legalName ?? siteData.title;
 export const WEBSITE_ID = `${canonicalWebUrl("/", siteData.url)}#website`;
 
 /** A person's @id, keyed by their `authors` entry id. */
 export const personId = (authorId: string) => `${BUSINESS_URL}#person-${encodeURIComponent(authorId)}`;
+export const IS_PERSON_SITE = BUSINESS_TYPE === "Person";
+if (IS_PERSON_SITE && !siteData.personAuthor) {
+  throw new Error('[schema] A Person site needs siteData.personAuthor pointing to its authors entry.');
+}
+// Keep the public BUSINESS_ID contract for existing provider/publisher consumers.
+// On a personal site it references the real author, not a second organization.
+export const BUSINESS_ID = IS_PERSON_SITE
+  ? personId(siteData.personAuthor!)
+  : `${BUSINESS_URL}#business`;
 
 /**
- * Types with no physical location. Anything else is treated as local and gets
- * the address, hours and service area. EducationalOrganization is deliberately
- * NOT here: schema.org files it under Place, so Google reads it as local — use
- * OnlineBusiness for online education.
+ * Supported local-business types. An unfamiliar type never implies a physical
+ * business. Other LocalBusiness subtypes can explicitly set localBusiness: true.
+ * A Person never inherits a company's premises, hours, service area or founders.
  */
-const ONLINE_TYPES = new Set(["OnlineBusiness", "OnlineStore", "Organization", "Corporation", "NGO"]);
-export const IS_ONLINE_BUSINESS = ONLINE_TYPES.has(BUSINESS_TYPE);
+const LOCAL_TYPES = new Set([
+  "LocalBusiness", "RoofingContractor", "Plumber", "LegalService", "MedicalBusiness",
+  "HomeAndConstructionBusiness", "GeneralContractor", "Electrician", "ProfessionalService",
+  "Store", "Restaurant",
+]);
+export const IS_LOCAL_BUSINESS = !IS_PERSON_SITE
+  && (siteData.localBusiness ?? LOCAL_TYPES.has(BUSINESS_TYPE));
 
 /** A collection that doesn't exist on this site reads as empty. */
 export async function entriesOf(collection: string): Promise<any[]> {
@@ -49,7 +61,7 @@ export async function entriesOf(collection: string): Promise<any[]> {
 
 /** Service areas (local businesses), from the `service-areas` collection. */
 export async function buildAreaServed() {
-  if (IS_ONLINE_BUSINESS) return [];
+  if (!IS_LOCAL_BUSINESS) return [];
   const areas = await entriesOf("service-areas");
   return areas
     .filter((a) => a.data?.title)
@@ -93,6 +105,11 @@ function buildAddress(entry: any) {
 export async function buildBusinessSchema(
   options: { logoUrl?: string } = {},
 ): Promise<Record<string, any>> {
+  if (IS_PERSON_SITE) {
+    const person = await buildPersonSchema(siteData.personAuthor!);
+    if (!person) throw new Error(`[schema] Person site author "${siteData.personAuthor}" is missing or unpublished.`);
+    return { ...person, url: BUSINESS_URL };
+  }
   const [contacts, socials, areaServed, founders] = await Promise.all([
     entriesOf("contact-us"),
     entriesOf("social-media"),
@@ -102,13 +119,12 @@ export async function buildBusinessSchema(
 
   const telephone = buildPhone(byTag(contacts, "phone"));
   const email = contactValue(byTag(contacts, "email")) || undefined;
-  const address = IS_ONLINE_BUSINESS ? undefined : buildAddress(byTag(contacts, "address"));
-  const hours = IS_ONLINE_BUSINESS
-    ? []
-    : (contacts.find((c) => c.data?.hours?.length)?.data.hours ?? []).map((h: any) => ({
+  const address = IS_LOCAL_BUSINESS ? buildAddress(byTag(contacts, "address")) : undefined;
+  const hours = IS_LOCAL_BUSINESS
+    ? (contacts.find((c) => c.data?.hours?.length)?.data.hours ?? []).map((h: any) => ({
         "@type": "OpeningHoursSpecification",
         ...h,
-      }));
+      })) : [];
   const sameAs = socials
     .map((s) => s.data?.link)
     .filter((l): l is string => typeof l === "string" && l.startsWith("http"));

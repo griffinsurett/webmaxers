@@ -1,32 +1,39 @@
 ---
 // src/components/ContentRenderer/variants/BlogVariant.astro
 /**
- * Blog Variant — article/blog listing (webmaxers editorial cards under a GWS
- * SectionHeading). This is the ONLY blog look now; the old starter-card branch
- * was removed. The heading supports a two-part heading ({ before, text, after })
+ * Blog Variant — article/blog listing: the 2026 site's editorial cards (date ·
+ * tag, title, description, "Read article") under the site's SectionHeading.
+ * Used for every "Latest Articles" section. The heading supports a two-part heading ({ before, text, after })
  * like the homepage's "Stay Informed. Read Our Latest Insights."
+ *
+ * Up to three posts sit in a grid row; more than three become a carousel
+ * (CardCarousel, three across on desktop), except a paginated listing (the
+ * blog index), which stays a grid.
  */
 
 import type { BaseVariantProps } from "../ContentRenderer.types";
 import ArticleCard from "@/components/LoopComponents/ArticleCard.astro";
 import Button from "@/components/Button/Button";
 import Section from "@/components/Section.astro";
+import CardCarousel from "@/components/LoopTemplates/CardCarousel";
 import SectionHeading from "@/components/SectionHeading.astro";
 import { shouldShowCollectionCTA } from "../utils/helpers";
 import { toArray } from "@/utils/array";
 
 interface Props extends BaseVariantProps {
-  /**
-   * 1, 2 or 3 — or "auto": three posts sit in one row of three, any other
-   * count uses rows of two (so four stays a 2x2 grid, never 3 + 1).
-   */
-  columns?: 1 | 2 | 3 | "auto";
+  /** Grid columns on desktop (default 3). */
+  columns?: 1 | 2 | 3;
   /** Small uppercase eyebrow (rendered as the SectionHeading title pill). */
   eyebrow?: string;
   /** Show the "View all" section button. Default true; pass false to hide it. */
   showButtonSection?: boolean;
+  /** The "View all" button's label. */
+  ctaText?: string;
   /** Heading element; "h1" when the grid is the top of the page (blog index). */
   headingTag?: "h1" | "h2";
+  /** Pair the grid with a QueryParamPagination of the same id (blog index). */
+  paginationId?: string;
+  pageSize?: number;
 }
 
 const {
@@ -35,22 +42,26 @@ const {
   heading,
   description,
   className = "",
-  columns = 2,
+  columns = 3,
   eyebrow,
   collectionUrl,
   collectionTitle,
   showButtonSection = true,
+  ctaText = "See all articles",
   headingTag = "h2",
+  paginationId,
+  pageSize = 10,
   id,
 } = Astro.props as Props;
 
 const safeItems = toArray(items);
-const viewAllText = `View All ${collectionTitle || "Articles"}`;
+const viewAllText = ctaText;
 // Section "View all" CTA shows only when explicitly enabled AND there's a target.
 const showCTA = showButtonSection && shouldShowCollectionCTA(collectionUrl, safeItems.length);
 
-const resolvedColumns: 1 | 2 | 3 =
-  columns === "auto" ? (safeItems.length === 3 ? 3 : 2) : columns;
+// A carousel once there are more posts than fit one row, unless the listing
+// is paginated (pagination pages through a grid).
+const asCarousel = !paginationId && safeItems.length > 3;
 
 const columnClasses = {
   1: "grid-cols-1",
@@ -66,26 +77,42 @@ const columnClasses = {
     {(title || eyebrow || heading || description) && (
       <div class="heading-padding">
         <SectionHeading
-          title={eyebrow ?? title}
-          heading={heading}
+          pretitle={eyebrow ?? title}
+          heading={heading ?? title}
           description={description}
           headingTag={headingTag}
-          className="text-section"
+          class="text-section"
         />
       </div>
     )}
 
-    <ul class:list={["grid list-none gap-8", columnClasses[resolvedColumns]]}>
-      {safeItems.map((item: any) => (
-        <li>
-          <ArticleCard {...item} />
-        </li>
-      ))}
-    </ul>
+    {asCarousel ? (
+      <CardCarousel client:visible label={title ?? "Latest articles"}>
+        <ul class="m-0 p-0 flex list-none gap-8">
+          {safeItems.map((item: any) => (
+            <li class="snap-start shrink-0 w-[85%] sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]">
+              <ArticleCard {...item} />
+            </li>
+          ))}
+        </ul>
+      </CardCarousel>
+    ) : (
+      <ul
+        class:list={["grid list-none gap-8", columnClasses[columns]]}
+        data-pagination-feed={paginationId}
+        data-page-size={paginationId ? pageSize : undefined}
+      >
+        {safeItems.map((item: any) => (
+          <li data-pagination-item={paginationId ? "" : undefined}>
+            <ArticleCard {...item} />
+          </li>
+        ))}
+      </ul>
+    )}
 
     {showCTA && (
       <div class="buttons-section-center mt-12">
-        <Button variant="secondary" href={collectionUrl} client:visible>
+        <Button variant="primary" size="lg" rightIcon="lu:arrow-up-right" href={collectionUrl}>
           {viewAllText}
         </Button>
       </div>

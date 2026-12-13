@@ -106,7 +106,7 @@ export function shouldCollectionHavePage(meta: MetaData): boolean {
  *
  * A collection should be processed if:
  * - Collection-level itemsHasPage is not false, OR
- * - At least one item has hasPage: true
+ * - At least one item opts in through its own, parent or child-page settings
  *
  * This allows collections with itemsHasPage: false to still have
  * individual items opt-in to having pages.
@@ -124,7 +124,17 @@ export async function shouldProcessCollection(
     return true;
   }
 
-  // Otherwise, check if any individual items override this
+  // Otherwise, evaluate the same full page rules used for individual entries.
   const entries = await getCollection(collectionName);
   return shouldProcessCollectionData(entries, meta);
 }
+
+export {
+  buildPaginationMeta,
+  buildPageHref,
+  clampPage,
+  getTotalPages,
+  parsePageParam,
+  type PaginationMeta,
+  type PaginationOptions,
+} from "./pagination";

@@ -2,7 +2,7 @@
 title: "Projects"
 description: "Selected sites and campaigns built for our clients."
 heading: "See how we turn ideas into high-performing sites."
-hasPage: true
+hasPage: false
 itemsHasPage: false
 addToMenu:
   - menu: "main-menu"
@@ -15,20 +15,11 @@ addToMenu:
     order: 2
     icon: "fa6-solid:briefcase"
 ---
+
 import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
 import { query, sortByOrder } from '@/utils/query';
-import CollectionBodyLayout from "@/layouts/collections/CollectionBodyLayout.astro";
 
-<CollectionBodyLayout
-  title={frontmatter.title}
-  heading={frontmatter.heading}
-  description={frontmatter.description}
-  contentClassName="pb-24"
->
-  <ContentRenderer
-    query={query('projects').orderBy(sortByOrder())}
-    variant="PortfolioVideoGridShowcaseVariant"
-    maxItems={999}
-    showMetadata={true}
-  />
-</CollectionBodyLayout>
+<ContentRenderer
+  query={query('projects').orderBy(sortByOrder())}
+  variant="GridVariant"
+/>

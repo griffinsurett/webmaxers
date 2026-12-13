@@ -1,8 +1,57 @@
 ---
 // src/layouts/PreferencesLayout.astro
+/**
+ * Preferences Layout
+ *
+ * Consolidates all user preference systems:
+ * - Cookie consent (with script management)
+ * - Accessibility preferences
+ * - Language switcher (Google Translate)
+ *
+ * All use the same lazy-load, zero-impact pattern.
+ */
+
+// Cookie Consent Preferences
+import CookiePreferencesButton from "@/integrations/preferences/consent/ui/CookiePreferencesButton";
 import CookieConsentBanner from "@/integrations/preferences/consent/ui/CookieConsentBanner";
+
+// Accessibility Preferences
+import AccessibilityButton from "@/integrations/preferences/accessibility/ui/AccessibilityButton";
+
+// Language Switcher
+import LanguageSwitcher from "@/integrations/preferences/language/ui/LanguageSwitcher";
+import BrowserTranslateScript from "@/integrations/preferences/language/core/scripts/BrowserTranslateScript.astro";
+
+interface Props {
+  /** Render the visible preference buttons row. The consent script + cookie
+   *  banner always render regardless. Set false when cookie preferences lives
+   *  elsewhere (e.g. the footer's Legal links). */
+  showButtons?: boolean;
+}
+const { showButtons = true } = Astro.props as Props;
 ---
 
-{/* Zest's headless engine already blocks trackers synchronously in the head.
-    The branded UI can hydrate at idle without opening a pre-consent gap. */}
+{/* Zest blocks trackers synchronously in the head. The original Greastro UI
+    hydrates independently and waits for geo resolution before it can render. */}
 <CookieConsentBanner client:idle />
+
+{/* Browser Translation Script - Both native and Google enabled */}
+<BrowserTranslateScript enableNative={true} enableGoogle={true} />
+
+{showButtons && (
+  <div class="flex flex-wrap justify-center items-center gap-3">
+    {/* Language Switcher - Client-side only */}
+    <LanguageSwitcher client:visible />
+
+    {/* CCPA Opt-Out Link */}
+    <a href="/privacy-policy#ccpa-rights" class="text-bg hover:text-bg"
+      >Do Not Sell My Personal Information</a
+    >
+
+    {/* Cookie Preferences Button - Client-side only */}
+    <CookiePreferencesButton client:visible />
+
+    {/* Accessibility Button - Client-side only */}
+    <AccessibilityButton client:idle />
+  </div>
+)}

@@ -1,0 +1,46 @@
+---
+import assert from 'node:assert/strict';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { resolveBreadcrumbs, normalizeBreadcrumbs, initializeBreadcrumbs, useBreadcrumbs, getBreadcrumbTrails } from '@/utils/breadcrumbs';
+import { getBreadcrumbs } from '@/utils/query';
+import { canonicalWebUrl } from '@/utils/links/linkBehavior';
+import { siteData } from '@site/content/siteData';
+const url = (path: string) => canonicalWebUrl(path, siteData.url);
+const leaf = '/projects/breadcrumb-leaf';
+const relations = await getBreadcrumbs('projects', 'breadcrumb-leaf');
+assert.deepEqual(relations.map(r => r.id), ['breadcrumb-root', 'breadcrumb-middle', 'breadcrumb-leaf']);
+const chain = await resolveBreadcrumbs(leaf, url(leaf));
+assert.deepEqual(chain.map(i => i.label), ['Home', 'Projects', 'Root navigation title', 'Leaf navigation title']);
+assert.equal(chain[2].url, '/breadcrumb-root');
+assert.equal(chain[2].canonicalUrl, 'https://example.test/breadcrumb-canonical-root/');
+assert.ok(!chain.some(i => i.url?.includes('checkout')));
+assert.ok(!chain.some(i => i.label.includes('middle')));
+const compact = await resolveBreadcrumbs(leaf, url(leaf), { includeHome: false, includeCollection: false, labelStyle: 'slug' });
+assert.deepEqual(compact.map(i => i.label), ['Breadcrumb Root', 'Breadcrumb Leaf']);
+assert.deepEqual(await resolveBreadcrumbs('/', url('/')), []);
+const simple = await resolveBreadcrumbs('/unregistered/deeper/page', url('/preferred/'), { title: 'Actual page title' });
+assert.deepEqual(simple.map(i => i.label), ['Home', 'Actual page title']);
+assert.equal(simple.at(-1)?.canonicalUrl, url('/preferred/'));
+const draftTrail = await getBreadcrumbs('projects', 'breadcrumb-draft-child');
+assert.deepEqual(draftTrail.map(i => i.id), ['breadcrumb-draft-child']);
+await assert.rejects(() => getBreadcrumbs('projects', 'breadcrumb-cycle-a'), /Cyclic parent/);
+assert.deepEqual(await resolveBreadcrumbs(leaf, url(leaf), { items: false }), []);
+assert.throws(() => normalizeBreadcrumbs([{ label: 'Bad', url: 'javascript:alert(1)' }, {label: 'Here'}], url(leaf)), /Invalid web-page/);
+assert.throws(() => normalizeBreadcrumbs([{ label: 'Section', url: '/#foo' }, {label: 'Here'}], url(leaf)), /section, not a page/);
+const pageA = { locals: {}, url: new URL(leaf, siteData.url) };
+const pageB = { locals: {}, url: new URL('/faq', siteData.url) };
+await initializeBreadcrumbs(pageA);
+await useBreadcrumbs(pageA, { items: [{ label: 'Custom home', href: '/' }, { label: 'Custom leaf' }] });
+await useBreadcrumbs(pageA, { items: [{ label: 'Custom home', href: '/' }, { label: 'Custom leaf' }] });
+assert.equal((await getBreadcrumbTrails(pageA.locals)).length, 1);
+assert.deepEqual(await getBreadcrumbTrails(pageB.locals), [[]]);
+const canonical = url('/breadcrumb-preferred/');
+const explicit = [{ label: 'Home', url: '/' }, { label: 'Work', url: '/projects' }, { label: 'Custom page' }];
+---
+<BaseLayout title="Breadcrumb fixture" seo={{ canonicalUrl: canonical }} noindex>
+  <h1>Breadcrumb lifecycle fixture</h1>
+  <Breadcrumbs items={explicit} />
+  <Breadcrumbs items={explicit} label="Repeated breadcrumb" />
+  <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Alternate page' }]} label="Alternate breadcrumb" />
+</BaseLayout>

@@ -97,7 +97,7 @@ const totalPanels = items.length + 2;
             ))}
           </h2>
           {collectionUrl && (
-            <Button variant="secondary" href={collectionUrl} size="sm" className="self-center!">
+            <Button variant="primary" href={collectionUrl} size="sm" rightIcon="lu:arrow-up-right" className="self-center!">
               View all {collectionTitle?.toLowerCase() ?? "projects"}
             </Button>
           )}
@@ -137,7 +137,7 @@ const totalPanels = items.length + 2;
             <p class="fs-outro-text">
               {description ?? "Discover our complete collection of digital experiences, brands, and platforms."}
             </p>
-            <Button variant="secondary" href={collectionUrl} size="sm" className="self-center!">
+            <Button variant="primary" href={collectionUrl} size="sm" rightIcon="lu:arrow-up-right" className="self-center!">
               View all {collectionTitle?.toLowerCase() ?? "projects"}
             </Button>
           </div>

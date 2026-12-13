@@ -1,7 +1,6 @@
 // Shared slider control for numeric preferences
 
 import { useCallback, useId, useState } from "react";
-import AnimatedBorder from "@/components/AnimatedBorder/AnimatedBorder";
 
 interface SliderControlProps {
   label: string;
@@ -51,40 +50,34 @@ export default function SliderControl({
           {description}
         </p>
       )}
-      <AnimatedBorder
-        variant="solid"
-        triggers="controlled"
-        active={engaged}
-        duration={900}
-        borderWidth={2}
-        borderRadius="rounded-xl"
-        color="var(--color-accent)"
-        className="block"
-        innerClassName="!bg-transparent !border-transparent rounded-xl"
+      <div
+        className={`rounded-xl border px-4 py-3 bg-transparent transition ${
+          engaged
+            ? "border-primary/60 shadow-[0_0_0_3px_rgba(59,130,246,0.15)]"
+            : "border-accent/30"
+        }`}
       >
-        <div className="rounded-xl border border-soft-strong px-4 py-3 bg-transparent">
-          <input
-            id={controlId}
-            type="range"
-            min={min}
-            max={max}
-            step={step}
-            value={value}
-            aria-valuemin={min}
-            aria-valuemax={max}
-            aria-valuenow={value}
-            aria-describedby={descriptionId}
-            onChange={(e) => onChange(parseFloat(e.target.value))}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-            onMouseDown={handleFocus}
-            onMouseUp={handlePointerUp}
-            onTouchStart={handleFocus}
-            onTouchEnd={handlePointerUp}
-            className="w-full h-2 bg-text/20 rounded-lg appearance-none cursor-pointer accent-primary"
-          />
-        </div>
-      </AnimatedBorder>
+        <input
+          id={controlId}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={value}
+          aria-describedby={descriptionId}
+          onChange={(e) => onChange(parseFloat(e.target.value))}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          onMouseDown={handleFocus}
+          onMouseUp={handlePointerUp}
+          onTouchStart={handleFocus}
+          onTouchEnd={handlePointerUp}
+          className="w-full h-2 bg-text/20 rounded-lg appearance-none cursor-pointer accent-primary"
+        />
+      </div>
       <div className="flex justify-between text-xs text-text mt-2">
         <span>
           {min}

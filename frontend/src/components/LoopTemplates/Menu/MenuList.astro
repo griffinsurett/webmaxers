@@ -4,7 +4,9 @@
  * Menu List Component
  *
  * Renders <ul> wrapper for menu items.
- * Handles styling for different nesting levels.
+ * Handles styling for different nesting levels. Nested lists stay in flow:
+ * MenuDropdown positions them, so the dropdown wrapper takes the list's size
+ * and its top padding forms a hover bridge as wide as the panel.
  */
 import MenuItem from "@/components/LoopComponents/Menu/MenuItem.astro";
 
@@ -19,8 +21,8 @@ const isTopLevel = level === 0;
 
 <ul
   class={isTopLevel
-    ? "flex items-center gap-2 text-center"
-    : "absolute left-0 top-full min-w-[200px] bg-bg shadow-lg rounded-lg py-2 z-50 border border-surface"}
+    ? "flex items-center gap-2"
+    : "min-w-[200px] bg-bg shadow-lg rounded-lg py-2 border border-surface"}
 >
   {items.map((item) => <MenuItem {...item} level={level} />)}
 </ul>

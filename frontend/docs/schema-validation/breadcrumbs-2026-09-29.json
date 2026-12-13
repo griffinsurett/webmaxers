@@ -2,33 +2,28 @@
   "date": "2026-09-29",
   "change": "Shared breadcrumb navigation for UI and structured data",
   "status": "Committed, pushed, deployed and authenticated production checks passed",
-  "baseCommit": "32ea32d9069362341509add3aa46ec2f42dc7106",
+  "baseCommit": "4a23a24054f1bdde18a657e927b20c47101848a4",
   "builtOutput": {
-    "pages": 13,
-    "breadcrumbSchemas": 12,
-    "visibleBreadcrumbs": 2,
+    "pages": 17,
+    "breadcrumbSchemas": 16,
+    "visibleBreadcrumbs": 0,
     "errors": []
   },
   "typecheck": {
-    "errors": 53,
+    "errors": 0,
     "warnings": 0,
-    "hints": 101
+    "hints": 56
   },
   "externalValidation": {
-    "project": "webmaxxers",
+    "project": "greastro",
     "errors": 0,
     "warnings": 0,
     "objects": 2
   },
   "sourceSha256": {
     "src/components/Schema/SchemaBoundary.astro": "e3856c36e1d69f926241159b10e66e10ff6c13fb34b8982860bdbc42e30aa43b",
-    "src/layouts/BaseLayout.astro": "80603af6082239529d9ff6d052d882b1b984544d88d981ca68a65552b9a3d954",
-    "src/layouts/SEO.astro": "5298f0b54b9839b5d6047bb12a3f8cf07348c807ac4f9e9a1c98f0ea15905f69",
-    "src/layouts/collections/BlogLayout.astro": "d2c189d2a2da5d11d50054685262f217e53c80b68a5d1a00b183f68056a9d048",
-    "src/layouts/collections/CapabilityBodyLayout.astro": "1803616763944a351e5fa2a6e7efbf09d4cfd411113d0707f599fbcda8bd2323",
-    "src/layouts/collections/IndustriesLayout.astro": "2ba63693d9bce861647d1421e1c2b7f39793c9ae429a50e97eb3319ec77508fa",
-    "src/layouts/heroes/BreadcrumbHeroCenter.astro": "74c967aa087f7152592ba13a627676c69c3ccc6d28572a73f82d334b99722c04",
-    "src/layouts/heroes/BreadcrumbHeroStart.astro": "840a9021268dfd389b53b97a5d15e0e484cec62b5afa18878685e5f78971d6b8",
+    "src/layouts/BaseLayout.astro": "a7010c2d4b18b07cbcd485b419d8e19b785b69bf18fb0a9e9936c2f90a7abebe",
+    "src/layouts/SEO.astro": "dd59a330246ffe6eca1ce115282022dd309e914d18d58d661a57788e5ae6ce42",
     "src/utils/query/hierarchy.ts": "7f4db6f5e44b4405001c8bdfd24fd2e0ae0a71b03ad18595f39d1132b5c1995c",
     "src/utils/schema/README.md": "c2cff1acab19373e895d2ecb6ef33967790d6824f1c75bf13ad1e3d8d316be6a",
     "src/utils/schema/breadcrumbSchema.ts": "261e614324793dfced83815052b7d62b7a6c2ea1dcfc556fcef697c334e059d0",
@@ -39,20 +34,19 @@
     "No new visible breadcrumb UI on sites without it.",
     "Schema-only default and custom UI use the same shared resolver.",
     "Historical validation records describe their own checkpoints.",
-    "53 existing type errors remain deferred until all standalone and multisite schema work finishes.",
-    "Existing testimonial carousel visual gate remains pending; not part of this breadcrumb fix.",
-    "Built HTML confirms both blog breadcrumb UIs match their schema; browser navigation reached the preview but screenshot capture was interrupted."
+    "Release copy excludes pre-existing uncommitted video integration edits.",
+    "New breadcrumb build fixtures and existing schema build/unit suites passed."
   ],
   "deployment": {
     "status": "READY",
-    "projectId": "prj_8NsXLKA1X8hXZdFHs67CgRUXYTIC",
-    "deploymentId": "dpl_HirnYdz8ndXYuoRAsN4dQgR9j7vm",
-    "url": "webmaxxers-r8le0cqqd-griffinjoshs-projects.vercel.app",
-    "commit": "beade259acd65861f422f324bcc761b58d1342ec"
+    "projectId": "prj_uWOb81SAUgIyLem8ys3VgL7DylMr",
+    "deploymentId": "dpl_Bz9Q9vVPrYy7z7krs6dD8W48hhoX",
+    "url": "greastro-r7sl9hngv-griffinjoshs-projects.vercel.app",
+    "commit": "b88b546ace3f029ac2fe9380a38c2dfb603047f4"
   },
   "liveChecks": [
     {
-      "project": "webmaxxers",
+      "project": "greastro",
       "path": "/",
       "status": 200,
       "challenged": false,
@@ -60,7 +54,34 @@
       "breadcrumbTrails": []
     },
     {
-      "project": "webmaxxers",
+      "project": "greastro",
+      "path": "/services",
+      "status": 200,
+      "challenged": false,
+      "graphMatchesRelease": true,
+      "breadcrumbTrails": [
+        [
+          "Home",
+          "Services"
+        ]
+      ]
+    },
+    {
+      "project": "greastro",
+      "path": "/web-development",
+      "status": 200,
+      "challenged": false,
+      "graphMatchesRelease": true,
+      "breadcrumbTrails": [
+        [
+          "Home",
+          "Services",
+          "Web Development"
+        ]
+      ]
+    },
+    {
+      "project": "greastro",
       "path": "/faq",
       "status": 200,
       "challenged": false,
@@ -68,41 +89,14 @@
       "breadcrumbTrails": [
         [
           "Home",
-          "FAQs"
+          "Frequently Asked Questions"
         ]
       ]
     },
     {
-      "project": "webmaxxers",
-      "path": "/blog",
-      "status": 200,
-      "challenged": false,
-      "graphMatchesRelease": true,
-      "breadcrumbTrails": [
-        [
-          "Home",
-          "Blog"
-        ]
-      ]
-    },
-    {
-      "project": "webmaxxers",
-      "path": "/blog/why-website-speed-matters",
-      "status": 200,
-      "challenged": false,
-      "graphMatchesRelease": true,
-      "breadcrumbTrails": [
-        [
-          "Home",
-          "Blog",
-          "Why Website Speed Matters More Than Most Businesses Realize"
-        ]
-      ]
-    },
-    {
-      "project": "webmaxxers",
-      "path": "/faq",
-      "immutableDeployment": "dpl_HirnYdz8ndXYuoRAsN4dQgR9j7vm",
+      "project": "greastro",
+      "path": "/services",
+      "immutableDeployment": "dpl_Bz9Q9vVPrYy7z7krs6dD8W48hhoX",
       "status": 200,
       "graphMatchesRelease": true
     }

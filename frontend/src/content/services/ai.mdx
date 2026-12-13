@@ -2,73 +2,56 @@
 title: "AI"
 description: "AI that answers calls, qualifies leads, and books appointments while you're on the job."
 heading: "Stop losing customers to voicemail."
-addToMenu:
-  - menu: "main-menu"
-    order: 2.3
 order: 3
-icon: "fa6-solid:robot"
+icon: "lu:bot"
+showcase: "call-booking"
+# One line each: the /services "What's included" card.
+included:
+  - "Answers calls, texts and website inquiries"
+  - "Asks your questions"
+  - "Books appointments on your calendar"
+  - "Texts you a summary of every conversation"
+  - "Hands anything complex to a real person"
+  - "Tells callers it's AI, with a recording notice"
+  - "You control what it says"
 # Old capability page (removed).
 redirectFrom:
   - "/capabilities/ai"
   - "/capabilities/ai-for-web"
 ---
 
-import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
-import HomeTop from "@/layouts/sections/HomeTop.astro";
-import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
-import AboutSection from "@/components/AboutSection/AboutSection.astro";
-import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
-import WrittenSection from "@/components/WrittenSection.astro";
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
+import AboutSection from "@/layouts/sections/AboutSection.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 import { contactCtaData } from "@/content/siteData";
 
-{/* The whole page, section by section, in the same order as the homepage.
-    Every heading, description and query is set here, so this page's copy
-    is its own. */}
+{/* The page, section by section, in the same order as the homepage:
+    hero → About → projects → written copy → benefits → technologies →
+    blog → closing CTA. Every heading and description here is this page's own. */}
 
-{/* CURTAIN 1 — hero → About lift off the projects. */}
-<CurtainReveal>
-  <HomeTop slot="top">
-    <FrontPageHero
-      headline="Stop losing customers to voicemail."
-      quote="AI that answers calls, qualifies leads, and books appointments while you're on the job."
-      ctaText={contactCtaData.text}
-      ctaLink={contactCtaData.link}
-      scrollTarget="#about"
-    />
+<FrontPageHero
+  title="Stop losing customers to voicemail."
+  description="AI that answers calls, qualifies leads, and books appointments while you're on the job."
+  primaryCTA={{ text: contactCtaData.text, link: contactCtaData.link }}
+/>
 
-    <AboutSection
-      id="about"
-      statement="Your AI agent answers calls, texts, and web inquiries, asks the right questions, books the appointment, and hands you a clean summary, day or night, while you're on the job."
-      leftText="Calls while you're on a roof or in a meeting. After-hours inquiries. Slow follow-up that sends customers to the next business."
-      rightText="It books appointments on your calendar and passes anything complex to a real person."
-      ctaText="See What We Do"
-      ctaLink="#benefits"
-      showStats
-    >
-      <div slot="expand-content" class="w-full">
-        <TestimonialCarousel id="testimonials-home" />
-      </div>
-    </AboutSection>
-  </HomeTop>
+<AboutSection
+  statement="Your AI agent answers calls, texts, and web inquiries, asks the right questions, books the appointment, and hands you a clean summary, day or night, while you're on the job."
+  leftText="Calls while you're on a roof or in a meeting. After-hours inquiries. Slow follow-up that sends customers to the next business."
+  rightText="It books appointments on your calendar and passes anything complex to a real person."
+  ctaText="See What We Do"
+  ctaLink="#benefits"
+/>
 
-  <div slot="bottom" id="work" class="bg-gradient">
-    <ContentRenderer
-      query={byTag("projects", "featured").orderBy(sortByOrder())}
-      variant="FilmstripVariant"
-      title={"Selected work\n& explorations"}
-      collectionUrl="/projects"
-    />
-  </div>
-</CurtainReveal>
+<ContentRenderer
+  query={byTag("projects", "featured").orderBy(sortByOrder())}
+  variant="GridVariant"
+  id="work"
+  title={"Selected work\n& explorations"}
+/>
 
-{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
-    closing CTA. Keep this panel taller than the viewport. */}
-<CurtainReveal>
-  <div slot="top" class="bg-gradient">
-<WrittenSection class="section-rule-t">
+<article class="container mx-auto px-4 py-16 prose prose-lg">
 
 ## What is an AI agent for a small business?
 
@@ -99,38 +82,27 @@ After-hours intake and a short case summary for your team. No legal advice given
 
 Callers are told it's AI. There's a recording notice. You control what it says. It hands off to a human. You decide how data is handled.
 
-</WrittenSection>
+</article>
 
-    <div class="section-rule-t">
-      <ContentRenderer
-        query={byTag("benefits", "ai").orderBy(sortByOrder())}
-        variant="BenefitsCardStackVariant"
-        id="benefits"
-        heading="What an AI agent handles for you."
-        description="Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar."
-      />
-    </div>
+<ContentRenderer
+  query={byTag("benefits", "ai").orderBy(sortByOrder())}
+  variant="CardVariant"
+  id="benefits"
+  title="What an AI agent handles for you."
+  description="Missed calls and slow replies cost jobs. Your AI agent covers the conversations you can't get to, so every customer gets an answer and every booking lands on your calendar."
+/>
 
-    <div class="bottom-content-section">
-      <ContentRenderer
-        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-        variant="TechnologiesVariant"
-        title="Featured Technologies"
-        description="These are some of the tools and platforms we use to build and support websites."
-      />
-    </div>
+<ContentRenderer
+  query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
+  variant="GridVariant"
+  columns={4}
+  title="Featured Technologies"
+  description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+/>
 
-    <ContentRenderer
-      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-      variant="BlogVariant"
-      className="section-rule-t py-16! lg:py-24!"
-      columns="auto"
-      showButtonSection={false}
-      eyebrow="Latest Articles"
-      title="Latest Articles"
-      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
-    />
-  </div>
-
-  <HomeCtaSection slot="bottom" />
-</CurtainReveal>
+<ContentRenderer
+  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+  variant="BlogVariant"
+  title="Latest Articles"
+  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+/>

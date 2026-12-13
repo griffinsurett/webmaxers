@@ -2,129 +2,182 @@
 title: "Visibility"
 description: "Get found on Google, in AI Overviews, and in ChatGPT answers."
 heading: "Be the business Google and ChatGPT recommend."
-addToMenu:
-  - menu: "main-menu"
-    order: 2.2
 order: 2
-icon: "fa6-solid:magnifying-glass-chart"
+icon: "lu:search"
+showcase: "ai-search"
+# One line each: the /services "What's included" card.
+included:
+  - "AI crawler access"
+  - "Google Business Profile"
+  - "Consistent business details everywhere"
+  - "Answer-first content"
+  - "Schema (structured data)"
+  - "Review quality and volume"
+  - "Site speed"
+  - "Local service and town pages"
+seo:
+  metaTitle: "SEO, AEO & GEO Visibility | Webmaxxers"
+  metaDescription: "Get found on Google and in AI answers. Our free check shows who ChatGPT and Google recommend instead of you, and what to fix."
 # Old capability page (removed).
 redirectFrom:
   - "/capabilities/seo"
+# Footer call to action for this page (fields left out use siteData's).
+footerCta:
+  heading: "See who AI recommends instead of you."
+  lead: "Get found on Google, in AI Overviews and in ChatGPT answers."
+  text: "We'll ask ChatGPT, Perplexity and Google the questions your customers ask and show you who they recommend. Then we fix what's holding you back, biggest impact first."
+  closing: "No guaranteed rankings."
+  closingStrong: "Just the process that gives you the best shot."
+  secondaryCta:
+    text: "Get my free AI-visibility check"
+    link: "/contact-us"
 ---
 
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
 import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
-import HomeTop from "@/layouts/sections/HomeTop.astro";
-import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
-import AboutSection from "@/components/AboutSection/AboutSection.astro";
-import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
-import WrittenSection from "@/components/WrittenSection.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 
-{/* The whole page, section by section, in the same order as the homepage.
-    Every heading, description and query is set here, so this page's copy
-    is its own. */}
+{/* The page, section by section, built to sell the free AI-visibility check:
+    hero → the scroll story (why customers aren't finding you) lifting off the
+    testimonials, which lift off the benefits (animated examples) → before /
+    after → process timeline → FAQ → closing call to action → tools → articles. The
+    SEO / AEO / GEO explainer lives in the blog (seo-aeo-geo-explained).
+    Every heading and description here is this page's own. */}
 
-{/* CURTAIN 1 — hero → About lift off the projects. */}
-<CurtainReveal>
-  <HomeTop slot="top">
-    <FrontPageHero
-      headline="Be the business Google and ChatGPT recommend."
-      quote="Get found on Google, in AI Overviews, and in ChatGPT answers."
-      ctaText="Get my free AI-visibility check"
-      ctaLink="/contact"
-      scrollTarget="#about"
-    />
+<FrontPageHero
+  title="Get found when customers ask AI."
+  description="Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it."
+  primaryCTA={{ text: "Get my free check", link: "/contact-us" }}
+  checklist={[
+    "Google results and the map pack",
+    "ChatGPT, Perplexity and AI Overviews",
+    "Measured in calls, not clicks",
+  ]}
+  scrollTarget="#visibility-story"
+  testimonialsLink="#visibility-testimonials"
+/>
 
-    <AboutSection
-      id="about"
-      statement="Your customers don't just Google anymore. They ask AI who to hire. We make sure your business shows up, gets cited, and gets the call, wherever they search."
-      leftText="Google, the map pack, AI Overviews, ChatGPT, and Perplexity. The old keyword-only playbook isn't enough."
-      rightText="We never guarantee rankings or citations. We promise the process that gives you the best shot."
-      ctaText="See What We Do"
-      ctaLink="#benefits"
-      showStats
-    >
-      <div slot="expand-content" class="w-full">
-        <TestimonialCarousel id="testimonials-home" />
-      </div>
-    </AboutSection>
-  </HomeTop>
-
-  <div slot="bottom" id="work" class="bg-gradient">
+{/* Two chained curtains, as on the homepage: the story ends on its call to
+    action and lifts off the testimonials, which lift off the benefits. */}
+<CurtainReveal class="relative z-10">
+  <div slot="top">
     <ContentRenderer
-      query={byTag("projects", "featured").orderBy(sortByOrder())}
-      variant="FilmstripVariant"
-      title={"Selected work\n& explorations"}
-      collectionUrl="/projects"
+      items={[
+        { title: "Your customers used to Google you. Now they ask AI who to hire." },
+        { title: "ChatGPT, Perplexity and Google's AI answer with a short list of names." },
+        { title: "If yours isn't on it, the call goes to someone else, and you never find out." },
+        { title: "You're not doing anything wrong. The way people search changed." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="visibility-story"
+      revealTitle="Get on the list customers see."
+      revealLead="Search and AI visibility that brings in calls."
+      revealText="We run the questions your customers ask in ChatGPT, Perplexity and Google, show you exactly who appears and why, then fix what keeps you off the list."
+      revealClosing="No one can guarantee a ranking or an AI citation."
+      revealClosingStrong="We follow the process that gives you the best shot."
+      ctaText="Run my free check"
+      ctaLink="/contact-us"
+      stats={query("stats").orderBy(sortByOrder())}
     />
   </div>
-</CurtainReveal>
 
-{/* CURTAIN 2 — written copy → benefits → technologies → blog lift off the
-    closing CTA. Keep this panel taller than the viewport. */}
-<CurtainReveal>
-  <div slot="top" class="bg-gradient">
-<WrittenSection class="section-rule-t">
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="visibility-testimonials" />
 
-## SEO, AEO, and GEO
-
-SEO helps you rank in Google. AEO (answer engine optimization) makes your business the direct answer to a customer's question. GEO (generative engine optimization) gets you cited inside AI answers from ChatGPT, Perplexity, and Google AI Overviews.
-
-You need all three now.
-
-## What we check and fix
-
-- AI crawler access
-- Google Business Profile
-- Consistent business details everywhere
-- Answer-first content
-- Schema
-- Reviews
-- Speed
-- Local service and town pages
-
-## Free AI-visibility check
-
-We'll ask ChatGPT, Perplexity, and Google the questions your customers ask, and show you who they recommend instead of you.
-
-## How we measure it
-
-Google rankings and map pack, AI citations across tested prompts, traffic from ChatGPT and Perplexity, and calls.
-
-</WrittenSection>
-
-    <div class="section-rule-t">
+    <div slot="bottom" class="bg-bg section-rule-b">
       <ContentRenderer
         query={byTag("benefits", "visibility").orderBy(sortByOrder())}
         variant="BenefitsCardStackVariant"
         id="benefits"
-        heading="Here's what better visibility looks like."
-        description="Visibility isn't one ranking. It's showing up wherever your customers look, in Google results, the map pack and AI answers, and turning those searches into calls."
+        title="What changes"
+        heading="Be the business customers and AI name."
+        description="When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make those tools more likely to include you, then track whether the calls actually increase."
       />
     </div>
-
-    <div class="bottom-content-section">
-      <ContentRenderer
-        query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-        variant="TechnologiesVariant"
-        title="Featured Technologies"
-        description="These are some of the tools and platforms we use to build and support websites."
-      />
-    </div>
-
-    <ContentRenderer
-      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-      variant="BlogVariant"
-      className="section-rule-t py-16! lg:py-24!"
-      columns="auto"
-      showButtonSection={false}
-      eyebrow="Latest Articles"
-      title="Latest Articles"
-      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
-    />
-  </div>
-
-  <HomeCtaSection slot="bottom" />
+  </CurtainReveal>
 </CurtainReveal>
+
+<ContentRenderer
+  items={[
+    { before: "ChatGPT names three other businesses", after: "Set up so ChatGPT can find and name you" },
+    { before: "Google's AI Overview skips you", after: "Answers AI Overviews can quote and cite" },
+    { before: "Competitors fill the map pack", after: "A complete profile competing for nearby searches" },
+    { before: "Your name, phone and hours differ across sites", after: "Matching details everywhere Google and AI look" },
+    { before: "A website that exists but stays quiet", after: "Answer-first pages built to win the click" },
+    { before: "No idea why competitors get picked", after: "A clear view of what AI says about you" },
+    { before: "Calls go to whoever gets recommended", after: "Calls you can trace back to search and AI" },
+  ]}
+  variant="ComparisonVariant"
+  id="comparison"
+  title="From invisible to recommended."
+  description="What changes when customers ask AI who to hire."
+  beforeLabel="Right now"
+  afterLabel="With Webmaxxers"
+  ctaText="See who AI picks"
+  ctaLink="/contact-us"
+  clientsLink="#visibility-testimonials"
+/>
+
+<ContentRenderer
+  items={[
+    {
+      title: "Free AI-visibility check",
+      description: "We ask ChatGPT, Perplexity and Google the questions your customers ask, then show you who gets recommended and where you stand.",
+      points: ["Your customers' real questions tested", "ChatGPT, Perplexity and Google compared", "The competitors getting named", "Where you stand today"],
+    },
+    {
+      title: "Full review",
+      description: "We look at everything that affects whether Google and AI tools can find and trust your business.",
+      points: ["AI crawler access", "Google Business Profile", "Business details across listings", "Site content and schema", "Reviews and local pages"],
+    },
+    {
+      title: "Priority fixes",
+      description: "We make the changes that most affect whether AI tools and Google can find and cite you, biggest impact first.",
+      points: ["Crawlers let in", "Profile completed", "Details matched everywhere", "Answer-first service and town pages", "Schema added"],
+    },
+    {
+      title: "Track and build",
+      description: "We watch what moves and keep building, so visibility grows instead of resetting.",
+      points: ["Google rankings and map pack position", "AI mentions across tested prompts", "Traffic from ChatGPT and Perplexity", "Calls and form submissions", "New answer content as questions come up"],
+    },
+  ]}
+  variant="ProcessTimelineVariant"
+  id="process"
+  pretitle="Our process"
+  heading="How it works."
+  description="Four steps, built around one goal: more customers finding and calling you."
+/>
+
+<ContentRenderer
+  query={byTag("faq", "visibility").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="visibility-faq"
+  heading="Questions owners ask before they start."
+  description="Straight answers on timelines, cost, guarantees and what happens if you wait."
+  showCollectionCta={false}
+/>
+
+<CtaPanel
+  id="visibility-cta"
+  eyebrow="Free AI-visibility check"
+  heading={["See who AI recommends", "instead of you."]}
+  text="The free check shows the businesses getting the calls you're missing, and what it would take to be one of them."
+  prompt="No obligation after the check."
+  primary={{ text: "Get my free check", link: "/contact-us" }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
+/>
+
+<div class="bg-bg">
+  <ContentRenderer
+    query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+    variant="BlogVariant"
+    className="py-16! lg:py-24!"
+    showButtonSection={false}
+    eyebrow="Latest Articles"
+    title="Latest Articles"
+    heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+  />
+</div>

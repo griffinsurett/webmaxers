@@ -1,6 +1,6 @@
 // src/content/schema.ts
-import { reference, type CollectionKey } from "astro:content";
 import { z } from "astro/zod";
+import { reference, type CollectionKey } from "astro:content";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -147,6 +147,13 @@ export const ItemsAddToMenuFields = z.object({
   customSort: z.string().optional(),
   groupBy: z.string().optional(),
   metadata: z.record(z.string(), z.any()).optional(),
+
+  // Menu-specific link behavior (overrides item's linkBehavior for menu URLs)
+  // Use mode: 'field' to use external link instead of page URL
+  linkBehavior: z.object({
+    mode: z.enum(['standard', 'root', 'prefixed', 'field', 'none']).default('standard'),
+    link: z.string().default('link'),
+  }).optional(),
 });
 
 // ============================================================================
@@ -155,37 +162,37 @@ export const ItemsAddToMenuFields = z.object({
 
 export const AddToMenuFields = ({ image }: { image: Function }) =>
   z.object({
-    ...MenuReferenceField,
-    ...BaseMenuFields,
-    
-    // Basic Overrides
-    id: z.string().optional(),
-    title: z.string().optional(),
-    description: z.string().optional(),
-    url: z.string().optional(),
-    icon: iconSchema({ image }).optional(),
-    
-    // Hierarchy Overrides
-    parent: z.string().nullable().optional(),
-    ignoreChildren: z.boolean().optional(),
-    maxChildDepth: z.number().nullable().optional(),
-    
-    // Placement Overrides
-    forceRoot: z.boolean().optional(),
-    forcePlacement: PlacementStrategy.optional(),
-    customHierarchy: z.boolean().optional(),
-    
-    // Display Overrides
-    order: z.number().optional(),
-    
-    // Children Control
-    childrenBehavior: z.enum(['auto', 'none', 'custom']).optional().default('auto'),
-    includeOnlyChildren: z.array(z.string()).optional(),
-    excludeChildren: z.array(z.string()).optional(),
-    
-    // Metadata
-    metadata: z.record(z.string(), z.any()).optional(),
-  });
+  ...MenuReferenceField,
+  ...BaseMenuFields,
+  
+  // Basic Overrides
+  id: z.string().optional(),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  url: z.string().optional(),
+  icon: iconSchema({ image }).optional(),
+  
+  // Hierarchy Overrides
+  parent: z.string().nullable().optional(),
+  ignoreChildren: z.boolean().optional(),
+  maxChildDepth: z.number().nullable().optional(),
+  
+  // Placement Overrides
+  forceRoot: z.boolean().optional(),
+  forcePlacement: PlacementStrategy.optional(),
+  customHierarchy: z.boolean().optional(),
+  
+  // Display Overrides
+  order: z.number().optional(),
+  
+  // Children Control
+  childrenBehavior: z.enum(['auto', 'none', 'custom']).optional().default('auto'),
+  includeOnlyChildren: z.array(z.string()).optional(),
+  excludeChildren: z.array(z.string()).optional(),
+  
+  // Metadata
+  metadata: z.record(z.string(), z.any()).optional(),
+});
 
 export type MenuItemData = z.infer<ReturnType<typeof MenuItemFields>>;
 export type MenuData = z.infer<typeof MenuSchema>;
@@ -273,22 +280,6 @@ export const headingSchema = z.union([
 export type HeadingContent = z.infer<typeof headingSchema>;
 
 // ============================================================================
-// LLMs SCHEMA
-// ============================================================================
-
-export const llmsItemSchema = z.object({
-  addToLLMs: z.boolean().optional(),
-}).optional();
-
-export const llmsMetaSchema = z.object({
-  addToLLMs: z.boolean().optional(),
-  itemsAddToLLMs: z.boolean().optional(),
-}).optional();
-
-export type LLMsItemData = z.infer<typeof llmsItemSchema>;
-export type LLMsMetaData = z.infer<typeof llmsMetaSchema>;
-
-// ============================================================================
 // SEO SCHEMA
 // ============================================================================
 
@@ -307,16 +298,32 @@ export const seoSchema = ({ image }: { image: Function }) =>
       twitterCard: z
         .enum(["summary", "summary_large_image", "app", "player"])
         .optional(),
-      // schema.org @type for the page node. Defaults to WebPage (WebSite at
-      // the root); editorial content sets "BlogPosting"/"Article" explicitly.
+      // schema.org @type for the page node. Defaults to WebPage (WebSite at the
+      // root); editorial content sets "BlogPosting"/"Article" explicitly.
       schemaType: z.string().optional(),
       robots: z.string().optional(),
-      canonicalUrl: z.url().optional(),
+      canonicalUrl: z.string().url().optional(),
       keywords: z.array(z.string()).optional(),
     })
     .optional();
 
 export type SEOData = z.infer<ReturnType<typeof seoSchema>>;
+
+// ============================================================================
+// LLMS SCHEMAS
+// ============================================================================
+
+export const llmsItemSchema = z.object({
+  addToLLMs: z.boolean().optional(),
+}).optional();
+
+export const llmsMetaSchema = z.object({
+  addToLLMs: z.boolean().optional(),
+  itemsAddToLLMs: z.boolean().optional(),
+}).optional();
+
+export type LLMsItemData = z.infer<typeof llmsItemSchema>;
+export type LLMsMetaData = z.infer<typeof llmsMetaSchema>;
 
 // ============================================================================
 // BASE SCHEMA

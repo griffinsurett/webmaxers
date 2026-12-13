@@ -1,141 +1,165 @@
 ---
 // src/pages/index.astro
 // The homepage, declared section by section with its own props. The service
-// pages follow the same order in their MDX bodies, each with its own copy.
-import SiteLayout from "@/layouts/SiteLayout.astro";
+// and industry pages follow the same order in their MDX bodies, each with
+// its own copy.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
 import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
-import HomeTop from "@/layouts/sections/HomeTop.astro";
-import FrontPageHero from "@/layouts/heroes/FrontPageHero.astro";
-import AboutSection from "@/components/AboutSection/AboutSection.astro";
-import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import HomeCtaSection from "@/layouts/sections/HomeCtaSection.astro";
-import AnchorScrollSettle from "@/components/AnchorScrollSettle.astro";
-import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
-import { contactCtaData, siteData } from "@/content/siteData";
+import { query, sortByOrder, sortByDate, byTag, whereExists } from "@/utils/query";
+import { contactCtaData, quoteCtaData, siteData } from "@/content/siteData";
+
+// Page-local copy for the homepage-only sections (rendered via ContentRenderer
+// static items, like every other section).
+const storyLines = [
+  { title: "You paid for a website. Maybe ads, maybe an SEO plan, maybe a few AI tools." },
+  { title: "But the phone still isn't ringing the way it should, and nobody can tell you what's actually working." },
+  { title: "Or you're just getting started and want to skip those exact mistakes." },
+  { title: "You're not behind. You're stuck in the same place most small businesses get stuck." },
+];
+
+// Sections hidden for now; set one to true to bring it back.
+//   caseStudies: "Some of the businesses we've helped" and the story's
+//                "View case studies" link
+//   benefits:    "What changes for your business."
+//   industries:  "Built for businesses like yours."
+const show = { caseStudies: false, benefits: false, industries: false };
+
+const comparisonRows = [
+  { before: "A website that looks fine but doesn't bring in work", after: "A website built to turn visitors into calls" },
+  { before: "Hard to find on Google, missing from AI answers", after: "Showing up when customers search and ask AI" },
+  { before: "Missed calls going to voicemail", after: "AI that answers, qualifies and books" },
+  { before: "Every site update is a back-and-forth", after: "A site your team and AI tools can update" },
+  { before: "A different vendor for every piece", after: "One team, start to finish" },
+];
 ---
 
-<SiteLayout
+<BaseLayout
   title="Grow Your Business and Make the Work Easier"
   description={siteData.description}
 >
-  {/* CURTAIN 1 — hero → services → About lift off the projects. */}
-  <CurtainReveal>
-    <HomeTop slot="top">
-      <FrontPageHero
-        headline="Grow your business"
-        headlineLine2="and make the work easier."
-        bodyText="More of the right customers finding you and booking you — plus a website your team and AI tools can actually use and update without the usual headaches."
-        ctaText="Get a free growth review"
-        ctaLink={contactCtaData.link}
-        ctaExternal={contactCtaData.external}
-        scrollTarget="#about"
-      />
+  <main class="flex-1">
+    <FrontPageHero
+      title="Grow your business and make the work easier."
+      description="More of the right customers finding you and booking you — plus a website your team and AI tools can actually use and update without the usual headaches."
+      primaryCTA={{ text: "Get a free growth review", link: contactCtaData.link }}
+      checklist={[
+        "Websites built to sell",
+        "Found on Google and in AI answers",
+        "AI agents for the busywork",
+        "One team, start to finish",
+      ]}
+      scrollTarget="#home-story"
+      testimonialsLink="#home-testimonials"
+    />
 
-      {/* SERVICES — solid cards on a transparent section, so the pinned 3D
-          mark spins behind and around them; `z-1` keeps them above it. */}
-      <ContentRenderer
-        id="home-services"
-        query={query("services").orderBy(sortByOrder())}
-        variant="CardVariant"
-        columns={3}
-        showButtonSection={false}
-        showHeadingSection={false}
-        className="relative z-1 py-24 section-container"
-        contentClassName=""
-        card={{ innerClassName: "!bg-bg2", stretchToFill: true }}
-      />
-
-      <AboutSection
-        id="about"
-        statement="Most local businesses leave money on the table online. Customers can't find them, the site doesn't convert, or calls go unanswered. At the same time, the website is often hard for the team to update, so things go stale."
-        leftText="We fix both. Better visibility and a clearer site bring in more of the right work."
-        rightText="Opening the site to your team (and the AI tools you already use) makes it easier to keep everything current without constant back-and-forth."
-        ctaText="See What We Do"
-        ctaLink="#benefits"
-        showStats
-      >
-        <div slot="expand-content" class="w-full">
-          <TestimonialCarousel id="testimonials-home" />
-        </div>
-      </AboutSection>
-    </HomeTop>
-
-    <div slot="bottom" id="work" class="bg-gradient">
-      <ContentRenderer
-        query={byTag("projects", "featured").orderBy(sortByOrder())}
-        variant="FilmstripVariant"
-        title={"Selected work\n& explorations"}
-        collectionUrl="/projects"
-      />
-    </div>
-  </CurtainReveal>
-
-  {/* CURTAIN 2 — planning → outcomes → who we help → technologies → blog
-      lift off the closing CTA.
-      Keep this panel taller than the viewport, or the curtain's lead-in
-      spacer shows as a blank band above it. */}
-  <CurtainReveal>
-    <div slot="top" class="bg-gradient">
-      <ContentRenderer
-        query={byTag("faq", "buying-guide").orderBy(sortByOrder())}
-        variant="CardVariant"
-        id="project-planning"
-        title="Planning your website"
-        heading="Know what you're buying before we build."
-        description="A clear scope, an agreed schedule, and a quote you can review."
-        columns={3}
-        sectionLayout="default"
-        ctaHref={contactCtaData.link}
-        ctaText={contactCtaData.text}
-        collectionUrl="/faq"
-      />
-      <div class="section-rule-t">
+    {/* Two chained curtains: once the story ends on its CTA it lifts off to
+        reveal the testimonials, which then lift off to reveal the services. */}
+    <CurtainReveal class="relative z-10">
+      <div slot="top">
         <ContentRenderer
-          query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
-          variant="BenefitsCardStackVariant"
-          id="benefits"
-          heading="What changes for your business."
-          description="More of the right work coming in, and less busywork keeping everything current."
+          items={storyLines}
+          variant="ScrollStoryVariant"
+          id="home-story"
+          revealTitle="That's why we built Webmaxxers."
+          revealLead="Websites, visibility and AI that bring in real work."
+          revealText="We build the site, get you found on Google and in AI answers, and set up AI that answers and books while you're on the job."
+          revealClosing="Stop paying for guesswork."
+          revealClosingStrong="Start paying for results."
+          ctaText="Get a free growth review"
+          ctaLink={contactCtaData.link}
+          {...(show.caseStudies ? { secondaryCtaText: "View case studies", secondaryCtaLink: "#work" } : {})}
+          stats={query("stats").orderBy(sortByOrder())}
         />
       </div>
+
+      <CurtainReveal slot="bottom" opaqueTop={false}>
+        <TestimonialsSection slot="top" id="home-testimonials" />
+
+        <div slot="bottom" class="hero-field flex min-h-svh flex-col justify-center">
+          <ContentRenderer
+            query={query("services").orderBy(sortByOrder())}
+            variant="ShowcaseCardsVariant"
+            id="home-services"
+            title="What we do."
+          />
+        </div>
+      </CurtainReveal>
+    </CurtainReveal>
+
+    <ContentRenderer
+      items={comparisonRows}
+      variant="ComparisonVariant"
+      id="comparison"
+      title="What changes with Webmaxxers."
+      description="The same business, before and after."
+      afterLabel="With Webmaxxers"
+      ctaText="Get a free growth review"
+      ctaLink={contactCtaData.link}
+      clientsLink="#home-testimonials"
+    />
+
+    {show.caseStudies && (
+      <ContentRenderer
+        query={query("projects").where(whereExists("clientFeedback")).orderBy(sortByOrder())}
+        variant="CaseStudyVariant"
+        id="work"
+        title="Some of the businesses we've helped."
+        cardLabel="Case study"
+      />
+    )}
+
+    <ContentRenderer
+      query={byTag("faq", "buying-guide").orderBy(sortByOrder())}
+      variant="AccordionVariant"
+      id="project-planning"
+      heading="Know what you're getting before we start."
+      description="A clear scope, an agreed schedule, and a quote you can review."
+      showCollectionCta={false}
+    />
+
+    <CtaPanel
+      id="faq-next-step"
+      eyebrow="Still have questions?"
+      heading={["Didn't see yours?", "Just ask."]}
+      text="There's a full list of answers on websites, visibility, AI agents, pricing and support. If yours isn't there, send it over and we'll answer it personally."
+      prompt="Find your answer"
+      primary={{ text: "Ask your question", link: quoteCtaData.link }}
+      secondary={{ text: "Browse all FAQs", link: "/faq" }}
+    />
+
+    {show.benefits && (
+      <ContentRenderer
+        query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
+        variant="CardVariant"
+        id="benefits"
+        title="What changes for your business."
+        description="More of the right work coming in, and less busywork keeping everything current."
+      />
+    )}
+
+    {show.industries && (
       <ContentRenderer
         query={byTag("industries", "who-we-help").orderBy(sortByOrder())}
-        variant="CardVariant"
+        variant="IconCardsVariant"
         id="who-we-help"
-        title="Who we help"
-        heading="Built for businesses like yours."
+        title="Built for businesses like yours."
         description="See what growth looks like in your industry."
         columns={3}
-        showButtonSection={false}
-        className="section-rule-t"
       />
-      <div class="bottom-content-section">
-        <ContentRenderer
-          query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-          variant="TechnologiesVariant"
-          title="Featured Technologies"
-          description="These are some of the tools and platforms we use to build and support websites."
-        />
-      </div>
-      <ContentRenderer
-        query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
-        variant="BlogVariant"
-        className="section-rule-t py-16! lg:py-24!"
-        columns="auto"
-        showButtonSection={false}
-        eyebrow="Latest Articles"
-        title="Latest Articles"
-        heading={{ before: "Stay Informed. Read Our Latest Insights." }}
-      />
-    </div>
+    )}
 
-    <HomeCtaSection
-      slot="bottom"
-      heading="Ready to grow the business and make the day-to-day easier?"
-      ctaText="Get a free growth review"
+    <ContentRenderer
+      query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+      variant="BlogVariant"
+      id="latest-articles"
+      className="py-16! lg:py-24!"
+      eyebrow="Latest Articles"
+      title="Latest Articles"
+      heading={{ before: "Stay Informed. Read Our Latest Insights." }}
     />
-  </CurtainReveal>
-
-  <AnchorScrollSettle />
-</SiteLayout>
+  </main>
+</BaseLayout>

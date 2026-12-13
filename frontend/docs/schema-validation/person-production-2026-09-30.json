@@ -1,0 +1,174 @@
+{
+  "date": "2026-09-30",
+  "deployment": {
+    "uid": "dpl_DYcQqekiETYwtZHo4BwTgf9ECpbu",
+    "url": "greastro-ofchfsxcb-griffinjoshs-projects.vercel.app",
+    "readyState": "READY",
+    "sha": "42583ab8ca77ecc3aae7571a7cba1bd7e4e0b109"
+  },
+  "alias": "https://greastro.vercel.app",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/404.html",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/testimonials",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/about-us",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/cookie-policy",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/privacy-policy",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/projects/ecommerce-platform",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/blog/first-post",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/links",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/contact-us",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/terms-of-service",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/web-development",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/services/digital-marketing",
+      "status": 200,
+      "schemaMatchesRelease": true,
+      "pass": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/sitemap-index.xml",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/sitemap-0.xml",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/authors",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/__schema_nonexistent_route__",
+      "status": 404,
+      "pass": true
+    }
+  ],
+  "security": [
+    {
+      "credential": "claude",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "credential": "codex",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "credential": "missing",
+      "status": 302,
+      "pass": true
+    },
+    {
+      "credential": "invalid",
+      "status": 302,
+      "pass": true
+    }
+  ],
+  "passed": 28,
+  "total": 28,
+  "browserQA": "pending: Chrome provider unavailable, native cgWindowNotFound"
+}

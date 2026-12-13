@@ -9,7 +9,7 @@
  * (manual takes precedence), but manual redirects cannot conflict with each other.
  */
 
-import { isValidPath, getPathValidationError } from '../pathValidation';
+import { isValidPath, getPathValidationError } from '../pathValidation.ts';
 import type { RedirectEntry, ValidationResult } from './types';
 
 /**
@@ -124,8 +124,12 @@ export function validateRedirects(redirects: RedirectEntry[]): ValidationResult 
   
   // Check for circular redirects
   const redirectMap = new Map<string, string>();
-  for (const redirect of redirects) {
-    redirectMap.set(redirect.from, redirect.to);
+  // Match the emitted configuration: first manual entry wins, then aliases.
+  for (const redirect of [...manualRedirects, ...pathAliasRedirects]) {
+    if (!redirectMap.has(redirect.from)) redirectMap.set(redirect.from, redirect.to);
+  }
+  for (const [from, to] of redirectMap) {
+    if (redirectMap.has(to)) warnings.push(`Redirect chain: ${from} → ${to} → ${redirectMap.get(to)}`);
   }
   
   const visited = new Set<string>();

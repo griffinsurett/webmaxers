@@ -1,0 +1,27 @@
+{
+  "method": "Actual resolver, offering/section kinds and collector, with Astro-dependent transforms/identity stubbed; not a browser or full-build test.",
+  "samePageItemIdCollision": {
+    "first": "https://example.test/compare#service",
+    "second": "https://example.test/compare#service"
+  },
+  "canonicalOverrideNotUsed": {
+    "configured": "https://example.test/preferred",
+    "actual": "https://example.test/compare"
+  },
+  "negativeOfferOverrideAccepted": {
+    "@type": "Offer",
+    "price": "-10",
+    "priceCurrency": "USD"
+  },
+  "faqOutputOverrideAccepted": [
+    {
+      "@type": "Question",
+      "name": "Replacement question",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Replacement answer"
+      }
+    }
+  ],
+  "warnings": []
+}

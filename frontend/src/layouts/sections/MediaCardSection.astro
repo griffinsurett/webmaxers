@@ -21,7 +21,7 @@
  */
 import Section from "@/components/Section.astro";
 import BackgroundMediaFrame from "@/components/BackgroundMediaFrame.astro";
-import type { AnimationType } from "@/integrations/scroll-animations/props";
+import type { ComponentProps } from "astro/types";
 
 interface Props {
   id?: string;
@@ -38,7 +38,8 @@ interface Props {
   className?: string;
   /** Light veil over the whole photo — the scrim does the real contrast work. */
   mediaOverlayClass?: string;
-  animate?: AnimationType | false;
+  /** Section's entrance animation (its own `animate` prop type). */
+  animate?: ComponentProps<typeof Section>["animate"];
   animateThreshold?: number;
   [key: string]: any;
 }

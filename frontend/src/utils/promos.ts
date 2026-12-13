@@ -72,7 +72,7 @@ export async function getActivePromoEntry(): Promise<PromoEntry | null> {
   cacheSlug = slug;
   // A slug naming a deleted/renamed entry must not fail the build — it means
   // "no promo", the same as an empty slug.
-  cachePromise = getEntry("promos", slug).then(
+  cachePromise = Promise.resolve(getEntry("promos", slug)).then(
     (entry) => entry ?? null,
     () => null,
   );

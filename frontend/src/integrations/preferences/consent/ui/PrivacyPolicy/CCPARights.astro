@@ -14,20 +14,27 @@
  * This component can be embedded in privacy policies or displayed standalone.
  */
 import OptOutButton from "../OptOutButton";
-import Button from "@/components/Button/Button";
+import { find } from "@/utils/query";
+import { formatPhoneNumber } from "@/utils/string";
 
 interface Props {
   sectionNumber?: number; // Optional section number for sequential numbering
 }
 
 const { sectionNumber } = Astro.props;
+
+// Query contact information dynamically from contact-us collection
+const emailEntry = await find("contact-us", "email");
+const phoneEntry = await find("contact-us", "phone");
+const emailValue = emailEntry?.data?.value ?? emailEntry?.data?.description ?? emailEntry?.data?.title ?? "";
+const phoneValue = phoneEntry?.data?.value ?? phoneEntry?.data?.description ?? phoneEntry?.data?.title ?? "";
 ---
 
 <div
   id="ccpa-rights"
   class="border-4 border-primary rounded-xl p-8 my-16 bg-primary/10"
 >
-  <h2 class="text-3xl text-primary mt-0">
+  <h2 class="text-3xl font-bold text-primary mt-0">
     {sectionNumber ? `${sectionNumber}. ` : ""}California Privacy Rights (CCPA)
   </h2>
   <p class="text-xl font-semibold text-primary">
@@ -52,13 +59,17 @@ const { sectionNumber } = Astro.props;
       (<em>Functionality</em>)
     </li>
     <li>
+      <strong>OneSignal</strong> — Web push notifications, if configured
+      (<em>Functionality</em>)
+    </li>
+    <li>
       <strong>Google Tag Manager / Google Analytics</strong> — Site analytics
       (<em>Analytics</em>)
     </li>
     <li>
-      <strong>Advertising partners</strong> — (<em>Advertising</em>) We do not
-      currently run advertising or remarketing tags. This category keeps any
-      future advertising tag blocked unless you opt in.
+      <strong>Advertising partners</strong> — (<em>Advertising</em>) No
+      advertising tags ship with this site by default. This category keeps any
+      you add blocked unless the visitor opts in.
     </li>
   </ul>
   <p>
@@ -81,14 +92,13 @@ const { sectionNumber } = Astro.props;
 
     <div class="mb-4">
       <p class="font-semibold mb-2">Manage Individual Cookie Categories</p>
-      <Button
-        variant="secondary"
+      <button
         id="open-cookie-preferences"
-        className="not-prose"
-        client:visible
+        class="bg-bg border-2 border-primary text-primary px-6 py-3 rounded-lg font-bold hover:bg-primary/10 transition-colors"
+        type="button"
       >
         🍪 Cookie Settings
-      </Button>
+      </button>
       <p class="text-sm text-text mt-2">
         Choose which types of cookies to enable or disable individually.
       </p>
@@ -172,30 +182,51 @@ const { sectionNumber } = Astro.props;
   <div class="bg-bg border-2 border-surface rounded-lg p-6 mt-4">
     <p class="font-semibold mb-3">Contact Us</p>
     <ul class="space-y-2 mb-4">
+      {
+        emailEntry && (
+          <li>
+            <strong>Email:</strong>{" "}
+            <a
+              href={`${emailEntry.data.linkPrefix || "mailto:"}${emailValue}`}
+              class="text-primary underline hover:text-primary-700"
+            >
+              {emailValue}
+            </a>
+          </li>
+        )
+      }
+      {
+        phoneEntry && (
+          <li>
+            <strong>Phone:</strong>{" "}
+            <a
+              href={`${phoneEntry.data.linkPrefix || "tel:"}${phoneValue}`}
+              class="text-primary underline hover:text-primary-700"
+            >
+              {formatPhoneNumber(phoneValue)}
+            </a>
+          </li>
+        )
+      }
       <li>
-        <strong>Method:</strong> Use our contact form
-      </li>
-      <li>
-        <strong>Request Type:</strong> Start your message with "CCPA Request - [Right to Know/Delete/Correct]"
+        <strong>Subject Line:</strong> "CCPA Request - [Right to Know/Delete/Correct]"
       </li>
       <li>
         <strong>Include:</strong> Your name, email, and description of your request
       </li>
       <li><strong>Response Time:</strong> We'll respond within 45 days</li>
     </ul>
-    <Button
-      variant="primary"
-      href="/contact-us"
-      animated={false}
-      buttonWrapperClasses="not-prose"
+    <a
+      href="/contact"
+      class="inline-block bg-primary text-bg px-6 py-3 rounded-lg font-bold hover:bg-primary-700 transition-colors"
     >
-      Open Contact Form →
-    </Button>
+      Contact Us About Privacy →
+    </a>
   </div>
 
-  <div class="not-prose bg-yellow-50 border-2 border-yellow-600 rounded-lg p-4 mt-4">
+  <div class="bg-yellow-50 border-2 border-yellow-600 rounded-lg p-4 mt-4">
     <p class="text-sm text-yellow-900 mb-2">
-      <strong class="text-yellow-900">⚠️ Verification Required</strong>
+      <strong>⚠️ Verification Required</strong>
     </p>
     <p class="text-sm text-yellow-900 mb-0">
       To protect your privacy, we must verify your identity before processing
@@ -205,14 +236,3 @@ const { sectionNumber } = Astro.props;
     </p>
   </div>
 </div>
-
-<script>
-  // Wire the "Cookie Settings" button to open the global consent modal.
-  // The modal (CookiePreferencesButton / CookieConsentBanner) listens for the
-  // "open-cookie-preferences" window CustomEvent and lazy-loads on demand.
-  document
-    .getElementById("open-cookie-preferences")
-    ?.addEventListener("click", () => {
-      window.dispatchEvent(new CustomEvent("open-cookie-preferences"));
-    });
-</script>

@@ -42,7 +42,13 @@ const panels = await Promise.all(
 <section id={id} class="bcs" data-benefits-cardstack aria-label="Why choose us">
   {/* LEFT — sticky heading */}
   <div class="bcs-aside">
-    <SectionHeading title={sectionTitle} heading={heading} description={description} className="text-left" />
+    <SectionHeading
+      pretitle={sectionTitle}
+      heading={heading ?? sectionTitle}
+      description={description}
+      align="left"
+      divider={false}
+    />
   </div>
 
   {/* RIGHT — benefit squares */}

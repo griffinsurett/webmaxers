@@ -1,0 +1,193 @@
+---
+// src/components/ContentRenderer/variants/ProcessTimelineVariant.astro
+/**
+ * Process Timeline Variant — a process told step by step, 50/50:
+ *
+ *   • LEFT  — the section heading, then a vertical timeline of the steps
+ *     (the white Webmaxxers mark as each marker, linking to its card). It is
+ *     sticky (CSS), like the benefits card stack: it stays in view while the
+ *     cards scroll past, and the step whose card is mid-screen lights up with
+ *     the line filled down to it.
+ *   • RIGHT — each step as a ProcessStepCard (number, title, description and
+ *     an optional `points` checklist).
+ *
+ * Items: `{ title, description?, points?: string[] }`. Below md the timeline
+ * is hidden and the heading stacks above the cards. With JavaScript off or
+ * reduced motion, the first marker stays lit and nothing animates.
+ */
+import { Image } from "astro:assets";
+import mark from "@/assets/GWS-animated.png";
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ProcessStepCard from "@/components/LoopComponents/ProcessStepCard.astro";
+
+type ProcessItem = { title: string; description?: string; points?: string[] };
+
+interface Props extends Omit<BaseVariantProps, "items"> {
+  items?: ProcessItem[];
+  /** Small label above the heading. */
+  pretitle?: string;
+}
+
+const { items = [], title, heading, description, pretitle, className = "", id = "process" } =
+  Astro.props as Props;
+
+const gradientId = `${id}-check-gradient`;
+const stepId = (i: number) => `${id}-step-${i + 1}`;
+---
+
+<section id={id} class:list={["process-timeline py-24 md:py-32", className]} data-process-timeline>
+  <svg aria-hidden="true" width="0" height="0" focusable="false" class="absolute pointer-events-none w-0 h-0 overflow-hidden">
+    <defs>
+      <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="currentColor" class="text-primary-100" />
+        <stop offset="55%" stop-color="currentColor" class="text-primary" />
+        <stop offset="100%" stop-color="currentColor" class="text-primary-800" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="container mx-auto px-6 max-w-6xl grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+    <div class="md:sticky md:top-28 md:self-start">
+      <SectionHeading
+        pretitle={pretitle}
+        heading={heading ?? title}
+        description={description}
+        align="left"
+        divider={false}
+        class="!mb-0"
+      />
+
+      <nav class="process-nav relative mt-12 hidden md:block" aria-label="Process steps">
+        <span class="process-nav__track" aria-hidden="true"></span>
+        <span class="process-nav__fill" aria-hidden="true" data-process-fill></span>
+        <ol class="m-0 p-0 flex flex-col gap-10">
+          {items.map((item, i) => (
+            <li class="list-none">
+              <a
+                href={`#${stepId(i)}`}
+                class="process-nav__link group relative flex items-center gap-4 no-underline"
+                data-process-link
+                data-active={i === 0 ? "" : undefined}
+                aria-current={i === 0 ? "step" : undefined}
+              >
+                <span class="process-nav__marker">
+                  <Image src={mark} alt="" width={64} widths={[32, 64]} sizes="32px" class="w-8 h-8 object-contain" />
+                </span>
+                <span class="process-nav__title text-lg lg:text-xl font-light tracking-tight">{item.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-8 md:gap-[30vh] md:pb-[10vh]">
+      {items.map((item, i) => (
+        <ProcessStepCard
+          id={stepId(i)}
+          number={i + 1}
+          title={item.title}
+          description={item.description}
+          points={item.points}
+          gradientId={gradientId}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The track runs through the marker centres (markers are 2rem wide). */
+  .process-nav__track,
+  .process-nav__fill {
+    position: absolute;
+    left: calc(1rem - 0.5px);
+    top: 1rem;
+    width: 1px;
+  }
+  .process-nav__track {
+    bottom: 1rem;
+    background: color-mix(in srgb, var(--color-heading) 14%, transparent);
+  }
+  .process-nav__fill {
+    height: var(--process-fill, 0px);
+    background: linear-gradient(180deg, var(--color-heading), var(--color-accent));
+    transition: height 0.4s ease;
+  }
+
+  .process-nav__marker {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    border-radius: 9999px;
+    background: var(--color-bg);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  /* Fade the mark, not the marker, so its solid backing still hides the line. */
+  .process-nav__marker img {
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+  }
+  .process-nav__title {
+    color: color-mix(in srgb, var(--color-heading) 40%, transparent);
+    transition: color 0.3s ease;
+  }
+  .process-nav__link:hover .process-nav__title,
+  .process-nav__link:focus-visible .process-nav__title {
+    color: color-mix(in srgb, var(--color-heading) 75%, transparent);
+  }
+  .process-nav__link[data-active] .process-nav__marker img { opacity: 1; }
+  .process-nav__link[data-active] .process-nav__marker {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent) 70%, transparent));
+  }
+  .process-nav__link[data-active] .process-nav__title { color: var(--color-heading); }
+
+  :global([data-theme="light"]) .process-nav__marker img { filter: invert(1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-nav__fill,
+    .process-nav__marker,
+    .process-nav__marker img,
+    .process-nav__title { transition: none; }
+  }
+</style>
+
+<script>
+  // Light up the step whose card crosses the middle of the screen (its marker
+  // and its card), and fill the timeline down to its marker.
+  function init(root: HTMLElement) {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-process-link]")];
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-process-step]")];
+    const fill = root.querySelector<HTMLElement>("[data-process-fill]");
+    if (!links.length || links.length !== steps.length) return;
+
+    const setActive = (index: number) => {
+      links.forEach((link, i) => {
+        const on = i === index;
+        link.toggleAttribute("data-active", on);
+        if (on) link.setAttribute("aria-current", "step");
+        else link.removeAttribute("aria-current");
+      });
+      steps.forEach((step, i) => step.classList.toggle("accent-card--lit", i === index));
+      if (fill) {
+        const first = links[0].getBoundingClientRect();
+        const current = links[index].getBoundingClientRect();
+        fill.style.setProperty("--process-fill", `${current.top - first.top}px`);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(steps.indexOf(entry.target as HTMLElement));
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    steps.forEach((step) => observer.observe(step));
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-process-timeline]").forEach(init);
+</script>

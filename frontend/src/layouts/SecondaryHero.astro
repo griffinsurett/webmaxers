@@ -1,0 +1,184 @@
+---
+// src/layouts/SecondaryHero.astro
+/**
+ * Secondary Hero — the opening band of index, item and legal pages.
+ *
+ * The FrontPageHero treatment at a smaller scale: the dark hero field
+ * (continuing the header's colour), the page title as a blue eyebrow above
+ * the page's heading (a light headline fading from white into the Webmaxxers
+ * blue) and the description. No call to action: the header's button and each
+ * page's own sections carry it. The eyebrow only shows when the heading differs
+ * from the title, so a page without a separate heading never repeats itself.
+ * Optional metadata row (date, author, reading time) for articles.
+ *
+ * A banner `image` is optional; when given it sits behind the field, heavily
+ * dimmed so the text keeps its contrast.
+ */
+
+import { resolveAuthor } from "@/utils/seo";
+import BackgroundMedia from "@/components/BackgroundMedia.astro";
+
+type Heading = string | { before?: string; text?: string; after?: string };
+
+export interface Props {
+  title: string;
+  /** Main H1 override (the sought-after heading). Falls back to `title`.
+   *  Supports a segmented form `{ before, text, after }` where `text` is the
+   *  emphasized segment. */
+  heading?: Heading;
+  /** Small blue label above the heading. Defaults to `title` when a separate
+   *  heading is given. */
+  eyebrow?: string;
+  description?: string;
+  image?: any; // Astro image asset or public path
+  publishDate?: Date | string;
+  author?: string | { collection: string; id: string };
+  readingTime?: number;
+  className?: string;
+  minHeight?: string;
+}
+
+const {
+  title,
+  heading,
+  eyebrow,
+  description,
+  image,
+  publishDate,
+  author,
+  readingTime,
+  className = "",
+  minHeight = "auto",
+} = Astro.props;
+
+const authorName = await resolveAuthor(author);
+
+// The H1 prefers `heading` (string or segmented), falling back to `title`.
+const headingObj =
+  heading && typeof heading === "object" ? heading : undefined;
+const headingStr =
+  typeof heading === "string" && heading.trim() ? heading : undefined;
+const headingText = headingObj
+  ? [headingObj.before, headingObj.text, headingObj.after].filter(Boolean).join(" ")
+  : headingStr;
+
+// The title becomes the eyebrow once the heading says something else.
+const eyebrowText =
+  eyebrow ??
+  (headingText && headingText.trim().toLowerCase() !== title.trim().toLowerCase()
+    ? title
+    : undefined);
+
+const backgroundMedia = image
+  ? {
+      image: { src: image, imageClass: "bg-cover bg-center", aboveTheFold: true },
+      overlayClass: "bg-bg/80",
+    }
+  : null;
+---
+
+<section class={`hero-field hero-under-header relative isolate overflow-hidden ${className}`}>
+  {backgroundMedia && <BackgroundMedia backgroundMedia={backgroundMedia} />}
+
+  <div
+    class="relative z-10 container mx-auto px-6 flex items-center justify-center py-16 md:py-24"
+    style={`min-height: ${minHeight}`}
+  >
+    <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+      {eyebrowText && (
+        <p class="mb-5 text-sm md:text-base font-medium uppercase tracking-[0.22em] text-primary">
+          {eyebrowText}
+        </p>
+      )}
+
+      <h1 class="hero-title-gradient max-w-5xl text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight leading-[1.05]">
+        {headingObj ? (
+          <>
+            {headingObj.before && <span>{headingObj.before} </span>}
+            {headingObj.text && <span>{headingObj.text}</span>}
+            {headingObj.after && <span> {headingObj.after}</span>}
+          </>
+        ) : (
+          headingStr ?? title
+        )}
+      </h1>
+
+      {description && (
+        <p class="mt-6 max-w-3xl text-lg md:text-xl font-light leading-relaxed text-heading/85">
+          {description}
+        </p>
+      )}
+
+
+        {/* Metadata row with icons */}
+        {
+          (publishDate || author || readingTime) && (
+            <div class="mt-8 flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base text-text">
+              {publishDate && (
+                <time
+                  datetime={new Date(publishDate).toISOString()}
+                  class="flex items-center gap-2"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  {new Date(publishDate).toLocaleDateString()}
+                </time>
+              )}
+
+              {authorName && (
+                <span class="flex items-center gap-2">
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
+                  </svg>
+                  By {authorName}
+                </span>
+              )}
+
+              {readingTime && (
+                <span class="flex items-center gap-2">
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  {readingTime} min read
+                </span>
+              )}
+            </div>
+          )
+        }
+    </div>
+  </div>
+
+  {/* Optional slot for additional content below hero */}
+  <slot />
+</section>

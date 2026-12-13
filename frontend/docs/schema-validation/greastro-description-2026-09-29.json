@@ -1,0 +1,69 @@
+{
+  "deploymentId": "dpl_7QptASGkXweSaYSePYfLj7uXFxmd",
+  "commit": "70f377c",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "graphs_match": true,
+      "canonical_template_domain": true
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "graphs_match": true,
+      "canonical_template_domain": true
+    },
+    {
+      "path": "/web-development",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "graphs_match": true,
+      "canonical_template_domain": true
+    },
+    {
+      "path": "/authors/jane-doe",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "path": "/schema-lifecycle-test",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "generated_matches": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "expected": 200,
+      "passed": true,
+      "generated_matches": true
+    }
+  ],
+  "isolated_checkout_validation": {
+    "build": true,
+    "schema_build_regression_tests": true,
+    "type_errors": 0,
+    "type_warnings": 0,
+    "type_hints": 56,
+    "html_files": 19,
+    "jsonld_blocks": 22,
+    "faq_pages": 2,
+    "questions": 4,
+    "reviews": 2,
+    "schema_errors": []
+  }
+}

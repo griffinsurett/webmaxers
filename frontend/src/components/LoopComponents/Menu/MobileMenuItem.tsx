@@ -2,18 +2,12 @@
 /**
  * Mobile Menu Item Component
  *
- * One row in the full-screen mobile navigation. Plain typographic link — no
- * underline, no button chrome. Colour is the only affordance:
- *   • rest            → text-text (active item: text-heading)
- *   • any sibling hovered → non-hovered rows fade to text-muted
- *   • the hovered row → text-heading
- * The "fade the rest" effect uses the `group/menu` marker on the parent <ul>
- * (see HamburgerMenuDrawer): group-hover mutes every row, then the row's own
- * :hover promotes it back to heading.
+ * Collapsible menu item for mobile navigation.
+ * Accessible navigation pattern with proper ARIA.
+ * Handles parent items with hasPage: false (no URL) by showing expand button only.
  */
 
-import Icon from "@/components/Icon";
-import { isActivePath } from "@/utils/navigation";
+import { useState } from "react";
 
 interface MobileMenuItemProps {
   title: string;
@@ -21,107 +15,119 @@ interface MobileMenuItemProps {
   slug: string;
   children?: any[];
   openInNewTab?: boolean;
-  currentPath: string;
   onNavigate: () => void;
-  onOpenSubmenu?: (submenu: { title: string; items: any[] }) => void;
+  level?: number;
 }
-
-// Shared link typography (no colour, no underline). Colour is applied per-row
-// below so the active row can carry a different resting colour.
-const ITEM_CLASS = [
-  "inline-flex w-auto max-w-full items-center justify-start",
-  "py-2.5 text-left text-2xl font-normal leading-[1.18] lg:leading-[1.14]",
-  "whitespace-normal text-balance",
-  "transition-colors duration-300",
-].join(" ");
-
-// Colour states, layered by importance so precedence is deterministic (not
-// dependent on Tailwind's utility source order):
-//   • rest  → text-text, or text-heading for the active row
-//   • any sibling hovered → this row mutes (group-hover, important beats rest)
-//   • THIS row hovered    → heading (double-important beats the group-hover mute)
-// `!` = Tailwind important; `text-heading!!`-style isn't a thing, so the hovered
-// state uses an arbitrary property with !important to sit above the mute.
-const COLOR_CLASS =
-  "group-hover/menu:text-muted! [&:hover]:![color:var(--color-heading)]";
 
 export default function MobileMenuItem({
   title,
   url,
+  slug,
   children = [],
   openInNewTab = false,
-  currentPath,
   onNavigate,
-  onOpenSubmenu,
+  level = 0,
 }: MobileMenuItemProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const hasChildren = children.length > 0;
-  // Active item = current page. It reads text-heading at rest; when a sibling
-  // is hovered it mutes with the rest (group-hover), and returns to heading if
-  // it's the one hovered — same rules as every row, just a brighter resting state.
-  const isActive = isActivePath(url, currentPath);
-  // Resting colour: active row is heading, the rest are text. COLOR_CLASS layers
-  // the hover/group-hover states on top (both important, so they win over this).
-  const restClass = isActive ? "text-heading" : "text-text";
+  const indent = level * 16; // 16px per level
 
-  const openSubmenu = () => {
-    if (!hasChildren) return;
-    onOpenSubmenu?.({ title, items: children });
-  };
-
-  const handleParentClick = () => {
-    if (url) {
-      onNavigate();
-      return;
-    }
-    openSubmenu();
-  };
-
+  // Parent with children - always show expand/collapse button
   if (hasChildren) {
-    const sharedProps = {
-      className: `${ITEM_CLASS} ${restClass} ${COLOR_CLASS}`,
-      onClick: handleParentClick,
+    // If parent has a URL, show clickable link + expand button
+    // If parent has no URL (hasPage: false), only show expand button
+    const hasUrl = Boolean(url);
+
+    const handleParentClick = () => {
+      if (hasUrl) {
+        onNavigate();
+      } else {
+        setIsExpanded(!isExpanded);
+      }
     };
+
     return (
-      <li className="w-full max-w-full">
-        <div className="inline-flex max-w-full items-center gap-2 align-top">
-          {url ? (
+      <li>
+        <div
+          className="flex items-center justify-between hover:bg-text/5 rounded-md transition-colors"
+          style={{ paddingLeft: `${indent + 16}px` }}
+        >
+          {hasUrl ? (
             <a
-              {...sharedProps}
               href={url}
+              onClick={onNavigate}
               target={openInNewTab ? "_blank" : undefined}
               rel={openInNewTab ? "noopener noreferrer" : undefined}
-              aria-current={isActive ? "page" : undefined}
+              className="flex-1 py-3 font-medium text-heading hover:text-primary transition-colors"
             >
               {title}
             </a>
           ) : (
-            <button {...sharedProps} type="button">
+            <button
+              type="button"
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="flex-1 py-3 text-left font-medium text-heading hover:text-primary transition-colors"
+            >
               {title}
             </button>
           )}
-
           <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="p-3 text-text hover:text-primary transition-colors"
+            aria-expanded={isExpanded}
+            aria-controls={`mobile-submenu-${slug}`}
+            aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
             type="button"
-            onClick={openSubmenu}
-            aria-label={`View submenu for ${title}`}
-            className="shrink-0 text-text transition-colors duration-300 hover:text-heading"
           >
-            <Icon icon="lu:chevron-right" size="md" className="h-6 w-6" />
+            <svg
+              className={`w-5 h-5 transition-transform ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
           </button>
         </div>
+
+        {isExpanded && (
+          <ul id={`mobile-submenu-${slug}`} className="mt-1 space-y-1">
+            {children.map((child) => (
+              <MobileMenuItem
+                key={child.id}
+                {...child}
+                onNavigate={onNavigate}
+                level={level + 1}
+              />
+            ))}
+          </ul>
+        )}
       </li>
     );
   }
 
+  // Leaf item with no children - must have URL to be clickable
+  if (!url) {
+    return null; // Don't render items without URL and without children
+  }
+
   return (
-    <li className="w-full max-w-full">
+    <li>
       <a
-        href={url || "#"}
+        href={url}
         onClick={onNavigate}
         target={openInNewTab ? "_blank" : undefined}
         rel={openInNewTab ? "noopener noreferrer" : undefined}
-        aria-current={isActive ? "page" : undefined}
-        className={`${ITEM_CLASS} w-full ${restClass} ${COLOR_CLASS}`}
+        className="block py-3 px-4 text-text hover:text-primary hover:bg-text/5 rounded-md transition-colors"
+        style={{ paddingLeft: `${indent + 16}px` }}
       >
         {title}
       </a>

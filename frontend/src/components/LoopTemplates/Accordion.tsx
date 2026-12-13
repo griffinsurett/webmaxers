@@ -1,8 +1,6 @@
 // src/components/LoopTemplates/Accordion.tsx
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import AccordionItem from "@/components/LoopComponents/AccordionItem";
-import type { IconType } from "@/content/schema";
-import { animationProps } from "@/integrations/scroll-animations";
 
 interface AccordionItemData {
   id?: string;
@@ -21,11 +19,6 @@ interface AccordionProps {
     expanded: boolean;
   }) => ReactNode;
   headerClassName?: string;
-  showIndicator?: boolean;
-  indicatorIcons?: {
-    expanded?: IconType;
-    collapsed?: IconType;
-  };
 }
 
 export default function Accordion({
@@ -34,8 +27,6 @@ export default function Accordion({
   className = "",
   headerSlot,
   headerClassName = "",
-  showIndicator = true,
-  indicatorIcons,
 }: AccordionProps) {
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
   const panelRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -82,35 +73,29 @@ export default function Accordion({
     <div className={`space-y-2 ${className}`}>
       {items.map((item, index) => {
         const itemId = item.id || `item-${index}`;
-
+        
         return (
-          <div
+          <AccordionItem
             key={itemId}
-            {...animationProps("fade-in-up", { once: false })}
+            id={itemId}
+            title={item.title}
+            description={item.description}
+            isExpanded={expandedItems.has(itemId)}
+            onToggle={() => toggleItem(itemId)}
+            headerSlot={
+              headerSlot
+                ? headerSlot({ item, id: itemId, expanded: expandedItems.has(itemId) })
+                : undefined
+            }
+            headerClassName={headerClassName}
           >
-            <AccordionItem
-              id={itemId}
-              title={item.title}
-              description={item.description}
-              isExpanded={expandedItems.has(itemId)}
-              onToggle={() => toggleItem(itemId)}
-              headerSlot={
-                headerSlot
-                  ? headerSlot({ item, id: itemId, expanded: expandedItems.has(itemId) })
-                  : undefined
-              }
-              headerClassName={headerClassName}
-              showIndicator={showIndicator}
-              indicatorIcons={indicatorIcons}
-            >
-              {/* Simple container - content gets cloned here when panel opens */}
-              <div
-                ref={(el) => {
-                  if (el) panelRefs.current.set(itemId, el);
-                }}
-              />
-            </AccordionItem>
-          </div>
+            {/* Simple container - content gets cloned here when panel opens */}
+            <div 
+              ref={(el) => {
+                if (el) panelRefs.current.set(itemId, el);
+              }}
+            />
+          </AccordionItem>
         );
       })}
     </div>

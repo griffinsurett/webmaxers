@@ -1,0 +1,42 @@
+---
+// src/components/ContentRenderer/variants/ChecklistCardsVariant.astro
+/**
+ * Checklist Cards Variant — a centred header, then the items as cards
+ * (ChecklistCard), each listing its `included` lines as checked lines with a
+ * link to the item's page. One column per item, up to three.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ChecklistCard from "@/components/LoopComponents/ChecklistCard.astro";
+
+interface Props extends BaseVariantProps {
+  /** Text of each card's link. */
+  ctaText?: string;
+}
+
+const { items = [], title, description, className = "", id, ctaText } = Astro.props as Props;
+// `included` is a field of the collections that use this variant (services).
+const cards = items as (typeof items[number] & { included?: string[] })[];
+
+const columns =
+  cards.length >= 3 ? "md:grid-cols-2 lg:grid-cols-3" : cards.length === 2 ? "md:grid-cols-2" : "";
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6 max-w-6xl">
+    <SectionHeading title={title} description={description} />
+    <ul class={`m-0 p-0 grid grid-cols-1 ${columns} gap-6`}>
+      {cards.map((item) => (
+        <ChecklistCard
+          id={`${id}-${item.id}`}
+          title={item.title}
+          description={item.description}
+          url={item.url}
+          icon={item.icon}
+          lines={item.included}
+          ctaText={ctaText}
+        />
+      ))}
+    </ul>
+  </div>
+</section>

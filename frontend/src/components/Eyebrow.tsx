@@ -11,7 +11,6 @@
  * file. .astro callers render it directly (Astro compiles framework components to
  * static HTML when no client: directive is given).
  */
-import Heading from "@/components/Heading";
 import type { ReactNode } from "react";
 import type * as ReactNamespace from "react";
 
@@ -39,13 +38,14 @@ export default function Eyebrow({
   as = "span",
   ...rest
 }: EyebrowProps) {
+  const Tag = as as any;
   return (
     // Caller className comes FIRST so its layout extras (spacing, alignment)
     // apply, then the identity classes come LAST with important flags so
     // casing/weight/gradient can never be overridden — the eyebrow is ALWAYS the
     // uppercase logo style.
-    <Heading tagName={as} className={`${className} ${EYEBROW_CLASS}`} {...rest}>
+    <Tag className={`${className} ${EYEBROW_CLASS}`} {...rest}>
       {children}
-    </Heading>
+    </Tag>
   );
 }

@@ -1,0 +1,77 @@
+{
+  "deployment_id": "dpl_Cs2LcQkKQB1gk2B3SZzau4eamaZK",
+  "production_url": "https://greastro.vercel.app",
+  "immutable_url": "https://greastro-184d4c3va-griffinjoshs-projects.vercel.app",
+  "deployment_state": "READY",
+  "git_commit_or_push": false,
+  "http_checks": {
+    "method": "authenticated Vercel CLI",
+    "passed": 28,
+    "failed": 0
+  },
+  "live_output_audit": {
+    "pages": 17,
+    "jsonld_blocks": 22,
+    "faq_pages": 2,
+    "questions": 4,
+    "reviews": 2,
+    "reviews_requiring_browser_check": 0,
+    "errors": []
+  },
+  "local_live_comparison": {
+    "pages": 17,
+    "jsonld_visible_text_links_canonicals_match": true,
+    "robots_llms_files_match": true,
+    "sitemap_xml_endpoints_parsed": 3
+  },
+  "browser": {
+    "browser": "Chrome",
+    "url": "https://greastro.vercel.app/faq",
+    "both_questions_expand": true,
+    "previous_question_closes": true,
+    "mdx_list_content_and_code_render": true,
+    "nested_site_navigation_in_answers": false
+  },
+  "schema_org_validator": {
+    "method": "Code snippet containing live graphs from four pages",
+    "sources": [
+      "/",
+      "/faq",
+      "/web-development",
+      "/blog/first-post"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "items": 10,
+    "groups": {
+      "WebPage": 3,
+      "BreadcrumbList": 3,
+      "Service": 1,
+      "BlogPosting": 1,
+      "FAQPage": 2
+    },
+    "direct_url_fetch": "unreachable"
+  },
+  "public_fetch": {
+    "/": {
+      "status": 200,
+      "jsonld_matches_authenticated": true
+    },
+    "/faq": {
+      "status": 429,
+      "vercel_security_checkpoint": true
+    },
+    "/robots.txt": {
+      "status": 429,
+      "vercel_security_checkpoint": true
+    }
+  },
+  "limits": [
+    "Unrestricted external crawler access remains unverified; no protection settings changed.",
+    "Template canonical remains greastro.com and template identities remain examples.",
+    "No live Product/Course pages; those paths were covered by build fixtures.",
+    "Future schema catalog and setup-time pruning remain unfinished."
+  ],
+  "agreed_types_recorded": true,
+  "other_sites_changed_or_deployed": false
+}

@@ -1,0 +1,47 @@
+---
+// src/layouts/sections/TestimonialsSection.astro
+/**
+ * Testimonials Section — one full-screen section: a dimmed full-bleed photo with
+ * the testimonials carousel over it (the end frame of the previous site's
+ * About sequence). The quotes come from the testimonials collection.
+ */
+import { Image } from "astro:assets";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder } from "@/utils/query";
+import defaultImage from "@/assets/meoncomp.png";
+
+interface Props {
+  id?: string;
+  image?: ImageMetadata;
+  /** Dim over the photo (0–1, × page background), for legible quotes. */
+  dim?: number;
+}
+
+const { id = "testimonials", image = defaultImage, dim = 0.88 } = Astro.props as Props;
+---
+
+<section id={id} class="relative isolate flex min-h-svh items-center overflow-hidden py-24">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <Image
+      src={image}
+      alt=""
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+      format="webp"
+      quality={70}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-bg" style={`opacity:${dim}`}></div>
+  </div>
+
+  <div class="container mx-auto px-4">
+    <ContentRenderer
+      query={query("testimonials").orderBy(sortByOrder())}
+      variant="TestimonialCarouselVariant"
+      id={`${id}-carousel`}
+      showHeadingSection={false}
+    />
+  </div>
+</section>

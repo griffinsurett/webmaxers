@@ -1,0 +1,34 @@
+---
+// src/components/ContentRenderer/variants/StepCardsVariant.astro
+/**
+ * Step Cards Variant — a section header, an optional lead-in line, then the
+ * items as numbered step cards (StepCard) in a row. Anything passed in the
+ * default slot renders under the cards.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import StepCard from "@/components/LoopComponents/StepCard.astro";
+
+interface Props extends BaseVariantProps {
+  /** Short line between the header and the cards. */
+  lead?: string;
+}
+
+const { items = [], title, description, className = "", id, lead } = Astro.props as Props;
+const columns = items.length >= 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6">
+    <SectionHeading title={title} description={description} class={lead ? "!mb-6" : ""} />
+    {lead && <p class="mt-0 mb-10 text-center text-lg text-text/80">{lead}</p>}
+
+    <ol class={`m-0 p-0 max-w-6xl mx-auto grid grid-cols-1 ${columns} gap-6`}>
+      {items.map((item, i) => (
+        <StepCard number={i + 1} title={item.title} description={item.description} />
+      ))}
+    </ol>
+
+    <slot />
+  </div>
+</section>

@@ -4,7 +4,9 @@
  * Legal Contact Section Component
  *
  * Reusable contact section for legal pages (Privacy Policy, Cookie Policy, Terms of Service, etc.)
- * Displays legal contact information:
+ * Displays contact information dynamically from the contact-us collection:
+ * - Email address (with mailto link)
+ * - Phone number (with tel link)
  * - Physical address or location
  * - Link to contact page
  *
@@ -21,6 +23,8 @@
  *   />
  */
 
+import { find } from "@/utils/query";
+import { formatPhoneNumber } from "@/utils/string";
 import { siteData } from "@/content/siteData";
 
 interface Props {
@@ -36,15 +40,49 @@ const {
   introText = "If you have questions, reach us at:",
   showContactPageLink = true,
 } = Astro.props;
+
+// Query contact information dynamically from contact-us collection
+const emailEntry = await find("contact-us", "email");
+const phoneEntry = await find("contact-us", "phone");
+const addressEntry = await find("contact-us", "address");
+const emailValue = emailEntry?.data?.value ?? emailEntry?.data?.description ?? emailEntry?.data?.title ?? "";
+const phoneValue = phoneEntry?.data?.value ?? phoneEntry?.data?.description ?? phoneEntry?.data?.title ?? "";
+const addressValue = addressEntry?.data?.value ?? addressEntry?.data?.description ?? "";
 ---
 
 <h2>{sectionNumber ? `${sectionNumber}. ` : ""}{heading}</h2>
 <p>{introText}</p>
 <ul>
   {
-    siteData.address ? (
+    emailEntry && (
       <li>
-        <strong>Address:</strong> {siteData.address}
+        <strong>Email:</strong>{" "}
+        <a
+          href={`${emailEntry.data.linkPrefix || "mailto:"}${emailValue}`}
+          class="text-primary underline hover:text-primary-700"
+        >
+          {emailValue}
+        </a>
+      </li>
+    )
+  }
+  {
+    phoneEntry && (
+      <li>
+        <strong>Phone:</strong>{" "}
+        <a
+          href={`${phoneEntry.data.linkPrefix || "tel:"}${phoneValue}`}
+          class="text-primary underline hover:text-primary-700"
+        >
+          {formatPhoneNumber(phoneValue)}
+        </a>
+      </li>
+    )
+  }
+  {
+    addressValue ? (
+      <li>
+        <strong>Address:</strong> {addressValue}
       </li>
     ) : (
       siteData.location && (
@@ -57,12 +95,12 @@ const {
   {
     showContactPageLink && (
       <li>
-        <strong>Contact:</strong>{" "}
+        <strong>Visit:</strong>{" "}
         <a
-          href="/contact-us"
+          href="/contact"
           class="text-primary underline hover:text-primary-700"
         >
-          Use our contact form
+          Contact Page
         </a>
       </li>
     )

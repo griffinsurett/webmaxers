@@ -2,7 +2,7 @@
 // src/layouts/SEO.astro
 /**
  * SEO Component - Meta Tag Generator
- *
+ * 
  * Comprehensive SEO meta tag generation for all pages.
  * Handles:
  * - Basic meta tags (title, description)
@@ -11,22 +11,18 @@
  * - JSON-LD structured data (Schema.org)
  * - Canonical URLs
  * - Author and publisher information
- *
+ * 
  * Uses fallback chain: SEO overrides → Base props → Site defaults
  * Generates absolute URLs for social sharing.
- *
- * During static builds, writes a per-page manifest entry to dist/__seo/
- * consumed by the robots-llms integration to generate robots.txt and llms.txt.
  */
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { siteData } from "@/content/siteData";
-// Webmaxxers-branded lockup (mark + wordmark on the dark brand background),
-// captured from the site's own footer lockup so it stays in sync with the
-// rendered brand. Replaces the inherited Griffin's Web Services artwork.
-import siteLogo from "@/assets/Logo.jpg";
-import defaultOGImage from "@/assets/Logo.jpg";
+// NOTE: astro.svg is the template placeholder — swap both to the real brand
+// logo per site (drives the schema logo + OG/Twitter share image).
+import siteLogo from "@/assets/astro.svg";
+import defaultOGImage from "@/assets/astro.svg";
+import { siteData } from "@site/content/siteData";
 import { getImageUrl } from "@/utils/images";
 import {
   BUSINESS_ID,
@@ -53,8 +49,8 @@ export interface Props {
   updatedDate?: Date | string; // Last material revision (for articles)
   seo?: SEOData;              // SEO overrides
   siteName?: string;          // Site name override
-  robots?: string;            // Shorthand robots directive (e.g. "noindex, nofollow")
-  addToLLMs?: boolean;        // Whether this page appears in llms.txt (default: true)
+  robots?: string;             // Shorthand robots directive
+  addToLLMs?: boolean;         // Whether this page appears in llms.txt (default: true)
 }
 
 const {
@@ -192,12 +188,10 @@ const jsonLdGraph = {
     structuredData,
     buildWebSiteSchema(),
     businessSchema,
-    ...personSchemas.filter(Boolean),
+    ...personSchemas.filter((person) => person && person["@id"] !== BUSINESS_ID),
   ],
 };
 
-// Write per-page manifest entry during static build so the robots-llms
-// integration can generate robots.txt and llms.txt without re-deriving URLs.
 if (import.meta.env.MODE !== 'development') {
   try {
     const outDir = join(process.cwd(), 'dist', '__seo');
@@ -211,9 +205,7 @@ if (import.meta.env.MODE !== 'development') {
       addToLLMs: addToLLMs !== false,
     };
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify(entry), 'utf8');
-  } catch (_) {
-    // Non-fatal — manifest write failure should not break the page build
-  }
+  } catch (_) {}
 }
 ---
 

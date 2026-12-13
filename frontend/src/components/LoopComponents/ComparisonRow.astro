@@ -1,0 +1,31 @@
+---
+// src/components/LoopComponents/ComparisonRow.astro
+/**
+ * Comparison Row — one "before → after" line: the muted current state on the
+ * left, the checked result on the right (same gradient check as CheckItem).
+ * Rendered by ComparisonVariant, which defines the gradient.
+ */
+export interface Props {
+  before: string;
+  after: string;
+  gradientId: string;
+  beforeLabel: string;
+  afterLabel: string;
+}
+
+const { before, after, gradientId, beforeLabel, afterLabel } = Astro.props;
+---
+
+<li class="list-none grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2 py-5 md:py-6 border-b border-heading/10">
+  <p class="m-0 text-base md:text-lg text-text/60">
+    <span class="sr-only">{beforeLabel}: </span>{before}
+  </p>
+  <p class="m-0 flex items-start gap-3 text-base md:text-lg text-heading">
+    <span class="faded-bg mt-1 p-1 rounded-full flex items-center justify-center shrink-0" aria-hidden="true">
+      <svg class="w-3 h-3 lg:w-4 lg:h-4" viewBox="0 0 24 24" fill="none" stroke={`url(#${gradientId})`} stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </span>
+    <span><span class="sr-only">{afterLabel}: </span>{after}</span>
+  </p>
+</li>

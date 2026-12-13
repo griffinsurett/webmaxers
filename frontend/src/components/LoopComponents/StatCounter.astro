@@ -1,0 +1,30 @@
+---
+// src/components/LoopComponents/StatCounter.astro
+/**
+ * Stat Counter — one headline number (large, light) with a small uppercase
+ * label beneath. Reads a prepared `stats` entry: `value` plus optional
+ * `prefix` / `suffix` / `decimals`, and `title` as the label. The count-up and
+ * its reduced-motion handling come from the shared Counter.
+ */
+import Counter from "@/components/Counter.astro";
+
+interface Props {
+  value: number;
+  title?: string;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  duration?: number;
+}
+
+const { value, title, prefix = "", suffix = "", decimals, duration = 1800 } = Astro.props as Props;
+---
+
+<div class="flex flex-col gap-1.5">
+  <span class="text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-none tracking-tight text-heading">
+    <Counter end={value} duration={duration} prefix={prefix} suffix={suffix} decimals={decimals} />
+  </span>
+  {title && (
+    <span class="text-xs font-medium uppercase tracking-[0.14em] text-text">{title}</span>
+  )}
+</div>

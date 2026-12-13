@@ -6,23 +6,29 @@ heading:
   text: "Tell us what you need."
 hasPage: true
 itemsHasPage: false
+# The page hero, then the contact details (this collection's location and
+# phone entries) beside the contact form. The body declares the whole page
+# (SectionsIndexLayout).
+indexLayout: "../../layouts/collections/SectionsIndexLayout.astro"
 ---
 
-import ContactQuoteSection from "@/layouts/sections/ContactQuoteSection.astro";
+import SecondaryHero from "@/layouts/SecondaryHero.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import ContactForm from "@/components/Form/forms/ContactForm.astro";
-import CollectionBodyLayout from "@/layouts/collections/CollectionBodyLayout.astro";
+import { byItemKeys } from "@/utils/query";
 
-<CollectionBodyLayout
+<SecondaryHero
   title={frontmatter.title}
   heading={frontmatter.heading}
   description={frontmatter.description}
-  primaryCTA={{
-    text: "Start Your Quote",
-    link: "#contact-quote",
-  }}
+/>
+
+<ContentRenderer
+  query={byItemKeys("contact-us", ["location", "phone"])}
+  variant="ContactVariant"
+  id="contact-form"
+  title="Tell us what you are planning and we will point you in the right direction."
+  description="Whether you need a new website, a set of focused improvements, or ongoing support, this is the best place to start."
 >
-  <ContactQuoteSection
-    showEyebrow={false}
-    formComponent={ContactForm}
-  />
-</CollectionBodyLayout>
+  <ContactForm buttonText="Send quote request" />
+</ContentRenderer>

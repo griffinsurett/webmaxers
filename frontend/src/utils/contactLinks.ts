@@ -4,10 +4,11 @@ import { formatPhoneNumber } from '@/utils/string';
 
 export interface ContactLink {
   id: string;
-  title: string;
-  description: string;
-  displayValue: string;
-  url?: string;
+  title: string;          // Display heading (e.g., "Call Us", "Email Us")
+  value: string;          // Raw contact value (phone digits, email, address)
+  description?: string;    // Optional subtext (e.g. hours) — no longer the value
+  displayValue: string;   // Formatted value for UI (formatted phone, etc.)
+  url?: string;           // Full href (mailto:, tel:, etc.)
   linkPrefix?: string;
   tags?: string[];
   icon?: any;
@@ -26,17 +27,24 @@ export function normalizeContactLinks(items: Array<any>): ContactLink[] {
       const id = String(data.id ?? item?.id ?? 'contact');
       const linkPrefix = data.linkPrefix ?? '';
       const tags: string[] = Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [];
-      const rawValue = String(data.description ?? '');
+
+      // The contact value comes from `value` (falls back to legacy `description`
+      // for safety); `title` is the heading and `description` is optional subtext.
+      const rawValue = String(data.value ?? data.description ?? '');
       const title = String(data.title ?? '');
+
+      // Format the display value (phone numbers get formatted)
       const displayValue = linkPrefix?.toLowerCase().startsWith("tel")
         ? formatPhoneNumber(rawValue)
         : rawValue;
+
       const url = data.url ?? (linkPrefix ? `${linkPrefix}${rawValue}` : undefined);
 
       return {
         id,
         title,
-        description: rawValue,
+        value: rawValue,
+        description: data.value ? (data.description ?? undefined) : undefined,
         displayValue,
         url,
         linkPrefix,
@@ -44,7 +52,7 @@ export function normalizeContactLinks(items: Array<any>): ContactLink[] {
         icon: data.icon,
       };
     })
-    .filter((link) => !!link.description);
+    .filter((link) => !!link.value);
 }
 
 export async function getContactLinks(): Promise<ContactLink[]> {

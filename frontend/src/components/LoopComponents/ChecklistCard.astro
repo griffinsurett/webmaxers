@@ -1,0 +1,52 @@
+---
+// src/components/LoopComponents/ChecklistCard.astro
+/**
+ * Checklist Card — an icon tile, title and short description (the IconCard
+ * panel), then the item's checked lines (CheckListVariant) and a link to the
+ * item's page pinned to the bottom. Rendered by ChecklistCardsVariant.
+ */
+import Icon from "@/components/Icon";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+
+export interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  url?: string;
+  icon?: any;
+  /** The checked lines. */
+  lines?: string[];
+  ctaText?: string;
+}
+
+const { id, title, description, url, icon, lines = [], ctaText = "Learn more" } = Astro.props;
+---
+
+<li class="list-none h-full">
+  <article class="group relative h-full rounded-2xl border border-heading/10 bg-surface p-7 md:p-9 flex flex-col transition-colors hover:border-heading/25">
+    {icon && (
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-heading/10 bg-heading/5 text-heading">
+        <Icon icon={icon} size="md" />
+      </span>
+    )}
+    <h3 class="mt-8 mb-0 text-xl md:text-2xl font-medium text-heading">{title}</h3>
+    {description && <p class="mt-4 mb-0 text-base leading-relaxed text-text/80">{description}</p>}
+
+    {lines.length > 0 && (
+      <ContentRenderer
+        items={lines.map((line) => ({ title: line }))}
+        variant="CheckListVariant"
+        id={`${id}-lines`}
+        label={`Included in ${title}`}
+        className="mt-7 pt-7 border-t border-heading/10 flex-1"
+      />
+    )}
+
+    {url && (
+      <a href={url} class="mt-8 inline-flex items-center gap-2 text-heading font-medium no-underline after:absolute after:inset-0">
+        {ctaText}<span class="sr-only">: {title}</span>
+        <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </a>
+    )}
+  </article>
+</li>

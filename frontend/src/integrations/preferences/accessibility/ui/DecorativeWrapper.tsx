@@ -20,6 +20,7 @@ export default function DecorativeWrapper({
     const container = containerRef.current;
     if (!container) return;
 
+    // Find all focusable elements and remove them from tab order
     const focusableSelectors = [
       "input",
       "button",
@@ -27,60 +28,13 @@ export default function DecorativeWrapper({
       "textarea",
       "a[href]",
       "[tabindex]",
-      "summary",
-      "iframe",
-      "audio[controls]",
-      "video[controls]",
-      "[contenteditable=\"true\"]",
     ].join(", ");
 
-    const makeDecorative = () => {
-      if (container.getAttribute("aria-hidden") !== "true") {
-        container.setAttribute("aria-hidden", "true");
-      }
-      if (container.getAttribute("role") !== "presentation") {
-        container.setAttribute("role", "presentation");
-      }
-      if (container.getAttribute("aria-live") !== "off") {
-        container.setAttribute("aria-live", "off");
-      }
-      if (container.getAttribute("data-decorative") !== "true") {
-        container.setAttribute("data-decorative", "true");
-      }
-      if (!container.hasAttribute("inert")) {
-        container.setAttribute("inert", "");
-      }
-
-      const focusableElements = container.querySelectorAll<HTMLElement>(
-        focusableSelectors,
-      );
-
-      focusableElements.forEach((el) => {
-        if (el.getAttribute("tabindex") !== "-1") {
-          el.setAttribute("tabindex", "-1");
-        }
-        if (el.getAttribute("aria-hidden") !== "true") {
-          el.setAttribute("aria-hidden", "true");
-        }
-      });
-    };
-
-    makeDecorative();
-
-    const observer = new MutationObserver(() => {
-      makeDecorative();
+    const focusableElements = container.querySelectorAll(focusableSelectors);
+    focusableElements.forEach((el) => {
+      el.setAttribute("tabindex", "-1");
+      el.setAttribute("aria-hidden", "true");
     });
-
-    observer.observe(container, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["href", "controls", "contenteditable"],
-    });
-
-    return () => {
-      observer.disconnect();
-    };
   }, []);
 
   return (
@@ -89,8 +43,6 @@ export default function DecorativeWrapper({
       className={className}
       aria-hidden="true"
       role="presentation"
-      aria-live="off"
-      data-decorative="true"
     >
       {children}
     </div>

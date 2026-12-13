@@ -1,0 +1,142 @@
+---
+// src/layouts/FrontPageHero.astro
+/**
+ * Front Page Hero
+ *
+ * The opening band of the homepage, service and industry pages: a dark
+ * gradient field (continuing the header's colour), a large light-weight
+ * headline that fades from white into the Webmaxxers blue, a supporting
+ * line, the primary call to action beside the testimonial circles (featured
+ * client faces + happy-client counter), an optional row of checked points,
+ * and the scroll-down arrow at the foot.
+ *
+ * Background media is optional: pass `image` or `video` to place it behind
+ * the gradient; without either the hero is the gradient alone.
+ */
+
+import CtaWithClients from "@/components/CtaWithClients.astro";
+import BackgroundMedia from "@/components/BackgroundMedia.astro";
+import ScrollIndicator from "@/components/ScrollIndicator.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query } from "@/utils/query";
+import { ctaData } from "@/content/siteData";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: any; // Astro image asset or public path
+  video?: {
+    src: string;
+    autoPlay?: boolean;
+    muted?: boolean;
+    loop?: boolean;
+    playsInline?: boolean;
+    controls?: boolean;
+    preload?: string;
+  };
+  primaryCTA?: {
+    text: string;
+    link: string;
+  };
+  secondaryCTA?: {
+    text: string;
+    link: string;
+  };
+  /** Short checked points shown under the actions (CheckListVariant). */
+  checklist?: string[];
+  /** Show the testimonial circles beside the primary CTA. */
+  showTestimonials?: boolean;
+  /** Where the testimonial circles link (the page's testimonials section). */
+  testimonialsLink?: string;
+  /** Anchor the scroll-down arrow jumps to (the section after the hero). */
+  scrollTarget?: string;
+  className?: string;
+  id?: string;
+  minHeight?: string;
+}
+
+const {
+  title = "Welcome",
+  description,
+  image,
+  video,
+  primaryCTA = {
+    text: ctaData.text,
+    link: ctaData.link,
+  },
+  secondaryCTA,
+  checklist = [],
+  showTestimonials = true,
+  testimonialsLink = "#about-testimonials",
+  scrollTarget = "#about",
+  className = "",
+  id = "hero",
+  minHeight = "calc(100svh - var(--site-header-height))",
+} = Astro.props;
+
+const backgroundMedia =
+  image || video
+    ? {
+        image: image
+          ? { src: image, imageClass: "bg-cover bg-center", aboveTheFold: true }
+          : undefined,
+        video: video
+          ? {
+              src: video.src,
+              autoPlay: video.autoPlay ?? true,
+              muted: video.muted ?? true,
+              loop: video.loop ?? true,
+              playsInline: video.playsInline ?? true,
+              controls: video.controls ?? false,
+              preload: video.preload ?? "metadata",
+              videoClass: "object-cover",
+            }
+          : undefined,
+        overlayClass: "bg-bg/70",
+      }
+    : null;
+---
+
+<section id={id} class={`hero-field hero-under-header relative isolate overflow-hidden ${className}`}>
+  {backgroundMedia && <BackgroundMedia backgroundMedia={backgroundMedia} />}
+
+  <div
+    class="relative z-10 container mx-auto px-6 flex flex-col items-center justify-center text-center pt-24 pb-32"
+    style={`min-height: ${minHeight}`}
+  >
+    <h1 class="hero-title-gradient max-w-6xl text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tight leading-[1.02]">
+      {title}
+    </h1>
+
+    {description && (
+      <p class="mt-6 max-w-3xl text-lg md:text-xl font-light leading-relaxed text-heading/85">
+        {description}
+      </p>
+    )}
+
+    <CtaWithClients
+      id={id}
+      class="mt-9"
+      ctaText={primaryCTA?.text}
+      ctaLink={primaryCTA?.link}
+      secondaryText={secondaryCTA?.text}
+      secondaryLink={secondaryCTA?.link}
+      showClients={showTestimonials}
+      clientsLink={testimonialsLink}
+    />
+
+    {checklist.length > 0 && (
+      <ContentRenderer
+        items={checklist.map((title) => ({ title }))}
+        variant="CheckListVariant"
+        layout="row"
+        id={`${id}-checklist`}
+        className="mt-8 max-w-5xl max-sm:mx-auto max-sm:w-fit text-left"
+      />
+    )}
+  </div>
+
+  <ScrollIndicator href={scrollTarget} />
+
+  <slot />
+</section>

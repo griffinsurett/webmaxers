@@ -1,79 +1,10 @@
 ---
 // src/pages/404.astro
-import SiteLayout from "@/layouts/SiteLayout.astro";
-import Button from "@/components/Button/Button";
-import SectionHeading from "@/components/SectionHeading.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
-<SiteLayout title="Page Not Found" description="The page you requested does not exist." robots="noindex, nofollow" addToLLMs={false}>
-  <section
-    class="min-h-screen grid place-items-center p-[clamp(1.5rem,4vw,3.5rem)]"
-  >
-    <div
-      class="w-full max-w-[1050px] rounded-[1.25rem] p-[clamp(1.5rem,4vw,3rem)] faded-border bg-[color-mix(in_srgb,var(--color-bg)_88%,white_2%)]"
-    >
-      <div
-        class="max-h-[15rem] overflow-hidden mb-[0.8rem] opacity-100 motion-safe:animate-[hideLoaderStage_300ms_ease_2s_forwards] motion-reduce:hidden"
-        aria-hidden="true"
-      >
-        <div class="mb-[0.9rem] flex flex-wrap justify-between gap-3">
-          <span class="text-[0.82rem] font-semibold uppercase tracking-[0.09em] text-[color-mix(in_srgb,var(--color-primary)_88%,white_12%)]">Error 404</span>
-          <span class="text-[0.92rem] text-[color-mix(in_srgb,var(--color-text)_82%,#ffffff_18%)]">Loading requested page...</span>
-        </div>
-
-        <div class="h-[0.44rem] w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-primary)_18%,transparent)]">
-          <span class="block h-full w-[42%] rounded-full bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-primary)_70%,white_30%),var(--color-primary))] motion-safe:animate-[loadingBar_1.25s_ease-in-out_infinite] motion-reduce:animate-none"></span>
-        </div>
-
-        <div class="mt-[1.25rem] mb-[1rem] flex justify-center">
-          <span class="inline-block h-[2.3rem] w-[2.3rem] rounded-full border-[0.28rem] border-solid border-[color-mix(in_srgb,var(--color-primary)_24%,transparent)] border-t-[var(--color-primary)] motion-safe:animate-spin motion-reduce:animate-none [animation-duration:0.95s]"></span>
-        </div>
-      </div>
-
-      <div class="max-h-0 overflow-hidden opacity-0 translate-y-[0.65rem] text-left motion-safe:animate-[revealMessageStage_380ms_ease_2s_forwards] motion-reduce:max-h-none motion-reduce:overflow-visible motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:animate-none">
-        <SectionHeading
-          title="404 Error"
-          heading="This page is not loading slowly. It is just not here."
-          headingTag="h1"
-          className="mb-8 text-left"
-          headingClassName="max-w-[24ch]"
-          description="If this looked like a loading issue, that is on us for making this page too convincing. This URL does not point to a real page, so your request has nowhere to go."
-        />
-        <p class="mt-[0.3rem] m-0 large-text">
-          Think of this as a wrong turn, not a broken website. Let us send you somewhere useful instead.
-        </p>
-
-        <div class="mt-[1.6rem] flex flex-wrap items-center gap-4">
-          <Button href="/" variant="secondary">Go to Homepage</Button>
-          <a class="font-semibold text-[var(--color-text)] underline underline-offset-[0.24em] transition-colors duration-200 hover:text-[var(--color-primary)] focus-visible:text-[var(--color-primary)]" href="/contact-us">Go to Contact Us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</SiteLayout>
-
-<style>
-  @keyframes loadingBar {
-    0% {
-      transform: translateX(-120%);
-    }
-    100% {
-      transform: translateX(320%);
-    }
-  }
-
-  @keyframes hideLoaderStage {
-    to {
-      opacity: 0;
-      max-height: 0;
-      margin-bottom: 0;
-    }
-  }
-
-  @keyframes revealMessageStage {
-    to {
-      max-height: 60rem;
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>
+<BaseLayout title="Page Not Found" description="The page you requested does not exist." robots="noindex, nofollow" addToLLMs={false}>
+  <p class="p-[var(--spacing-md)] text-[var(--color-text)]">
+    You've found the wrong place.
+  </p>
+  <a href="/">Go back home</a>
+</BaseLayout>

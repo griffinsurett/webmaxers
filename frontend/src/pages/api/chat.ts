@@ -2,7 +2,7 @@
 import type { APIRoute } from "astro";
 import OpenAI from "openai";
 import { KNOWLEDGE_BASE } from "@/integrations/chatbot/knowledge-base.generated";
-import { SITE_URL } from "@/content/siteData";
+import { SITE_URL } from "@/content/siteDomain.js";
 import { supabase } from "@/utils/supabase";
 import {
   buildRateKey,

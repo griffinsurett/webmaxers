@@ -1,0 +1,38 @@
+{
+  "scope": "Greastro local reliability pass; not a new Vercel deployment",
+  "focused_tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "astro_check": {
+    "errors": 0,
+    "warnings": 0,
+    "hints": 56
+  },
+  "astro_integration_fixtures": {
+    "lifecycle": "passed",
+    "reliability": "passed",
+    "custom_collection_reference": "passed"
+  },
+  "production_build": "passed (UTC)",
+  "production_schema_audit": {
+    "html_files": 19,
+    "jsonld_blocks": 22,
+    "faq_pages": 2,
+    "questions": 4,
+    "reviews": 2,
+    "errors": []
+  },
+  "rendering_comparison": {
+    "comparison": "UTC local production build versus previously downloaded live HTML",
+    "compared_pages": 17,
+    "differences": [],
+    "remaining_fixture_paths": [],
+    "remaining_fixture_content": []
+  },
+  "limits": [
+    "This pass was not deployed or externally revalidated.",
+    "Existing build warnings for MDX head directives and a shared static/dynamic import remain.",
+    "Broader future schema kinds and artist identity support remain separate work."
+  ]
+}

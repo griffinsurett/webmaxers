@@ -1,0 +1,79 @@
+---
+// src/components/LoopComponents/TestimonialCard.astro
+/**
+ * Testimonial Card — a review-friendly card: star rating, the quote, and a
+ * byline (avatar + name · role · company). Consumes a prepared testimonials
+ * item (title = headline, content/description = quote, role, company, rating,
+ * featuredImage = reviewer avatar). Used by TestimonialVariant.
+ */
+import { Image } from "astro:assets";
+import { resolveImageMetadata, getImageAlt } from "@/utils/images";
+import type { ImageInput } from "@/content/schema";
+import { getTestimonialQuote } from "@/utils/collections/prepare";
+
+export interface Props {
+  title?: string;         // headline
+  description?: string;   // short subtitle / fallback quote
+  content?: string;       // full review body (the quote)
+  role?: string;
+  company?: string;
+  rating?: number;
+  featuredImage?: ImageInput | null;  // reviewer avatar
+}
+
+const {
+  title,
+  description,
+  content,
+  role,
+  company,
+  rating,
+  featuredImage,
+} = Astro.props as Props;
+
+const quote = getTestimonialQuote({ content, description });
+const byline = [role, company].filter(Boolean).join(" · ");
+const stars = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+
+// Resolve the avatar to Astro-optimizable metadata (handles both the direct
+// image() shape and the { src, alt } wrapper).
+const avatar = resolveImageMetadata(featuredImage);
+const avatarAlt = getImageAlt(featuredImage ?? undefined, title ?? "Reviewer");
+---
+
+<article class="bg-bg rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200 p-6 flex flex-col gap-4 h-full">
+  {stars > 0 && (
+    <div class="flex gap-1 text-accent" aria-label={`${stars} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg
+          class={i < stars ? "w-5 h-5 fill-current" : "w-5 h-5 fill-current opacity-20"}
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+      ))}
+    </div>
+  )}
+
+  {title && <h3 class="text-lg font-semibold text-heading">{title}</h3>}
+
+  {quote && <p class="text-text leading-relaxed flex-1">{quote}</p>}
+
+  {(avatar || byline) && (
+    <div class="flex items-center gap-3 mt-auto">
+      {avatar && (
+        <Image
+          src={avatar}
+          alt={avatarAlt}
+          width={48}
+          height={48}
+          class="w-12 h-12 rounded-full object-cover shrink-0"
+        />
+      )}
+      {byline && (
+        <p class="text-sm text-text/70 font-medium">{byline}</p>
+      )}
+    </div>
+  )}
+</article>

@@ -1,0 +1,41 @@
+---
+// src/components/ContentRenderer/variants/ShowcaseCardsVariant.astro
+/**
+ * Showcase Cards Variant — a centred section header, then the items as cards
+ * (ShowcaseCard), each with a computer screen playing the item's `showcase`
+ * (portfolio carousel or animated example), in a two-column grid (md+):
+ *   - an even count: every card vertical (screen on top), two per row;
+ *   - an odd count: the first card horizontal across both columns (screen
+ *     left, text right), the rest vertical, two per row.
+ * So three services read 1 wide + 2 side by side; four read 2 × 2.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ShowcaseCard from "@/components/LoopComponents/ShowcaseCard.astro";
+import type { ShowcaseKind } from "@/components/ServiceShowcase.astro";
+
+const { items = [], title, description, className = "", id } = Astro.props as BaseVariantProps;
+// `showcase` is a services field (content.config.ts), not a base one.
+const cards = items as (typeof items[number] & { showcase?: ShowcaseKind })[];
+const leadIsWide = cards.length % 2 === 1;
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6">
+    <SectionHeading title={title} description={description} />
+
+    <ul class="m-0 p-0 max-w-6xl mx-auto grid gap-8 md:grid-cols-2">
+      {cards.map((item, i) => (
+        <ShowcaseCard
+          id={`${id}-${item.id}`}
+          title={item.title}
+          description={item.description}
+          url={item.url}
+          showcase={item.showcase}
+          layout={leadIsWide && i === 0 ? "horizontal" : "vertical"}
+          class={leadIsWide && i === 0 ? "md:col-span-2" : ""}
+        />
+      ))}
+    </ul>
+  </div>
+</section>

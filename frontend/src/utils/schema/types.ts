@@ -87,4 +87,8 @@ export interface SiteSchemaSettings {
   foundingDate?: string;
   defaultAuthor?: string;
   defaultInstructor?: string;
+  /** The authors entry that owns a Person site; independent of blog defaults. */
+  personAuthor?: string;
+  /** Explicit opt-in for a local subtype outside the supported default list. */
+  localBusiness?: boolean;
 }

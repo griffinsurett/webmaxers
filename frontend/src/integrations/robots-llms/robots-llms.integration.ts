@@ -3,7 +3,7 @@ import { writeFileSync, readdirSync, readFileSync, rmSync, existsSync } from 'no
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteData } from '../../content/siteData';
-import { shouldItemUseRootPathData } from '../../utils/pages/pageRules';
+import { isDraft, shouldItemUseRootPathData } from '../../utils/pages/pageRules';
 import type { AstroIntegration } from 'astro';
 
 interface PageManifestEntry {
@@ -92,7 +92,12 @@ function buildRobots(siteUrl: string, config: RobotsLlmsConfig): string {
   if (blockQueryUrls) lines.push('Disallow: /*?*');
   for (const path of disallowedPaths) lines.push(`Disallow: ${path}`);
   lines.push(`Sitemap: ${siteUrl}/sitemap-index.xml`);
-  // Non-standard, but some AI crawlers look for it and it costs nothing.
+  // Advertised as a comment, not a directive. `LLMS:` is not part of the
+  // robots.txt spec (only User-agent, Allow, Disallow, Sitemap, Crawl-delay
+  // and Host are), so Google Search Console and PageSpeed Insights report
+  // "Unknown directive" and mark the WHOLE file invalid. A `#` line keeps the
+  // URL discoverable for anything that greps for it while every compliant
+  // parser skips it.
   lines.push(`# LLMS: ${siteUrl}/llms.txt`);
 
   return lines.join('\n');
@@ -193,7 +198,7 @@ function parseFrontmatter(src: string): FrontmatterData {
   }
 
   // common boolean fields used by page generation rules
-  for (const field of ['rootPath', 'itemsRootPath']) {
+  for (const field of ['rootPath', 'itemsRootPath', 'draft']) {
     const m = yaml.match(new RegExp(`^${field}:\\s*(true|false)`, 'm'));
     if (m) data[field] = m[1] === 'true';
   }
@@ -364,7 +369,7 @@ function readCollection(collectionDir: string, collectionName: string): Collecti
   const meta = parseFrontmatter(metaRaw);
 
   // Respect llms opt-outs set in _meta.mdx
-  if (meta.llms?.itemsAddToLLMs === false) return null;
+  if (isDraft(meta) || meta.llms?.itemsAddToLLMs === false) return null;
 
   const metaTitle = meta.title ?? collectionName.charAt(0).toUpperCase() + collectionName.slice(1).replace(/-/g, ' ');
   const metaDescription = meta.description;
@@ -379,7 +384,7 @@ function readCollection(collectionDir: string, collectionName: string): Collecti
     const raw = readFileSync(filePath, 'utf8');
     const fm = parseFrontmatter(raw);
 
-    if (!fm.title) continue;
+    if (isDraft(fm) || !fm.title) continue;
     if (fm.llms?.addToLLMs === false) continue;
 
     const body = extractMdxBody(filePath);
@@ -562,16 +567,8 @@ export default function robotsLlmsIntegration(config: RobotsLlmsConfig = {}): As
       'astro:config:done': ({ config }) => { projectRoot = fileURLToPath(config.root); },
       'astro:build:done': async ({ dir, logger }) => {
         const siteUrl = siteData.url.replace(/\/$/, '');
-        const clientDir = fileURLToPath(dir);
-        // When the Vercel adapter is used, `dir` points to dist/client/ rather
-        // than dist/. Walk up until we find the __seo manifest directory so the
-        // integration works regardless of adapter-specific output layout.
-        const distDir = existsSync(join(clientDir, '__seo'))
-          ? clientDir
-          : existsSync(join(clientDir, '..', '__seo'))
-            ? join(clientDir, '..')
-            : clientDir;
-        const srcDir = process.cwd();
+        const distDir = fileURLToPath(dir);
+        const srcDir = projectRoot;
         const entries = readManifest(distDir);
 
         if (!entries.length) {
@@ -579,21 +576,21 @@ export default function robotsLlmsIntegration(config: RobotsLlmsConfig = {}): As
         }
 
         try {
-          writeFileSync(join(clientDir, 'robots.txt'), buildRobots(siteUrl, config), 'utf8');
+          writeFileSync(join(distDir, 'robots.txt'), buildRobots(siteUrl, config), 'utf8');
           logger.info('robots.txt generated.');
         } catch (err: any) {
           logger.error(`robots.txt generation failed: ${err.message}`);
         }
 
         try {
-          writeFileSync(join(clientDir, 'llms.txt'), buildLlms(entries, siteUrl, srcDir), 'utf8');
+          writeFileSync(join(distDir, 'llms.txt'), buildLlms(entries, siteUrl, srcDir), 'utf8');
           logger.info('llms.txt generated.');
         } catch (err: any) {
           logger.error(`llms.txt generation failed: ${err.message}`);
         }
 
         try {
-          writeFileSync(join(clientDir, 'llms-full.txt'), buildLlmsFull(entries, siteUrl, srcDir), 'utf8');
+          writeFileSync(join(distDir, 'llms-full.txt'), buildLlmsFull(entries, siteUrl, srcDir), 'utf8');
           logger.info('llms-full.txt generated.');
         } catch (err: any) {
           logger.error(`llms-full.txt generation failed: ${err.message}`);

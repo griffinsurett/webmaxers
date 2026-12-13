@@ -1,0 +1,34 @@
+{
+  "scope": "Greastro inheritance audit and fixes; local only, not committed or deployed",
+  "focused_tests": { "passed": 10, "failed": 0 },
+  "astro_check": { "errors": 0, "warnings": 0, "hints": 56 },
+  "integration_fixtures": {
+    "lifecycle": "passed",
+    "reliability": "passed",
+    "parent_disabled_child_route": "passed",
+    "shared_author_lookup": "passed",
+    "prepared_and_visible_review_quote": "passed"
+  },
+  "corrected_test_assumption": "The first run inherited root-level service routing while asserting a collection-level route. The fixture now explicitly selects collection-level routing.",
+  "production_build": "passed (UTC)",
+  "production_schema_audit": {
+    "html_files": 19,
+    "jsonld_blocks": 22,
+    "faq_pages": 2,
+    "questions": 4,
+    "reviews": 2,
+    "errors": []
+  },
+  "rendering_comparison": {
+    "baseline": "Previously downloaded live HTML",
+    "compared_pages": 17,
+    "differences": [],
+    "remaining_fixture_sources": [],
+    "remaining_fixture_output": []
+  },
+  "limits": [
+    "No deployment, external validator run or other-site migration in this pass.",
+    "Existing MDX head-directive and static/dynamic import build warnings remain.",
+    "Custom renderers and new schema kinds still require content-specific verification."
+  ]
+}

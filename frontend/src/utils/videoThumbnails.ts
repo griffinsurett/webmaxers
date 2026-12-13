@@ -60,15 +60,6 @@ function getBaseName(videoPath: string): string {
   return `${name}-${hash}`;
 }
 
-function toSafeNumberToken(value: number): string {
-  return String(value).replace(/\./g, "_");
-}
-
-function buildVariantKey(options: { timecodeSeconds: number; width: number }): string {
-  const timeToken = toSafeNumberToken(options.timecodeSeconds);
-  return `t${timeToken}-w${options.width}`;
-}
-
 export interface PosterResult {
   src: string;
   placeholderSrc?: string;
@@ -81,9 +72,9 @@ export interface PosterResult {
  */
 export async function generateVideoPoster(
   videoSrc: string,
-  options: { timecodeSeconds?: number; generateThumbAt?: number; width?: number } = {}
+  options: { timecodeSeconds?: number; width?: number } = {}
 ): Promise<PosterResult> {
-  const { timecodeSeconds = options.generateThumbAt ?? 0, width = 1600 } = options;
+  const { timecodeSeconds = 0, width = 1600 } = options;
 
   const videoPath = resolveVideoPath(videoSrc);
   if (!fs.existsSync(videoPath)) {
@@ -93,10 +84,9 @@ export async function generateVideoPoster(
   await ensureDir(THUMB_DIR);
 
   const baseName = getBaseName(videoPath);
-  const variantKey = buildVariantKey({ timecodeSeconds, width });
-  const rawFrame = path.join(THUMB_DIR, `${baseName}-${variantKey}-raw.jpg`);
-  const posterFile = path.join(THUMB_DIR, `${baseName}-${variantKey}-poster.webp`);
-  const placeholderFile = path.join(THUMB_DIR, `${baseName}-${variantKey}-placeholder.webp`);
+  const rawFrame = path.join(THUMB_DIR, `${baseName}-raw.jpg`);
+  const posterFile = path.join(THUMB_DIR, `${baseName}-poster.webp`);
+  const placeholderFile = path.join(THUMB_DIR, `${baseName}-placeholder.webp`);
 
   // Extract frame if not exists
   if (!fs.existsSync(rawFrame)) {
@@ -138,8 +128,8 @@ export async function generateVideoPoster(
   markThumbnailsUsed(baseName);
 
   return {
-    src: `${THUMB_ROUTE}/${baseName}-${variantKey}-poster.webp`,
-    placeholderSrc: `${THUMB_ROUTE}/${baseName}-${variantKey}-placeholder.webp`,
+    src: `${THUMB_ROUTE}/${baseName}-poster.webp`,
+    placeholderSrc: `${THUMB_ROUTE}/${baseName}-placeholder.webp`,
     width,
     height: posterHeight,
   };

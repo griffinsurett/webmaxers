@@ -1,18 +1,12 @@
 /* src/styles/menu.css */
 
-/* Menu item spacing utility */
-@utility menu-item-spacing {
-  @apply space-y-0;
-}
-
 /* Menu hover behavior - works for infinite nesting */
 .menu-item:hover > .menu-dropdown {
   display: block;
 }
 
-/* Arrow rotation on hover - works for both links and buttons */
-.menu-item:hover > a .menu-arrow,
-.menu-item:hover > button .menu-arrow {
+/* Arrow rotation on hover */
+.menu-item:hover > a .menu-arrow {
   transform: rotate(180deg);
 }
 
@@ -31,52 +25,58 @@
     transform: translateY(0);
   }
 }
-
-/* ============================================================
- * MOBILE MENU CONTENT
- * ============================================================ */
-
-/* Base mobile menu content max-height. Keyed to the SAME header-height token
-   the element's `top` offset uses, so the two can't drift apart. */
-.mobile-menu-content {
-  max-height: calc(100vh - var(--site-header-height, 5.5rem));
-  max-height: calc(100dvh - var(--site-header-height, 5.5rem));
+/* ───── Header menu — the old Webmaxxers footer-menu style ─────
+   Text-only links (icons stay in the menu data for the footer and links
+   page). "Hover one, mute the rest": links rest in --color-text; while the
+   pointer is over the list the others fade to --color-muted and the hovered
+   one turns --color-heading. The current page rests in --color-heading.
+   The Services dropdown is a dark panel whose rows behave the same way. */
+.header-navigation .menu-desktop > ul > li > :is(a, button),
+.header-navigation .menu-dropdown li > :is(a, button) {
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+.header-navigation .menu-desktop > ul > li > :is(a, button) {
+  padding-inline: 0.6rem;
+}
+.header-navigation .menu-desktop > ul > li > :is(a, button) > .icon,
+.header-navigation .menu-dropdown li > :is(a, button) > .icon {
+  display: none;
+}
+.header-navigation .menu-desktop > ul > li > [aria-current="page"],
+.header-navigation .menu-dropdown li > [aria-current="page"] {
+  color: var(--color-heading);
+}
+.header-navigation .menu-desktop > ul:hover > li > :is(a, button),
+.header-navigation .menu-dropdown > ul:hover > li > :is(a, button) {
+  color: var(--color-muted);
+}
+.header-navigation .menu-desktop > ul > li:hover > :is(a, button),
+.header-navigation .menu-dropdown > ul > li:hover > :is(a, button),
+.header-navigation :is(.menu-desktop, .menu-dropdown) li > :is(a, button):focus-visible {
+  color: var(--color-heading);
 }
 
-/* Landscape adjustments for menu - uses shared .landscape-hero from global.css */
-@media (orientation: landscape) and (max-height: 600px) {
-  .mobile-menu-content {
-    margin-top: 0;
-    margin-bottom: 0;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-    max-height: calc(100vh - 5rem);
-    max-height: calc(100dvh - 5rem);
-  }
+/* Dropdown panel. The padding-top bridges the gap under the trigger so the
+   pointer can travel into the panel without it closing. */
+.header-navigation .menu-dropdown {
+  padding-top: 0.75rem;
 }
-
-@media (orientation: landscape) and (max-height: 450px) {
-  .mobile-menu-content {
-    max-height: calc(100vh - 4rem);
-    max-height: calc(100dvh - 4rem);
-  }
+.header-navigation .menu-dropdown > ul {
+  min-width: 13rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-heading) 8%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-bg-raised) 96%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.6);
 }
-
-/* While the mobile menu is open the panel runs the FULL height of the viewport
-   and passes BEHIND the header, so the menu's own background is what shows up
-   there. The header keeps its own stacking context above the panel (it is
-   z-[100000] to the modal's z-[99999]) so the logo, theme gear and close button
-   stay visible and clickable over the menu — but it must not paint an opaque
-   bar, or it reads as a strip cut out of the top of the menu.
-
-   Transparent, not `background: none`: the header may carry a scroll-state
-   background elsewhere, and this overrides that for the duration of the menu
-   only. */
-.mobile-menu-open .site-header {
-  background-color: transparent;
-  /* Any blur/shadow the scrolled header applies would also read as a seam. */
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-  border-color: transparent;
+.header-navigation .menu-dropdown li > :is(a, button) {
+  padding: 0.55rem 0.9rem;
+  font-size: 1rem;
 }

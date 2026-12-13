@@ -1,0 +1,17 @@
+---
+// src/components/ComputerScreen.astro
+/**
+ * Computer Screen — a desktop-shaped (16:10) screen that fills its
+ * container's width, holding whatever plays inside it: the portfolio
+ * carousel or an animated example.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props as Props;
+---
+
+<div class:list={["relative aspect-[16/10] w-full overflow-hidden bg-black", className]}>
+  <slot />
+</div>

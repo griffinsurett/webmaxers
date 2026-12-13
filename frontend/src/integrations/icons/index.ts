@@ -5,7 +5,7 @@ export {
   renderIcon,
   renderStringIcon,
   renderObjectIcon,
-  getIconData,
+  getIconComponent,
   getIconName,
   getLibraryName,
   parseIconString,
@@ -14,17 +14,13 @@ export {
   iconSizeMap,
   type IconSize,
   type IconRenderOptions,
-} from "./utils/iconLoader.js";
+} from './utils/iconLoader';
 
-export {
-  iconMap,
-  type IconKey,
-  type IconData,
-} from "./utils/iconMap.generated.js";
+export { iconMap, type IconKey } from './utils/iconMap.generated';
 
 export {
   ICON_LIBRARIES,
   SCANNABLE_PREFIXES,
   ICON_ALIAS_MAP,
   normalizeLibraryPrefix,
-} from "./utils/iconConfig.js";
+} from './utils/iconConfig.js';

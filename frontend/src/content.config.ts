@@ -39,7 +39,34 @@ export const collections = {
     loader: FileLoad("contact-us", "contact-us.json"),
     schema: ({ image }) =>
       baseSchema({ image }).extend({
+        // The contact value itself (phone digits, email, etc.). This is the
+        // canonical field — `description` is free for genuine subtext.
+        value: z.string().optional(),
         linkPrefix: z.string().optional(),
+        url: z.string().optional(),
+        // Structured address parts (on the address entry) — the single source
+        // of truth for schema.org PostalAddress, so builders don't parse the
+        // display string. Fill these on whichever entry holds the address.
+        streetAddress: z.string().optional(),
+        addressLocality: z.string().optional(),
+        addressRegion: z.string().optional(),
+        postalCode: z.string().optional(),
+        addressCountry: z.string().optional(),
+        // Phone country dialing code (E.164 prefix without "+", e.g. "1"),
+        // on the phone entry.
+        phoneCountryCode: z.string().optional(),
+        // Opening hours (local businesses), on whichever entry is tagged
+        // "hours" — e.g. [{ dayOfWeek: ["Monday","Friday"], opens: "08:00",
+        // closes: "17:00" }]. Read by the business schema.
+        hours: z
+          .array(
+            z.object({
+              dayOfWeek: z.array(z.string()),
+              opens: z.string(),
+              closes: z.string(),
+            }),
+          )
+          .optional(),
       }),
   }),
 
@@ -64,30 +91,6 @@ export const collections = {
             if (val instanceof Date) return val;
             return new Date(val);
           }),
-      }),
-  }),
-
-  "about-us": defineCollection({
-    loader: GlobLoad("about-us"),
-    schema: ({ image }) =>
-      baseSchema({ image }).extend({
-        heroIntro: z.string().optional(),
-        heroChecklist: z.array(z.string()).default([]),
-        statLabel: z.string().optional(),
-        statValue: z.number().optional(),
-        statPrefix: z.string().optional(),
-        statSuffix: z.string().optional(),
-        statDescription: z.string().optional(),
-        reviewLabel: z.string().optional(),
-        reviewLink: z.url().optional(),
-        featureItems: z
-          .array(
-            z.object({
-              icon: z.string(),
-              text: z.string(),
-            }),
-          )
-          .default([]),
       }),
   }),
 
@@ -261,7 +264,27 @@ export const collections = {
   // and SEO.
   "services": defineCollection({
     loader: GlobLoad("services"),
-    schema: ({ image }) => baseSchema({ image }),
+    schema: ({ image }) =>
+      baseSchema({ image }).extend({
+        /** What the homepage service card's screen plays (ServiceShowcase). */
+        showcase: z.enum(["portfolio", "ai-search", "call-booking"]).optional(),
+        /** What the service includes, one short line each: the /services
+         *  "What's included" cards and the service page's own list. */
+        included: z.array(z.string()).optional(),
+        /** This service's footer call to action (any fields; the rest come
+         *  from siteData's closingCtaData). See ClosingCta. */
+        footerCta: z
+          .object({
+            heading: z.string().optional(),
+            lead: z.string().optional(),
+            text: z.string().optional(),
+            closing: z.string().optional(),
+            closingStrong: z.string().optional(),
+            primaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
+            secondaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
+          })
+          .optional(),
+      }),
   }),
 
 

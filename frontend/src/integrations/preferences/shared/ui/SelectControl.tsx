@@ -53,8 +53,6 @@ export default function SelectControl({
       <SelectInput
         id={controlId}
         name={controlId}
-        label={label}
-        showLabel={false}
         value={value}
         options={options}
         aria-describedby={descriptionId}

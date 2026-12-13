@@ -5,7 +5,6 @@
  * Client-side video player with lazy loading support.
  */
 import { useRef, useEffect, forwardRef, useState } from "react";
-import ClientImage from "@/components/ClientImage";
 import type {
   VideoHTMLAttributes,
   ReactNode,
@@ -41,7 +40,6 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>(
       clientPosterSrc,
       clientPlaceholderSrc,
       wrapperClass = "",
-      preload,
       ...rest
     },
     ref,
@@ -67,36 +65,17 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>(
       const video = internalRef.current;
       if (!video || !lazy) return;
 
-      const ensureVideoSources = () => {
-        let attached = false;
-
-        const dataSrc = video.dataset.videoSrc;
-        if (dataSrc && video.src !== dataSrc) {
-          video.src = dataSrc;
-          attached = true;
-        }
-
-        const sourceNodes = video.querySelectorAll("source[data-video-src]");
-        sourceNodes.forEach((node) => {
-          const nodeSrc = node.getAttribute("data-video-src");
-          if (nodeSrc && node.getAttribute("src") !== nodeSrc) {
-            node.setAttribute("src", nodeSrc);
-            attached = true;
-          }
-        });
-
-        if (attached) {
-          video.load();
-        }
-      };
-
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              ensureVideoSources();
-              if (autoPlay) {
-                video.play().catch(() => {});
+              const dataSrc = video.dataset.videoSrc;
+              if (dataSrc && video.src !== dataSrc) {
+                video.src = dataSrc;
+                video.load();
+                if (autoPlay) {
+                  video.play().catch(() => {});
+                }
               }
               observer.disconnect();
             }
@@ -108,36 +87,6 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>(
       observer.observe(video);
       return () => observer.disconnect();
     }, [lazy, autoPlay]);
-
-    useEffect(() => {
-      const video = internalRef.current;
-      if (!video) return;
-      const shell = video.closest<HTMLElement>("[data-video-shell]");
-
-      const markShellLoaded = () => {
-        if (!shell || shell.dataset.videoLoaded === "true") return;
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            shell.dataset.videoLoaded = "true";
-          });
-        });
-      };
-
-      if (video.readyState >= 2) {
-        markShellLoaded();
-      }
-
-      video.addEventListener("playing", markShellLoaded);
-      video.addEventListener("loadeddata", markShellLoaded);
-      video.addEventListener("canplay", markShellLoaded);
-
-      return () => {
-        video.removeEventListener("playing", markShellLoaded);
-        video.removeEventListener("loadeddata", markShellLoaded);
-        video.removeEventListener("canplay", markShellLoaded);
-      };
-    }, []);
 
     useEffect(() => {
       if (clientLoadPlaceholder && clientPosterSrc) {
@@ -162,9 +111,9 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>(
     return (
       <div className={wrapperClasses}>
         {resolvedPlaceholderSrc && (
-          <ClientImage
+          <img
             src={resolvedPlaceholderSrc}
-            alt=""
+            alt="Video placeholder"
             className={`${mediaClasses} ${stackClasses}`.trim()}
             loading="eager"
             decoding="async"
@@ -180,7 +129,7 @@ export const Video = forwardRef<HTMLVideoElement, VideoProps>(
           loop={loop}
           controls={controls}
           playsInline={playsInline}
-          preload={preload ?? (lazy ? "metadata" : "auto")}
+          preload={lazy ? "metadata" : "auto"}
           data-video-src={lazy ? src : undefined}
           src={!lazy ? src : undefined}
           style={{ zIndex: 1 }}

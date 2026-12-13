@@ -1,4 +1,4 @@
-// src/components/ContentRenderer/ContentRenderer.types.ts
+// src/components/starter/ContentRenderer/ContentRenderer.types.ts
 /**
  * Content Renderer Type Definitions
  *

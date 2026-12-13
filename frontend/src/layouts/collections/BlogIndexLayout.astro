@@ -1,21 +1,18 @@
 ---
-// src/layouts/collections/CollectionIndexLayout.astro
+// src/layouts/collections/BlogIndexLayout.astro
 /**
- * Default Collection Index Layout
- *
- * The default layout for collection index pages (e.g., /blog, /services).
- *
- * Behavior:
- * - No hero: the article grid heading doubles as the page h1
- * - If MDX Content exists → Renders it
- * - If no MDX Content → Renders default grid
+ * Blog Index Layout — /blog: the page hero, then every post in the site's
+ * blog listing (BlogVariant: the editorial cards with dates used for every
+ * "Latest Articles" section), newest first, with query-param pagination
+ * (/blog?page=2).
  */
-import type { CollectionKey } from "astro:content";
-import CollectionIndexBackdrop from "./CollectionIndexBackdrop.astro";
-import SiteLayout from "@/layouts/SiteLayout.astro";
+
+import { type CollectionKey } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SecondaryHero from "@/layouts/SecondaryHero.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import QueryParamPagination from "@/components/Pagination/QueryParamPagination.astro";
 import { query, sortByDate } from "@/utils/query";
-import DoubleCard from "../sections/DoubleCard.astro";
 
 export interface Props {
   Content?: any;
@@ -28,42 +25,51 @@ export interface Props {
 
 const {
   Content,
-  collectionName = "blog",
-  collectionMeta = {},
-  seoProps = {},
+  collectionName,
+  collectionMeta,
+  seoProps,
   hasContent = false,
-} = Astro.props;
+} = Astro.props as Props;
 
+const { title: pageTitle, description: pageDescription } = seoProps;
+const heroImage = collectionMeta.featuredImage;
 
+const postsQuery = query(collectionName).orderBy(sortByDate("publishDate", "desc"));
+const totalPosts = await query(collectionName).count();
+const blogPaginationId = "blog-index-feed";
+const pageSize = 10;
 ---
 
-<SiteLayout {...seoProps}>
-  <CollectionIndexBackdrop>
-    {/* No hero on the index: the article grid's own heading is the page h1. */}
-    {/* Content - Either custom MDX or default grid */}
-    <div>
-      {
-        hasContent && Content ? (
-          /* Custom MDX content from _meta.mdx body */
-          <Content />
-        ) : (
-          /* Default: Grid of blog posts sorted by most recent */
-          <ContentRenderer
-            query={query(collectionName).orderBy(sortByDate("publishDate", "desc"))}
-            variant="BlogVariant"
-            columns={2}
-            className="pt-24 lg:pt-24"
-            headingTag="h1"
-            title="Latest Articles"
-            heading={{
-              before: "Stay informed.",
-              text: "Read our latest insights.",
-            }}
-          />
-        )
-      }
-    </div>
+<BaseLayout {...seoProps}>
+  <main class="flex-1">
+    <SecondaryHero
+      title={pageTitle}
+      heading={collectionMeta.heading}
+      description={pageDescription}
+      image={heroImage}
+      minHeight="50vh"
+    />
 
-     <DoubleCard />
-  </CollectionIndexBackdrop>
-</SiteLayout>
+    {hasContent && Content ? <div class="container mx-auto px-4 pt-10"><Content /></div> : null}
+
+    <ContentRenderer
+      query={postsQuery}
+      variant="BlogVariant"
+      id="blog-posts"
+      columns={3}
+      className="pb-16"
+      paginationId={blogPaginationId}
+      pageSize={pageSize}
+    />
+
+    <div class="pb-24">
+      <QueryParamPagination
+        totalItems={totalPosts}
+        pageSize={pageSize}
+        paginationId={blogPaginationId}
+        queryParam="page"
+        ariaLabel="Blog pagination"
+      />
+    </div>
+  </main>
+</BaseLayout>

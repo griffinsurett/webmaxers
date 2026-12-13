@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type MutableRefObject } from "react";
 import { useScrollInteraction } from "@/hooks/interactions/useScrollInteraction";
 import { createIntersectionObserver } from "@/utils/IntersectionObserver";
 
-interface VisibilityOptions {
+export interface VisibilityOptions {
   threshold?: number;
   root?: Element | null;
   rootMargin?: string | number;

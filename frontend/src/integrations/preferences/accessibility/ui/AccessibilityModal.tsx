@@ -245,7 +245,7 @@ function AccessibilityModal({ isOpen, onClose }: AccessibilityModalProps) {
       ssr={false}
     >
       <div className="a11y-modal-shell">
-        <div className="primary-gradient px-6 py-4 text-bg flex-shrink-0">
+        <div className="bg-primary px-6 py-4 text-bg flex-shrink-0">
           <div className="flex flex-col gap-3">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ function AccessibilityModal({ isOpen, onClose }: AccessibilityModalProps) {
                   <Icon icon="fa6:universal-access" size="lg" className="text-bg" />
                 </span>
                 <div>
-                  <h2 className="text-xl leading-snug">Accessibility</h2>
+                  <h2 className="text-xl font-bold leading-snug">Accessibility</h2>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -575,7 +575,7 @@ function SegmentedTile({
               className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                 isActive
                   ? "border-primary/60 bg-primary/10 text-primary"
-                  : "border-transparent card-bg text-text hover:border-primary/40"
+                  : "border border-text/10 bg-surface text-text hover:border-primary/40"
               }`}
             >
               {option.icon && (
@@ -611,7 +611,9 @@ function IconBadge({ icon, active = false, size = "sm" }: IconBadgeProps) {
   const wrapperClasses = [
     "inline-flex items-center justify-center rounded-2xl transition-all",
     sizeClasses[size],
-    active ? "card-icon-color" : "card-bg text-primary",
+    active
+      ? "border border-primary/20 bg-primary/10 text-primary"
+      : "border border-text/10 bg-surface text-primary",
   ]
     .filter(Boolean)
     .join(" ");

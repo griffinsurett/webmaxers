@@ -5,10 +5,17 @@
  * Detailed consent preferences with granular category controls.
  * Allows users to enable/disable specific cookie categories.
  *
- * After preferences are saved, enables scripts via scriptManager.
+ * Zest owns consent state and releases scripts after consent is granted.
  */
 
-import { useState, useCallback, useTransition, useRef, useEffect, memo } from "react";
+import {
+  useState,
+  useCallback,
+  useTransition,
+  useRef,
+  useEffect,
+  memo,
+} from "react";
 import Modal from "@/components/Modal";
 import {
   CONSENT_CATEGORIES,
@@ -68,7 +75,9 @@ function CookiePreferencesModal({
 
     const checkScroll = () => {
       const hasOverflow = container.scrollHeight > container.clientHeight;
-      const isAtBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 10;
+      const isAtBottom =
+        container.scrollTop + container.clientHeight >=
+        container.scrollHeight - 10;
       setCanScroll(hasOverflow && !isAtBottom);
     };
 
@@ -101,6 +110,7 @@ function CookiePreferencesModal({
 
   const handleRejectAll = () => {
     rejectAll();
+    startTransition(onClose);
   };
 
   const handleConfirm = () => {
@@ -109,10 +119,7 @@ function CookiePreferencesModal({
       analytics: preferences.analytics,
       marketing: preferences.marketing,
     });
-
-    startTransition(() => {
-      onClose();
-    });
+    startTransition(onClose);
   };
 
   return (
@@ -121,33 +128,25 @@ function CookiePreferencesModal({
       onClose={onClose}
       closeButton={true}
       className="bg-bg rounded-2xl p-8 max-w-3xl w-full mx-4 max-h-[90vh] flex flex-col shadow-2xl"
-      // z-[100001] stacks the overlay ABOVE the site header (z-[100000]); the
-      // Modal's default z-[99999] would otherwise sit under the header.
-      overlayClass="bg-primary-dark/60 z-[100001]"
+      overlayClass="bg-primary-dark/60"
       ariaLabel="Manage cookie consent preferences"
       ssr={false}
     >
       <div className="mb-6 shrink-0">
-        <h2 className="text-3xl text-heading mb-4">
+        <h2 className="text-3xl font-bold text-heading mb-4">
           Manage Consent Preferences
         </h2>
         <p className="text-text text-xs lg:text-sm leading-relaxed mb-3">
           We use cookies and similar technologies to help personalize content
           and offer a better experience. You can click{" "}
-          <Button
-            variant="link"
-            href="/cookie-policy"
-          >
+          <Button variant="link" href="/cookie-policy">
             here
           </Button>{" "}
           to find out more and change our default settings. However, blocking
           some types of cookies may impact your experience of the site and the
           services we are able to offer.
         </p>
-        <Button
-          variant="link"
-          href="/cookie-policy"
-        >
+        <Button variant="link" href="/cookie-policy">
           More information
           <svg
             className="w-4 h-4"
@@ -175,28 +174,12 @@ function CookiePreferencesModal({
             allowMultiple
             className="space-y-3"
             items={accordionItems}
-            // The header below draws its own +/- circle on the left, so the
-            // Accordion's default right-hand indicator would be a second "+"
-            // squeezed in beside the toggle.
-            showIndicator={false}
             headerSlot={({ item, id, expanded }) => {
               const category = cookieCategories.find((c) => c.id === item.id);
               if (!category) return null;
               const toggleId = `${id}-toggle`;
               return (
                 <div className="flex items-center gap-3 w-full">
-                  <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-500 text-lg font-semibold ${
-                      expanded ? "bg-primary text-bg" : "bg-primary/20 text-accent"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <Icon
-                      icon={expanded ? "lucide:minus" : "lucide:plus"}
-                      size="sm"
-                      className="w-4 h-4"
-                    />
-                  </div>
                   <span className="font-semibold text-heading text-base flex-1">
                     {category.title}
                   </span>
@@ -210,9 +193,7 @@ function CookiePreferencesModal({
                       label={category.title}
                       description={category.description}
                       checked={preferences[category.id]}
-                      onChange={(checked) =>
-                        handleToggle(category.id, checked)
-                      }
+                      onChange={(checked) => handleToggle(category.id, checked)}
                       disabled={category.required}
                       id={toggleId}
                       bordered={false}
@@ -241,13 +222,10 @@ function CookiePreferencesModal({
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3 mt-6 pt-4 shrink-0">
-        {/* Same layout as the banner's Reject All: stretched when stacked on
-            phones, level with the primary in the row. */}
         <Button
           variant="secondary"
           onClick={handleRejectAll}
-          size="md"
-          className="w-full! max-w-none! self-stretch! sm:w-fit! sm:self-center! whitespace-nowrap"
+          className="flex-1"
           type="button"
           disabled={isPending}
         >

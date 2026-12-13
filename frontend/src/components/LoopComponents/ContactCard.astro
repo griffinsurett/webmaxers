@@ -1,0 +1,42 @@
+---
+// src/components/LoopComponents/ContactCard.astro
+/**
+ * Contact Card — one contact detail from the contact-us collection: an icon
+ * tile (the same tile as IconCard), the entry's title as a label and its value
+ * beneath, linked when the entry has a link prefix (tel:, mailto:).
+ *
+ * Rendered by ContactVariant, which normalizes entries with
+ * `normalizeContactLinks` (formatted `displayValue`, built `url`).
+ */
+import Icon from "@/components/Icon";
+
+export interface Props {
+  title: string; // Label (e.g. "Call Us", "Based in")
+  displayValue: string; // Formatted value (phone number, place, email)
+  url?: string; // Full href (tel:, mailto:) when the value is a link
+  tags?: string[]; // Picks a default icon
+  icon?: any; // Custom icon (overrides the default)
+}
+
+const { title, displayValue, url, tags, icon } = Astro.props;
+
+const displayIcon =
+  icon ??
+  (tags?.includes("phone") ? "lu:phone" : tags?.includes("email") ? "lu:mail" : "lu:contact");
+---
+
+<li class="list-none flex items-center gap-5">
+  <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-heading/10 bg-heading/5 text-primary">
+    <Icon icon={displayIcon} size="md" />
+  </span>
+  <div class="min-w-0">
+    <p class="m-0 text-base font-medium text-heading">{title}</p>
+    {url ? (
+      <a href={url} class="mt-1 block text-base text-text/75 no-underline transition-colors hover:text-heading">
+        {displayValue}
+      </a>
+    ) : (
+      <p class="mt-1 mb-0 text-base text-text/75">{displayValue}</p>
+    )}
+  </div>
+</li>

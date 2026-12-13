@@ -1,6 +1,5 @@
-// src/siteData.ts
-export const SITE_DOMAIN = "webmaxxers.com";
-export const SITE_URL = `https://${SITE_DOMAIN}`;
+// src/content/siteData.ts - Compatible with both Astro and React
+import { SITE_DOMAIN, SITE_URL } from "./siteDomain.js";
 
 /** Site facts. The structured-data fields are documented in src/utils/schema/README.md. */
 export interface SiteData {
@@ -30,8 +29,13 @@ export interface SiteData {
    * "Organization") leaves them out.
    */
   schemaType: string;
-  /** Default blog author ID; founders are authors tagged "founder". */
+  /** Personal/artist sites: identity from this authors entry when schemaType is Person. */
+  personAuthor?: string;
+  /** For another LocalBusiness subtype not recognized by the shared defaults. */
+  localBusiness?: boolean;
+  /** Default blog author ID; founders are discovered from author tags. */
   defaultAuthor?: string;
+  /** Default course instructor ID, independent of founder status. */
   defaultInstructor?: string;
   foundingDate?: string;
   /** ISO 4217 currency for prices. */
@@ -55,22 +59,23 @@ export const siteData = {
   // interpolated mid-sentence in the legal pages, the schema.org publisher, and
   // the chatbot system prompt, where a full sentence breaks the grammar.
   dbaNotice: "Webmaxxers is a registered DBA of Griffin’s Web Services LLC.",
-  description: "Every great business deserves a powerful online presence. We create websites that do more than just exist — they load instantly, showcase your brand, engage visitors, and grow alongside your business. We don’t just design your site — we make it lightning-fast, manage it, and protect it for the long term.",
+  description: "Webmaxxers builds websites that bring in work, gets small businesses found on Google and in AI answers, and sets up AI agents that answer, qualify and book.",
   domain: SITE_DOMAIN,
   url: SITE_URL,
   language: "en",
   location: "Freehold, New Jersey, United States",
   address: null,
-  tagline: "Get a website your business can be proud of — fast, secure, and built to last.",
+  tagline: "Websites, visibility and AI that bring in real work.",
   /**
    * The live promo — an entry id in the `promos` collection (filename without
    * extension). Empty string or a slug that does not resolve = no popup, with
    * no code change needed. i75 calls this `activeSpecialSlug`.
    */
   activePromoSlug: "play-for-a-discount",
-  // No public address, phone or opening hours: the team works with clients
-  // remotely (calls booked online, the contact form) and serves visitors
-  // worldwide (privacy policy), so the business is typed as online.
+  // No public address or opening hours: the team works with clients remotely
+  // (calls booked online, the contact form, the phone number in the
+  // contact-us collection) and serves visitors worldwide (privacy policy), so
+  // the business is typed as online.
   schemaType: "OnlineBusiness",
   // `authors` entry — "Founder of Webmaxxers".
   defaultAuthor: "griffin-surett",
@@ -89,6 +94,42 @@ export const contactCtaData = {
   text: "Book a Free Call",
   link: CALENDLY_URL,
   external: true,
+};
+
+/** A link button's label and target. */
+export interface CtaLink {
+  text: string;
+  link: string;
+}
+
+/**
+ * The footer's closing call to action. A page or page type overrides any of
+ * it (BaseLayout's `footerCta`; services set `footerCta` in frontmatter);
+ * whatever it leaves out comes from `closingCtaData`. `primaryCta` defaults
+ * to `contactCtaData` (the free call).
+ */
+export interface ClosingCta {
+  heading: string;
+  lead?: string;
+  text?: string;
+  closing?: string;
+  closingStrong?: string;
+  primaryCta?: CtaLink;
+  secondaryCta?: CtaLink;
+}
+
+/**
+ * Sitewide closing call to action at the top of the footer (Footer.astro),
+ * laid out like the homepage story's reveal: heading, bold lead, text, a
+ * closing line (plain + bold half), then the main button and a quieter link.
+ */
+export const closingCtaData: ClosingCta = {
+  heading: "Ready to bring in more of the right work?",
+  lead: "Websites, visibility and AI, built by one team.",
+  text: "Start with a free call. We’ll look at your website, how you show up on Google and in AI answers, and how calls are handled today, then show you what’s costing you customers.",
+  closing: "No guesswork.",
+  closingStrong: "Just a clear plan and a quote.",
+  secondaryCta: { text: "Get an instant estimate", link: "/blueprint" },
 };
 
 export const quoteCtaData = {
@@ -110,7 +151,8 @@ export const quoteCtaData = {
  * before that, so the delay costs nothing at load.
  */
 export const popupData = {
-  enabled: true,
+  /** Off for now; set to true to bring the promo popup back. */
+  enabled: false,
   /** "campaign" → localStorage (once per browser) · "session" → sessionStorage · "always" → every load. */
   frequencyMode: "campaign" as "campaign" | "session" | "always",
   delayMs: 8000,

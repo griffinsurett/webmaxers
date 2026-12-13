@@ -6,16 +6,11 @@
  */
 
 import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
 import Button from "@/components/Button/Button";
-import Section from "@/components/Section.astro";
-import DividerHeading from "@/components/DividerHeading/DividerHeading";
 import { shouldShowCollectionCTA } from "../utils/helpers";
-import { toArray } from "@/utils/array";
 
-interface Props extends BaseVariantProps {
-  ctaHref?: string;
-  ctaText?: string;
-}
+type Props = BaseVariantProps;
 
 const {
   items = [],
@@ -25,53 +20,46 @@ const {
   collectionUrl,
   collectionTitle,
   id,
-  showButtonSection = true,
-  ctaHref,
-  ctaText,
-  showHeadingDivider = false,
-  showHeadingSection = true,
 } = Astro.props as Props;
 
-const safeItems = toArray(items);
+const viewAllText = `See Complete ${collectionTitle || "List"}`;
 ---
 
-<Section id={id} class={`${className}`}>
-  {showHeadingSection && (title || description) && (
-    <DividerHeading
-      title={title}
-      showDivider={false}
-      className="mb-4"
-      headingClassName="h4 text-heading"
-    />
-  )}
+<section id={id} class={`py-16 ${className}`}>
+  <SectionHeading title={title} description={description} />
 
-  {safeItems.length > 0 && (
-    <nav class="flex flex-col gap-2 list-none" aria-label={title ? `${title} links` : undefined}>
-      {safeItems.map((item) => (
-        <Button
-          href={item.url}
-          className="text-text hover:!text-heading focus-visible:!text-heading no-underline hover:no-underline"
-          variant="link"
-        >
-          {item.title}
+  {
+    items.length > 0 && (
+      <nav class="flex flex-wrap gap-2 list-none">
+        {items.map((item) => (
+            <Button href={item.url} className="text-bg" variant="link">
+              {item.title}
+            </Button>
+        ))}
+      </nav>
+    )
+  }
+
+  {
+    shouldShowCollectionCTA(collectionUrl, items.length) && (
+      <div class="mt-12 text-center">
+        <Button href={collectionUrl} variant="tertiary">
+          {viewAllText}
+          <svg
+            class="ml-2 w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            />
+          </svg>
         </Button>
-      ))}
-    </nav>
-  )}
-
-  {showButtonSection &&
-    shouldShowCollectionCTA(collectionUrl, safeItems.length) &&
-    (ctaText || title || collectionTitle) &&
-    (ctaHref || collectionUrl) && (
-    <div class="mt-12">
-      <Button
-        client:visible
-        href={ctaHref ?? collectionUrl}
-        rightIcon="lu:arrow-right"
-        variant="secondary"
-      >
-        {ctaText ?? `View All ${(title ?? collectionTitle ?? "").trim()}`}
-      </Button>
-    </div>
-  )}
-</Section>
+      </div>
+    )
+  }
+</section>

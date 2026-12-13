@@ -1,0 +1,59 @@
+---
+// src/components/ContentRenderer/variants/ContactVariant.astro
+/**
+ * Contact Variant — two columns: the section heading, description and the
+ * contact details (each a ContactCard) on the left; the form, passed as the
+ * default slot, in a flat bordered card on the right. Stacks on mobile.
+ *
+ *   <ContentRenderer query={byItemKeys("contact-us", ["location", "phone"])}
+ *     variant="ContactVariant" title="…" description="…">
+ *     <ContactForm />
+ *   </ContentRenderer>
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import ContactCard from "@/components/LoopComponents/ContactCard.astro";
+import { normalizeContactLinks } from "@/utils/contactLinks";
+
+const { items = [], title, description, className = "", id } = Astro.props as BaseVariantProps;
+
+const contacts = normalizeContactLinks(items);
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6 max-w-6xl grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20 items-start">
+    <div class="lg:sticky lg:top-32">
+      {title && (
+        <h2 class="m-0 text-[clamp(2rem,3.4vw,3.25rem)] font-light leading-[1.1] tracking-[-0.02em] text-heading text-balance">
+          {title}
+        </h2>
+      )}
+      {description && (
+        <p class="mt-6 mb-0 max-w-xl text-lg leading-relaxed text-text/80">{description}</p>
+      )}
+      {contacts.length > 0 && (
+        <ul class="mt-12 m-0 p-0 flex flex-col gap-6">
+          {contacts.map((contact) => (
+            <ContactCard
+              title={contact.title}
+              displayValue={contact.displayValue}
+              url={contact.url}
+              tags={contact.tags}
+              icon={contact.icon}
+            />
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <div class="contact-form-card accent-card rounded-[1.8rem] p-7 md:p-10 lg:p-12">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fields sit as darker wells on the card's surface. */
+  .contact-form-card :global(.form-field) {
+    background-color: var(--color-bg);
+  }
+</style>

@@ -1,0 +1,29 @@
+{
+  "scope": "Greastro schema folder relocation; site classifications proposed only; no deployment",
+  "astro_check": {
+    "errors": 0,
+    "warnings": 0,
+    "hints": 56
+  },
+  "integration_fixtures": "passed",
+  "production_build": "passed (UTC)",
+  "output_audit": {
+    "html_files": 19,
+    "jsonld_blocks": 22,
+    "faq_pages": 2,
+    "questions": 4,
+    "reviews": 2,
+    "errors": []
+  },
+  "before_after_comparison": {
+    "html_files_compared": 19,
+    "added_routes": [],
+    "missing_routes": [],
+    "differences": [],
+    "remaining_fixture_sources": []
+  },
+  "focused_tests": {
+    "passed": 10,
+    "failed": 0
+  }
+}

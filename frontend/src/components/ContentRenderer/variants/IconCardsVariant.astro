@@ -1,0 +1,35 @@
+---
+// src/components/ContentRenderer/variants/IconCardsVariant.astro
+/**
+ * Icon Cards Variant — a centered header, then the items as icon cards
+ * (IconCard) with "Learn more" links. Anything in the default slot renders
+ * under the grid (e.g. a wide banner card).
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import IconCard from "@/components/LoopComponents/IconCard.astro";
+
+interface Props extends BaseVariantProps {
+  columns?: 2 | 3 | 4;
+}
+
+const { items = [], title, description, className = "", id, columns = 3 } = Astro.props as Props;
+
+const columnClasses = {
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-2 lg:grid-cols-3",
+  4: "md:grid-cols-2 lg:grid-cols-4",
+};
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6 max-w-6xl">
+    <SectionHeading title={title} description={description} />
+    <ul class={`m-0 p-0 grid grid-cols-1 ${columnClasses[columns]} gap-6`}>
+      {items.map((item) => (
+        <IconCard title={item.title} description={item.description} url={item.url} icon={item.icon} />
+      ))}
+    </ul>
+    <slot />
+  </div>
+</section>

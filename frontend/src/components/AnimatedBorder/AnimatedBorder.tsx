@@ -15,6 +15,7 @@ import {
   type TriggerInput,
 } from "./useEngagedByTriggers";
 import { useMotionPreference } from "../../hooks/useMotionPreference";
+import type { VisibilityOptions } from "@/hooks/animations/useVisibility";
 
 export type AnimatedBorderVariant =
   | "none"
@@ -49,7 +50,7 @@ export interface AnimatedBorderProps
   hoverDelay?: number;
   unhoverIntent?: HoverIntentOptions;
   visibleRootMargin?: VisibleRootMargin;
-  visibilityOptions?: IntersectionObserverInit;
+  visibilityOptions?: VisibilityOptions;
   linkProps?: AnchorHTMLAttributes<HTMLAnchorElement>;
 }
 

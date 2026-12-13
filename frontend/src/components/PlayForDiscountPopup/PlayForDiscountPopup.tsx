@@ -215,7 +215,7 @@ export default function PlayForDiscountPopup({
           <PanelStarfield className="z-0" density={2200} />
 
           {eyebrow && (
-            <p className="relative z-10 eyebrow-text text-accent">{eyebrow}</p>
+            <p className="relative z-10 self-start text-xs lg:text-sm font-light leading-tight uppercase tracking-[0.2em] emphasized-text">{eyebrow}</p>
           )}
 
           {/* `whitespace-pre-line` so the intentional line break in the
@@ -230,28 +230,15 @@ export default function PlayForDiscountPopup({
             </p>
           )}
 
-          {/* The SAME pairing the hero uses: `primary` with the arrow icon for
-              the main action, `underline` for the quieter one. Not
-              `primary`+`secondary` — two pill outlines side by side read as
-              equal weight and gave the secondary action more presence than the
-              primary, which is backwards for a promo.
-
-              `items-start` (not `items-center`/`items-stretch`): the primary is
-              a pill that must hug its label, and stretching it is what forced
-              "Play for a discount" to wrap onto two lines. */}
+          {/* `primary` with the arrow for the main action, `secondary` for the
+              quieter one. `items-start` (not stretch): the primary pill must hug
+              its label, or "Play for a discount" wraps onto two lines. */}
           <div className="relative z-10 flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center sm:gap-6">
-            {/* animated={false}: the variants' scroll-reveal wrapper starts at
-                opacity:0 and clears only when its IntersectionObserver fires.
-                Inside a position:fixed modal it never does, leaving the button
-                invisible and unclickable — the same opt-out the cookie banner
-                and CookiePreferencesModal use. */}
             <Button
               variant="primary"
               href={href}
               rightIcon="lu:arrow-up-right"
-              animated={false}
               onClick={handleClose}
-              buttonWrapperClasses="w-auto!"
               className="whitespace-nowrap"
             >
               {buttonText}
@@ -261,7 +248,6 @@ export default function PlayForDiscountPopup({
               <Button
                 variant="secondary"
                 href={secondaryHref}
-                animated={false}
                 onClick={handleClose}
                 className="self-center! whitespace-nowrap"
                 {...(secondaryExternal

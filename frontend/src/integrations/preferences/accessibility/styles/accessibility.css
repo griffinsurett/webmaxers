@@ -433,7 +433,7 @@ html[data-a11y-font="readable"] body * {
    ============================================================================ */
 @layer components {
   .a11y-modal-shell {
-    @apply rounded-[28px] card-bg-2 text-text backdrop-blur-md overflow-hidden flex flex-col max-h-[78vh] md:max-h-[85vh];
+    @apply rounded-[28px] bg-surface text-text border border-text/10 backdrop-blur-md overflow-hidden flex flex-col max-h-[78vh];
     box-shadow: 0 20px 60px var(--int-a11y-modal-shadow);
   }
 
@@ -443,7 +443,7 @@ html[data-a11y-font="readable"] body * {
   }
 
   .a11y-card {
-    @apply rounded-2xl card-bg shadow-sm;
+    @apply rounded-2xl border border-text/10 bg-surface shadow-sm;
   }
 
   .a11y-card--compact {
@@ -455,7 +455,7 @@ html[data-a11y-font="readable"] body * {
   }
 
   .a11y-toggle {
-    @apply rounded-2xl card-bg px-4 py-3 shadow-sm text-left transition focus:outline-none focus:ring-2 focus:ring-primary/40;
+    @apply rounded-2xl border border-text/10 bg-surface px-4 py-3 shadow-sm text-left transition focus:outline-none focus:ring-2 focus:ring-primary/40;
   }
 
   .a11y-toggle--active {
@@ -471,7 +471,7 @@ html[data-a11y-font="readable"] body * {
   }
 
   .a11y-slider {
-  @apply mt-3 w-full h-2 rounded-full bg-bg faded-border appearance-none cursor-pointer transition;
+    @apply mt-3 w-full h-2 rounded-full bg-bg border border-primary/20 appearance-none cursor-pointer transition;
   }
 
   .a11y-slider:focus-visible {
@@ -518,5 +518,11 @@ html[data-a11y-font="readable"] body * {
   .a11y-slider:active::-moz-range-thumb {
     transform: scale(1.05);
     box-shadow: 0 12px 30px var(--int-a11y-slider-shadow-active);
+  }
+}
+
+@media (min-width: 768px) {
+  .a11y-modal-shell {
+    max-height: 85vh;
   }
 }

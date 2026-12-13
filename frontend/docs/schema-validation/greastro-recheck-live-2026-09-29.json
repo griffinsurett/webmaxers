@@ -1,0 +1,450 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Home",
+      "headline": "Home",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "url": "https://greastro.com/",
+      "isPartOf": {
+        "@id": "https://greastro.com/#website"
+      },
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      },
+      "author": {
+        "@id": "https://greastro.com/#business"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://greastro.com/"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://greastro.com/#website",
+      "url": "https://greastro.com",
+      "name": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://greastro.com/#business",
+      "name": "Greastro LLC",
+      "alternateName": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "url": "https://greastro.com/",
+      "logo": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "founder": [
+        {
+          "@id": "https://greastro.com/#person-jane-doe"
+        }
+      ],
+      "telephone": "+1-732-939-1309",
+      "email": "griffinswebservices@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Main St",
+        "addressLocality": "Springfield",
+        "addressRegion": "NJ",
+        "postalCode": "07081",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://twitter.com/griffin",
+        "https://linkedin.com/griffin",
+        "https://github.com/griffin",
+        "https://facebook.com/griffin"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://greastro.com/#person-jane-doe",
+      "name": "Jane Doe",
+      "jobTitle": "Senior Developer",
+      "sameAs": [
+        "https://twitter.com/janedoe",
+        "https://github.com/janedoe",
+        "https://linkedin.com/in/janedoe"
+      ],
+      "description": "Senior developer and technical writer with 10 years of experience"
+    },
+    {
+      "@id": "https://greastro.com/#business",
+      "@type": "LocalBusiness",
+      "name": "Greastro LLC",
+      "url": "https://greastro.com/",
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "TechCorp Solutions"
+          },
+          "reviewBody": "Working with this team transformed our business",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 5,
+            "bestRating": 5,
+            "worstRating": 1
+          }
+        }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "ratingCount": 1,
+        "reviewCount": 1,
+        "bestRating": 5,
+        "worstRating": 1
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://greastro.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Greastro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Greastro is a modern static site generator that combines the power of Astro with type-safe content collections. It provides:</p>\n<ul>\n<li><strong>Type Safety</strong>: Full TypeScript support throughout</li>\n<li><strong>Content Collections</strong>: Organized, validated content management</li>\n<li><strong>Dynamic Variants</strong>: Flexible section variants for different layouts</li>\n<li><strong>Performance</strong>: Static site speed with dynamic capabilities</li>\n</ul>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add new content?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Adding content to Greastro is so simple:</p>\n<ol>\n<li><strong>Choose a collection</strong>: Navigate to <code>src/content/[collection-name]</code></li>\n<li><strong>Create an MDX file</strong>: Add a new <code>.mdx</code> file with frontmatter</li>\n<li><strong>Add your content</strong>: Write your content in Markdown below the frontmatter</li>\n<li><strong>View your content</strong>: The page is automatically generated</li>\n</ol>"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Frequently Asked Questions",
+      "headline": "Frequently Asked Questions",
+      "description": "Get answers to common questions about Greastro",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "url": "https://greastro.com/faq",
+      "isPartOf": {
+        "@id": "https://greastro.com/#website"
+      },
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      },
+      "author": {
+        "@id": "https://greastro.com/#business"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://greastro.com/faq"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://greastro.com/#website",
+      "url": "https://greastro.com",
+      "name": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://greastro.com/#business",
+      "name": "Greastro LLC",
+      "alternateName": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "url": "https://greastro.com/",
+      "logo": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "founder": [
+        {
+          "@id": "https://greastro.com/#person-jane-doe"
+        }
+      ],
+      "telephone": "+1-732-939-1309",
+      "email": "griffinswebservices@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Main St",
+        "addressLocality": "Springfield",
+        "addressRegion": "NJ",
+        "postalCode": "07081",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://twitter.com/griffin",
+        "https://linkedin.com/griffin",
+        "https://github.com/griffin",
+        "https://facebook.com/griffin"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://greastro.com/#person-jane-doe",
+      "name": "Jane Doe",
+      "jobTitle": "Senior Developer",
+      "sameAs": [
+        "https://twitter.com/janedoe",
+        "https://github.com/janedoe",
+        "https://linkedin.com/in/janedoe"
+      ],
+      "description": "Senior developer and technical writer with 10 years of experience"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://greastro.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Frequently Asked Questions",
+          "item": "https://greastro.com/faq"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://greastro.com/faq#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Greastro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Greastro is a modern static site generator that combines the power of Astro with type-safe content collections. It provides:</p>\n<ul>\n<li><strong>Type Safety</strong>: Full TypeScript support throughout</li>\n<li><strong>Content Collections</strong>: Organized, validated content management</li>\n<li><strong>Dynamic Variants</strong>: Flexible section variants for different layouts</li>\n<li><strong>Performance</strong>: Static site speed with dynamic capabilities</li>\n</ul>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add new content?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<p>Adding content to Greastro is so simple:</p>\n<ol>\n<li><strong>Choose a collection</strong>: Navigate to <code>src/content/[collection-name]</code></li>\n<li><strong>Create an MDX file</strong>: Add a new <code>.mdx</code> file with frontmatter</li>\n<li><strong>Add your content</strong>: Write your content in Markdown below the frontmatter</li>\n<li><strong>View your content</strong>: The page is automatically generated</li>\n</ol>"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Web Development",
+      "headline": "Web Development",
+      "description": "Custom web applications built with modern technologies",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "url": "https://greastro.com/web-development",
+      "isPartOf": {
+        "@id": "https://greastro.com/#website"
+      },
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      },
+      "author": {
+        "@id": "https://greastro.com/#business"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://greastro.com/web-development"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://greastro.com/#website",
+      "url": "https://greastro.com",
+      "name": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://greastro.com/#business",
+      "name": "Greastro LLC",
+      "alternateName": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "url": "https://greastro.com/",
+      "logo": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "founder": [
+        {
+          "@id": "https://greastro.com/#person-jane-doe"
+        }
+      ],
+      "telephone": "+1-732-939-1309",
+      "email": "griffinswebservices@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Main St",
+        "addressLocality": "Springfield",
+        "addressRegion": "NJ",
+        "postalCode": "07081",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://twitter.com/griffin",
+        "https://linkedin.com/griffin",
+        "https://github.com/griffin",
+        "https://facebook.com/griffin"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://greastro.com/#person-jane-doe",
+      "name": "Jane Doe",
+      "jobTitle": "Senior Developer",
+      "sameAs": [
+        "https://twitter.com/janedoe",
+        "https://github.com/janedoe",
+        "https://linkedin.com/in/janedoe"
+      ],
+      "description": "Senior developer and technical writer with 10 years of experience"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://greastro.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web Development",
+          "item": "https://greastro.com/web-development"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": "https://greastro.com/web-development#service",
+      "name": "Web Development",
+      "description": "Custom web applications built with modern technologies",
+      "url": "https://greastro.com/web-development",
+      "serviceType": "Web Development",
+      "provider": {
+        "@id": "https://greastro.com/#business"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "name": "Master Astro with MDX Components",
+      "headline": "Master Astro with MDX Components",
+      "description": "Step-by-step guide to integrating MDX in your Astro project",
+      "image": "https://greastro.com/assets/background-D4nIvdVA.jpg",
+      "url": "https://greastro.com/blog/first-post",
+      "isPartOf": {
+        "@id": "https://greastro.com/#website"
+      },
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      },
+      "author": {
+        "@id": "https://greastro.com/#person-jane-doe"
+      },
+      "datePublished": "2024-01-15T00:00:00.000Z",
+      "dateModified": "2024-01-15T00:00:00.000Z",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://greastro.com/blog/first-post"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://greastro.com/#website",
+      "url": "https://greastro.com",
+      "name": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://greastro.com/#business"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://greastro.com/#business",
+      "name": "Greastro LLC",
+      "alternateName": "Greastro",
+      "description": "Finest Typesafe Static Sites with Astro, dynamically static with content collections.",
+      "url": "https://greastro.com/",
+      "logo": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "image": "https://greastro.com/assets/astro-Dm8K3lV8.svg",
+      "founder": [
+        {
+          "@id": "https://greastro.com/#person-jane-doe"
+        }
+      ],
+      "telephone": "+1-732-939-1309",
+      "email": "griffinswebservices@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Main St",
+        "addressLocality": "Springfield",
+        "addressRegion": "NJ",
+        "postalCode": "07081",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://twitter.com/griffin",
+        "https://linkedin.com/griffin",
+        "https://github.com/griffin",
+        "https://facebook.com/griffin"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://greastro.com/#person-jane-doe",
+      "name": "Jane Doe",
+      "jobTitle": "Senior Developer",
+      "sameAs": [
+        "https://twitter.com/janedoe",
+        "https://github.com/janedoe",
+        "https://linkedin.com/in/janedoe"
+      ],
+      "description": "Senior developer and technical writer with 10 years of experience"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://greastro.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://greastro.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Getting Started with Astro and MDX",
+          "item": "https://greastro.com/blog/first-post"
+        }
+      ]
+    }
+  ]
+}

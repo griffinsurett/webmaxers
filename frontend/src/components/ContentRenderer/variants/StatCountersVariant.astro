@@ -1,0 +1,31 @@
+---
+// src/components/ContentRenderer/variants/StatCountersVariant.astro
+/**
+ * Stat Counters Variant — bare headline numbers in a wrapping row, no cards
+ * and no section heading. Used inside the About section's pinned frame.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import StatCounter from "@/components/LoopComponents/StatCounter.astro";
+
+interface Props extends BaseVariantProps {
+  /** Count-up duration in ms, passed to each counter. */
+  counterDuration?: number;
+}
+
+const { items = [], id, className = "", counterDuration = 1800 } = Astro.props as Props;
+---
+
+<ul id={id} class:list={["flex flex-wrap items-end gap-[clamp(1.75rem,4vw,3.5rem)] list-none", className]}>
+  {items.map((item: any) => (
+    <li>
+      <StatCounter
+        value={item.value}
+        title={item.title}
+        prefix={item.prefix}
+        suffix={item.suffix}
+        decimals={item.decimals}
+        duration={counterDuration}
+      />
+    </li>
+  ))}
+</ul>

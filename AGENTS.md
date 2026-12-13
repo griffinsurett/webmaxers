@@ -27,7 +27,9 @@ Preserve Webmaxxers's content and design when inheriting template utilities.
   There is no published customer office; do not invent an address or hours.
 - Griffin Surett's JSON author is tagged `founder` and is the default blog author.
   Author pages are disabled. Author identity still participates in schema.
-- `BaseLayout` owns the document; `SiteLayout` supplies the branded header/footer.
+- `BaseLayout` owns the document, header and footer. A page or collection layout
+  swaps the footer via BaseLayout's `footer` slot or drops it with `footer={false}`
+  (`header={false}` likewise); the consent banner always stays in BaseLayout.
   Preserve article UI, carousel, 3D/media and promotions.
 - Schema utilities and components inherit Greastro. Per-site technical mappings
   live in `src/utils/schema/siteMap.ts`; UI stays in its existing components.

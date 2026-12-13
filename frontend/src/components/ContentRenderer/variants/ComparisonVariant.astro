@@ -1,0 +1,77 @@
+---
+// src/components/ContentRenderer/variants/ComparisonVariant.astro
+/**
+ * Comparison Variant — a centered header, then a two-column "before /
+ * after" table of items (`{ before, after }`, rendered by ComparisonRow) and an
+ * optional centered call to action with the client circles, the same row as
+ * the homepage hero (CtaWithClients).
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ComparisonRow from "@/components/LoopComponents/ComparisonRow.astro";
+import CtaWithClients from "@/components/CtaWithClients.astro";
+
+/** A static row: what the visitor has today, and what changes. */
+type ComparisonItem = { before: string; after: string };
+
+interface Props extends Omit<BaseVariantProps, "items"> {
+  items?: ComparisonItem[];
+  beforeLabel?: string;
+  afterLabel?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  /** Where the client circles beside the CTA link. */
+  clientsLink?: string;
+}
+
+const {
+  items = [],
+  title,
+  description,
+  className = "",
+  id,
+  beforeLabel = "Today",
+  afterLabel = "After",
+  ctaText,
+  ctaLink,
+  clientsLink,
+} = Astro.props as Props;
+
+const gradientId = `${id ?? "comparison"}-check-gradient`;
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <svg aria-hidden="true" width="0" height="0" focusable="false" class="absolute pointer-events-none w-0 h-0 overflow-hidden">
+    <defs>
+      <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="currentColor" class="text-primary-100" />
+        <stop offset="55%" stop-color="currentColor" class="text-primary" />
+        <stop offset="100%" stop-color="currentColor" class="text-primary-800" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="container mx-auto px-6 max-w-6xl">
+    <SectionHeading title={title} description={description} />
+
+    <div class="hidden md:grid grid-cols-2 gap-x-10 pb-4 border-b border-heading/10 text-sm text-text/60" aria-hidden="true">
+      <span>{beforeLabel}</span>
+      <span>{afterLabel}</span>
+    </div>
+    <ul class="m-0 p-0">
+      {items.map((item) => (
+        <ComparisonRow
+          before={item.before}
+          after={item.after}
+          gradientId={gradientId}
+          beforeLabel={beforeLabel}
+          afterLabel={afterLabel}
+        />
+      ))}
+    </ul>
+
+    {ctaText && ctaLink && (
+      <CtaWithClients id={id ?? "comparison"} class="mt-14" ctaText={ctaText} ctaLink={ctaLink} clientsLink={clientsLink} />
+    )}
+  </div>
+</section>

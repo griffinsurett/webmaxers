@@ -1,7 +1,7 @@
 ---
 title: "FAQs"
-description: "Questions about timelines, content, SEO campaigns, support, and what it is like to build and grow a website with us."
-heading: "Common Questions Before We Build"
+description: "Questions about our websites, visibility on Google and in AI answers, AI agents, pricing and ongoing support."
+heading: "Common Questions Before We Start"
 hasPage: true
 itemsHasPage: false
 addToMenu:
@@ -11,15 +11,12 @@ addToMenu:
   - menu: "footer-menu"
     order: 5
 ---
+
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import { query, sortByOrder } from "@/utils/query";
 
 <ContentRenderer
   query={query("faq").orderBy(sortByOrder())}
   variant="AccordionVariant"
-  title={frontmatter.title}
-  heading={frontmatter.heading}
-  description={frontmatter.description}
   allowMultiple={false}
-  showButtonSection={false}
 />

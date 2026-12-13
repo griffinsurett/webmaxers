@@ -1,0 +1,74 @@
+---
+// src/components/ContentRenderer/variants/CaseStudyVariant.astro
+/**
+ * Case Study Variant — a centered header, then the items as a carousel
+ * (CardCarousel) of image-led CaseStudyCards: three across on desktop, two on
+ * tablets, one and a peek on phones.
+ *
+ * Projects show their site screenshot and link to the live site; any other
+ * collection (the blog) shows its featured image and links to its own page.
+ * `cardLabel` is an optional small label on each card (e.g. "Case study"),
+ * `ctaText` the collection link.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import CaseStudyCard from "@/components/LoopComponents/CaseStudyCard.astro";
+import CardCarousel from "@/components/LoopTemplates/CardCarousel";
+import Button from "@/components/Button/Button";
+import { shouldShowCollectionCTA } from "../utils/helpers";
+
+interface Props extends BaseVariantProps {
+  cardLabel?: string;
+  ctaText?: string;
+}
+
+const {
+  items = [],
+  title,
+  description,
+  className = "",
+  id,
+  collectionUrl,
+  cardLabel,
+  ctaText = "See all projects",
+} = Astro.props as Props;
+
+/** Image fields come as an image or `{ src, alt }`; `alt` fills a missing alt. */
+const toImage = (value: any, alt: string) => {
+  if (!value) return undefined;
+  const image = value.src && typeof value.src === "object" ? value : { src: value };
+  return { ...image, alt: image.alt ?? alt };
+};
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6 max-w-6xl">
+    <SectionHeading title={title} description={description} />
+
+    <CardCarousel client:visible label={title ?? "Case studies"}>
+      <ul class="m-0 p-0 flex gap-8">
+        {items.map((item: any) => (
+          <CaseStudyCard
+            name={item.client ?? item.title}
+            label={cardLabel}
+            description={item.description}
+            image={item.fullSiteImage
+              ? toImage(item.fullSiteImage, `${item.client ?? item.title} website`)
+              : toImage(item.featuredImage, "")}
+            imageTop={Boolean(item.fullSiteImage)}
+            url={item.link?.url ?? item.url}
+            external={Boolean(item.link?.url)}
+          />
+        ))}
+      </ul>
+    </CardCarousel>
+
+    {shouldShowCollectionCTA(collectionUrl, items.length) && (
+      <div class="mt-12 text-center">
+        <Button href={collectionUrl} variant="primary" size="lg" rightIcon="lu:arrow-up-right">
+          {ctaText}
+        </Button>
+      </div>
+    )}
+  </div>
+</section>

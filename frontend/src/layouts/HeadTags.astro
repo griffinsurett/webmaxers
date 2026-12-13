@@ -1,0 +1,22 @@
+---
+// src/layouts/HeadTags.astro
+/**
+ * Head Tags Component
+ * 
+ * Placeholder for additional head-level tags and scripts.
+ * Can include:
+ * - Analytics scripts (Google Analytics, Plausible, etc.)
+ * - Font preloads
+ * - External script tags
+ * - Additional meta tags
+ * 
+ * Separated into its own component for easier maintenance
+ * and conditional loading of third-party scripts.
+ */
+import IntHeadScripts from "@/integrations/IntHeadScripts.astro";
+---
+<IntHeadScripts />
+<!-- TikTok Sans (Latin subset) is the hero's LCP text: fetch it first. -->
+<link rel="preload" href="/fonts/TikTok_Sans/TikTokSans-Latin.woff2" as="font" type="font/woff2" crossorigin />
+<!-- Additional head tags can be added here as needed -->
+<!-- Example: Google Analytics, Plausible, font preloads, etc. -->

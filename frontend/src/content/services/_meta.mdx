@@ -1,12 +1,165 @@
 ---
 title: "Services"
+heading: "Everything you need to win more customers online."
 description: "Websites, search and AI visibility, and AI agents for small businesses."
-# No /services index page. Each service lives at its own root URL (/websites,
-# /visibility, /ai), /services/<slug> redirects there automatically, and
-# /services itself redirects to the homepage.
-hasPage: false
-indexRedirect: "/"
+# /services explains the services as one system; each service lives at its
+# own root URL (/websites, /visibility, /ai) and /services/<slug> redirects
+# there. The body below declares the whole page (SectionsIndexLayout).
+# In the main menu, "Services" is a dropdown holding every service.
+hasPage: true
+indexLayout: "../../layouts/collections/SectionsIndexLayout.astro"
+addToMenu:
+  - menu: "main-menu"
+    order: 2
+itemsAddToMenu:
+  - menu: "main-menu"
 itemsHasPage: true
 itemsRootPath: true
 itemsLayout: "../../layouts/collections/ServiceLayout.astro"
 ---
+
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, byTag } from "@/utils/query";
+import { contactCtaData } from "@/content/siteData";
+
+{/* The page, section by section: the story of the gaps between separate
+    vendors (the homepage's scroll story, this page's own words) → what each
+    service includes → the technical side in plain terms
+    and the tools behind it → clients → how a project runs → questions. */}
+
+<FrontPageHero
+  title="Everything you need to win more customers online."
+  description="Websites, search and AI visibility, and AI agents for small businesses, built by one team to work as one system."
+  primaryCTA={{ text: "Get a free growth review", link: contactCtaData.link }}
+  checklist={[
+    "Start with one service or all three",
+    "One team, start to finish",
+    "Measured in calls, not clicks",
+  ]}
+  scrollTarget="#services-story"
+  testimonialsLink="#services-testimonials"
+/>
+
+{/* As on the homepage, the story ends on its CTA and lifts off to reveal
+    what each service includes. */}
+<CurtainReveal class="relative z-10">
+  <div slot="top">
+    <ContentRenderer
+      items={[
+        { title: "A website from one company. SEO from another. An AI tool you set up yourself." },
+        { title: "Each one does its part, but nothing connects them." },
+        { title: "So people find you and can't tell what to do next, and calls after hours go to voicemail." },
+        { title: "The customers you're missing are lost in the gaps between them." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="services-story"
+      revealTitle="So we built one system."
+      revealLead="Websites, visibility and AI, built by one team to work together."
+      revealText="Visibility brings the right people to you, your website turns them into calls, and AI answers and books them while you're on the job."
+      revealClosing="Stop stitching vendors together."
+      revealClosingStrong="Start with one team."
+      ctaText="Get a free growth review"
+      ctaLink={contactCtaData.link}
+      secondaryCtaText="See the services"
+      secondaryCtaLink="#services-included"
+      stats={query("stats").orderBy(sortByOrder())}
+    />
+  </div>
+
+  <div slot="bottom" class="hero-field">
+    <ContentRenderer
+      query={query("services").orderBy(sortByOrder())}
+      variant="ChecklistCardsVariant"
+      id="services-included"
+      title="What's included."
+      description="Start with whatever is costing you the most work right now and add the rest when it makes sense. Because one team builds everything, each piece is set up to work with the others."
+    />
+  </div>
+</CurtainReveal>
+
+<ContentRenderer
+  items={[
+    {
+      title: "Fast on every phone",
+      description: "Pages built mobile-first to load quickly, because most of your customers find you on a phone.",
+      icon: "lu:gauge",
+    },
+    {
+      title: "Readable by Google and AI",
+      description: "Clean page structure, schema markup and answer-first content, so search engines and AI tools understand what you do and where.",
+      icon: "lu:code",
+    },
+    {
+      title: "Secure and backed up",
+      description: "SSL, software updates, backups and access controls built in from the start, then kept current after launch.",
+      icon: "lu:shield-check",
+    },
+    {
+      title: "Connected to your tools",
+      description: "Forms, scheduling tools, CRMs and newsletters connected, so every inquiry lands where it should without extra manual work.",
+      icon: "lu:plug",
+    },
+    {
+      title: "AI you stay in control of",
+      description: "Callers are told it's AI, you decide what it says and how data is handled, and anything complex goes to a real person.",
+      icon: "lu:sliders-horizontal",
+    },
+    {
+      title: "Measured in calls",
+      description: "Google rankings, map pack position, AI citations, traffic from AI tools and calls, tracked so you can see what the work brings in.",
+      icon: "lu:chart-line",
+    },
+  ]}
+  variant="IconCardsVariant"
+  id="under-the-hood"
+  title="Under the hood."
+  description="The technical side, in plain terms: what goes into the work so it stays fast, findable and secure."
+  columns={3}
+/>
+
+<ContentRenderer
+  query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(12)}
+  variant="IconCardsVariant"
+  columns={4}
+  id="technologies"
+  title="The tools behind it."
+  description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+/>
+
+<TestimonialsSection id="services-testimonials" />
+
+<ContentRenderer
+  items={[
+    {
+      title: "Free review",
+      description: "We look at your website, how you show up on Google and in AI answers, and how calls and inquiries are handled today.",
+    },
+    {
+      title: "Plan and quote",
+      description: "A clear plan, agreed milestones and a written quote for the work you choose, before anything starts.",
+    },
+    {
+      title: "Design and build",
+      description: "We design, write and build it, with milestone payments so you always know where things stand.",
+    },
+    {
+      title: "Launch and care",
+      description: "We launch, then keep everything updated, monitored, backed up and fast.",
+    },
+  ]}
+  variant="StepCardsVariant"
+  id="how-we-work"
+  title="How we work."
+  description="From the first call to launch and beyond, with one team the whole way."
+/>
+
+<ContentRenderer
+  query={byTag("faq", "services").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="services-faq"
+  heading="Questions about our services."
+  description="What's in each service, how they connect and what happens after launch."
+/>

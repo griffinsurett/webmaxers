@@ -1,385 +1,71 @@
 ---
 // src/components/ContentRenderer/variants/CardVariant.astro
 /**
- * Card Variant styled after our legacy WebsiteTypesSection
- * Retains ContentRenderer metadata + CTA behavior while reusing FeatureCard styling.
+ * Card Variant — a centred header, then the items as FeatureCards (accent
+ * hover) in 1–4 columns inside the site container, plus an optional
+ * "Explore all" link to the collection.
  */
 
 import type { BaseVariantProps } from "../ContentRenderer.types";
-import type { FeatureCardData, FeatureCardProps } from "@/components/LoopComponents/FeatureCard";
-import CardRenderer from "@/components/LoopTemplates/CardRenderer";
-import ContentBridge from "../ContentBridge/ContentBridge.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
-import Section from "@/components/Section.astro";
+import FeatureCard from "@/components/LoopComponents/FeatureCard.astro";
 import Button from "@/components/Button/Button";
 import { shouldShowCollectionCTA } from "../utils/helpers";
-import { toArray } from "@/utils/array";
 
 interface Props extends BaseVariantProps {
-  /** Column count: 1-4 or "auto" (responsive max 3 based on item count) */
-  columns?: 1 | 2 | 3 | 4 | "auto";
-  sectionLayout?: "default" | "split" | "auto";
-  ctaHref?: string;
-  ctaText?: string;
-  card?: CardPropOverrides;
-  /** Class for the inner wrapper. Defaults to `inner-section`; pass "" to opt
-   *  out when the caller already supplies its own section padding. */
-  contentClassName?: string;
-  /** Extra classes appended to the card grid, after the header margin. */
-  gridClassName?: string;
-  ctaInlineOnDesktop?: boolean;
-  /** Show MDX body content in cards instead of just description */
-  showBody?: boolean;
+  columns?: 1 | 2 | 3 | 4;
 }
-
-type CardPropOverrides = Partial<Omit<FeatureCardProps, "data">> & {
-  listItem?: FeatureCardProps["listItemProps"];
-};
 
 const {
   items = [],
   title,
-  heading,
   description,
-  className = "outer-section",
-  columns = "auto",
-  sectionLayout = "auto",
+  className = "",
+  columns = 3,
   collectionUrl,
   collectionTitle,
   id,
-  showButtonSection = true,
-  ctaHref,
-  ctaText,
-  card,
-  contentClassName = "inner-section",
-  gridClassName = "",
-  ctaInlineOnDesktop = false,
-  showBody = false,
-  showHeadingSection = true,
 } = Astro.props as Props;
 
-// The cards hydrate, so every item field is serialised into the page. A
-// card only reads the raw MDX source (`body` / `content`) as a fallback when
-// there is no description (FeatureCard's DESCRIPTION_KEYS), so drop it
-// whenever a description exists and the body isn't being rendered —
-// otherwise a whole page's MDX source ships to the browser with each card.
-const safeItems = (toArray(items) as FeatureCardData[]).map((item) => {
-  if (showBody || !item || typeof item !== "object") return item;
-  const record = item as Record<string, any>;
-  if (!record.description) return item;
-  const { body: _body, content: _content, ...rest } = record;
-  return rest as FeatureCardData;
-});
-// Heading block shows only when there's content AND it isn't explicitly disabled.
-// Pass showHeadingSection={false} to hide the whole title/heading/description
-// block even when those props are set (e.g. the homepage capabilities grid).
-const showHeader =
-  showHeadingSection !== false && Boolean(title || heading || description);
-const shouldAutoSplit =
-  showHeader &&
-  sectionLayout === "auto" &&
-  [2, 4, 8].includes(safeItems.length);
-const resolvedSectionLayout =
-  sectionLayout === "auto"
-    ? shouldAutoSplit
-      ? "split"
-      : "default"
-    : sectionLayout;
-const isSplitLayout = resolvedSectionLayout === "split";
+const viewAllText = `Explore All ${collectionTitle || ""}`.trim();
 
-// Calculate effective columns:
-// - regular auto layout = min(3, itemCount)
-// - split auto layout = 2 columns for balanced 2/4/8 card sets
-const maxColumns =
-  columns === "auto"
-    ? isSplitLayout
-      ? 2
-      : 3
-    : columns;
-const effectiveColumns = Math.min(maxColumns, safeItems.length || 1) as 1 | 2 | 3 | 4;
-
-const normalizeCardProps = (
-  overrides?: CardPropOverrides,
-): Partial<FeatureCardProps> | undefined => {
-  if (!overrides) return undefined;
-  const { listItem, listItemProps, ...rest } = overrides as CardPropOverrides & {
-    listItemProps?: FeatureCardProps["listItemProps"];
-  };
-  const mergedListItemProps = {
-    ...(listItemProps ?? {}),
-    ...(listItem ?? {}),
-  };
-  return {
-    ...rest,
-    ...(Object.keys(mergedListItemProps).length > 0
-      ? { listItemProps: mergedListItemProps }
-      : {}),
-  };
+const columnClasses = {
+  1: "grid-cols-1",
+  2: "grid-cols-1 md:grid-cols-2",
+  3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+  4: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
 };
-
-// When the section header is hidden, no <h2> is rendered above the cards, so
-// the card titles must step up from h3 to h2 — otherwise the document outline
-// skips a level (h1 → h3), failing "headings increase by one". When a header
-// IS shown, that heading is the h2 and cards stay h3. A caller can still force
-// a level via card.listItem.titleTag; we only supply the default.
-const withHeadingLevel = (
-  overrides?: Partial<FeatureCardProps>,
-): Partial<FeatureCardProps> | undefined => {
-  if (showHeader) return overrides;
-  const existing = overrides?.listItemProps ?? {};
-  if (existing.titleTag) return overrides;
-  return {
-    ...overrides,
-    listItemProps: { ...existing, titleTag: "h2", titleClassName: "h3 mb-3 relative z-10" },
-  };
-};
-
-const featureCardPropOverrides = withHeadingLevel(normalizeCardProps(card));
-const splitFeatureCardPropOverrides: Partial<FeatureCardProps> | undefined = isSplitLayout
-  ? {
-      ...featureCardPropOverrides,
-      className: [featureCardPropOverrides?.className, "h-full"].filter(Boolean).join(" "),
-      innerClassName: [
-        featureCardPropOverrides?.innerClassName,
-        "h-full min-h-[25rem] lg:min-h-[27rem]",
-      ]
-        .filter(Boolean)
-        .join(" "),
-      stretchToFill: true,
-    }
-  : featureCardPropOverrides;
-
-const resolveCardClassName = (item: FeatureCardData): string => {
-  if (!item || typeof item !== "object") return "";
-  const record = item as Record<string, any>;
-  const classes = [record.class, record.className].filter(
-    (value): value is string =>
-      typeof value === "string" && value.trim().length > 0,
-  );
-  return classes.join(" ");
-};
-
-const resolveRingDuration = (item: FeatureCardData): number => {
-  if (!item || typeof item !== "object") return 800;
-  const record = item as Record<string, any>;
-  return typeof record?.ringDuration === "number" ? record.ringDuration : 800;
-};
-
-const gridMarginClass = [showHeader ? "mt-12" : "", gridClassName]
-  .filter(Boolean)
-  .join(" ");
-const showCTA =
-  showButtonSection &&
-  shouldShowCollectionCTA(collectionUrl, safeItems.length) &&
-  (ctaText || title || collectionTitle) &&
-  (ctaHref || collectionUrl);
-const showSidebar = showHeader || showCTA;
-const sectionOverflowClass = isSplitLayout ? "" : "overflow-hidden";
-
 ---
 
-<Section id={id} class={`relative ${sectionOverflowClass} ${className}`.trim()}>
-  <div class={contentClassName}>
-    {isSplitLayout ? (
-      showSidebar ? (
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 xl:gap-16">
-          <div class="flex flex-col gap-6 sticky-section lg:self-start">
-            {showHeader && (
-              <SectionHeading
-                title={title}
-                heading={heading}
-                description={description}
-                className="text-section text-left"
-                descriptionClassName="large-text text-left"
-              />
-            )}
+<section id={id} class={`py-16 ${className}`}>
+  <div class="container mx-auto px-6 max-w-6xl">
+    <SectionHeading title={title} description={description} />
 
-            {showCTA && (
-              <div class="flex items-start">
-                <Button
-                  client:visible
-                  href={ctaHref ?? collectionUrl}
-                  rightIcon="lu:arrow-right"
-                  variant="secondary"
-                >
-                  {ctaText ?? `View All ${(title ?? collectionTitle ?? "").trim()}`}
-                </Button>
-              </div>
-            )}
-          </div>
-
-          <div>
-            {showBody ? (
-              <ContentBridge items={safeItems} bridgeId={id}>
-                <Fragment slot="default">
-                  <CardRenderer
-                    client:visible
-                    items={safeItems.map((item, index) => ({
-                      ...item,
-                      contentSlotId: `${id}-slot-${index}`,
-                    }))}
-                    columns={effectiveColumns}
-                    showBody={showBody}
-                    getCardClassName={resolveCardClassName}
-                    getRingDuration={resolveRingDuration}
-                    featureCardProps={splitFeatureCardPropOverrides}
-                    animation={{
-                      once: false,
-                      threshold: 0.15,
-                      rootMargin: "-10% 0px -10% 0px",
-                    }}
-                  />
-                </Fragment>
-              </ContentBridge>
-            ) : (
-              <CardRenderer
-                client:visible
-                items={safeItems}
-                columns={effectiveColumns}
-                showBody={false}
-                getCardClassName={resolveCardClassName}
-                getRingDuration={resolveRingDuration}
-                featureCardProps={splitFeatureCardPropOverrides}
-                animation={{
-                  once: false,
-                  threshold: 0.15,
-                  rootMargin: "-10% 0px -10% 0px",
-                }}
-              />
-            )}
-          </div>
-        </div>
-      ) : showBody ? (
-        <ContentBridge items={safeItems} bridgeId={id}>
-          <Fragment slot="default">
-            <CardRenderer
-              client:visible
-              items={safeItems.map((item, index) => ({
-                ...item,
-                contentSlotId: `${id}-slot-${index}`,
-              }))}
-              columns={effectiveColumns}
-              showBody={showBody}
-              getCardClassName={resolveCardClassName}
-              getRingDuration={resolveRingDuration}
-              featureCardProps={splitFeatureCardPropOverrides}
-              animation={{
-                once: false,
-                threshold: 0.15,
-                rootMargin: "-10% 0px -10% 0px",
-              }}
-            />
-          </Fragment>
-        </ContentBridge>
-      ) : (
-        <CardRenderer
-          client:visible
-          items={safeItems}
-          columns={effectiveColumns}
-          showBody={false}
-          getCardClassName={resolveCardClassName}
-          getRingDuration={resolveRingDuration}
-          featureCardProps={featureCardPropOverrides}
-          animation={{
-            once: false,
-            threshold: 0.15,
-            rootMargin: "-10% 0px -10% 0px",
-          }}
-        />
+    {
+      items.length > 0 && (
+        <ul class={`grid ${columnClasses[columns]} gap-8 list-none`}>
+          {items.map((item) => (
+            <li>
+              <FeatureCard {...item} />
+            </li>
+          ))}
+        </ul>
       )
-    ) : (
-      <>
-        {showHeader && (
-          <div
-            class={
-              ctaInlineOnDesktop && showCTA
-                ? "flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between"
-                : ""
-            }
+    }
+
+    {
+      shouldShowCollectionCTA(collectionUrl, items.length) && (
+        <div class="mt-12 text-center">
+          <Button
+            href={collectionUrl}
+            rightIcon="lu:chevron-right"
+            variant="secondary"
+            size="lg"
           >
-            <div class={ctaInlineOnDesktop && showCTA ? "lg:flex-1" : "heading-padding"}>
-              <SectionHeading
-                title={title}
-                heading={heading}
-                description={description}
-                className={
-                  ctaInlineOnDesktop && showCTA ? "text-section lg:text-left" : undefined
-                }
-                descriptionClassName={
-                  ctaInlineOnDesktop && showCTA ? "large-text lg:text-left" : undefined
-                }
-              />
-            </div>
-
-            {ctaInlineOnDesktop && showCTA && (
-              <div class="hidden lg:flex items-center">
-                <Button
-                  client:visible
-                  href={ctaHref ?? collectionUrl}
-                  rightIcon="lu:arrow-right"
-                  variant="secondary"
-                >
-                  {ctaText ?? `View All ${(title ?? collectionTitle ?? "").trim()}`}
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {showBody ? (
-          <ContentBridge items={safeItems} bridgeId={id}>
-            <Fragment slot="default">
-              <CardRenderer
-                client:visible
-                items={safeItems.map((item, index) => ({
-                  ...item,
-                  contentSlotId: `${id}-slot-${index}`,
-                }))}
-                columns={effectiveColumns}
-                showBody={showBody}
-                className={gridMarginClass}
-                getCardClassName={resolveCardClassName}
-                getRingDuration={resolveRingDuration}
-                featureCardProps={featureCardPropOverrides}
-                animation={{
-                  once: false,
-                  threshold: 0.15,
-                  rootMargin: "-10% 0px -10% 0px",
-                }}
-              />
-            </Fragment>
-          </ContentBridge>
-        ) : (
-          <CardRenderer
-            client:visible
-            items={safeItems}
-            columns={effectiveColumns}
-            showBody={false}
-            className={gridMarginClass}
-            getCardClassName={resolveCardClassName}
-            getRingDuration={resolveRingDuration}
-            featureCardProps={splitFeatureCardPropOverrides}
-            animation={{
-              once: false,
-              threshold: 0.15,
-              rootMargin: "-10% 0px -10% 0px",
-            }}
-          />
-        )}
-
-        {showCTA && (
-          <div class={`buttons-section-center ${ctaInlineOnDesktop ? "lg:hidden" : ""}`.trim()}>
-            <Button
-              client:visible
-              href={ctaHref ?? collectionUrl}
-              rightIcon="lu:arrow-right"
-              variant="secondary"
-            >
-              {ctaText ?? `View All ${(title ?? collectionTitle ?? "").trim()}`}
-            </Button>
-          </div>
-        )}
-      </>
-    )}
+            {viewAllText}
+          </Button>
+        </div>
+      )
+    }
   </div>
-</Section>
+</section>

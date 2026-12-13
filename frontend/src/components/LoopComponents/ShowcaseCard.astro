@@ -1,0 +1,83 @@
+---
+// src/components/LoopComponents/ShowcaseCard.astro
+/**
+ * Showcase Card — a card on the shared .accent-card panel (global.css): a
+ * computer screen (no browser frame) playing the item's showcase
+ * (ServiceShowcase), then the linked title and description, and the up-right
+ * button arrow in a far-right column. The whole card is the link; hovering or
+ * focusing it lights the panel and slides in the arrow (always shown on touch
+ * screens, which have no hover).
+ *
+ * `layout`: "horizontal" puts the screen in the left half, flush with the
+ * card's edge (md+); "vertical" puts it on top. On phones both stack.
+ * ShowcaseCardsVariant chooses the layout per item.
+ */
+import ComputerScreen from "@/components/ComputerScreen.astro";
+import ServiceShowcase, { type ShowcaseKind } from "@/components/ServiceShowcase.astro";
+import Icon from "@/components/Icon";
+
+export interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  url?: string;
+  showcase?: ShowcaseKind;
+  layout?: "horizontal" | "vertical";
+  class?: string;
+}
+
+const { id, title, description, url, showcase, layout = "horizontal", class: className = "" } = Astro.props;
+const horizontal = layout === "horizontal";
+---
+
+<li class:list={["list-none", className]}>
+  <article class:list={[
+    "accent-card relative grid h-full overflow-hidden rounded-2xl",
+    horizontal ? "md:grid-cols-[minmax(0,50%)_1fr] md:items-center" : "grid-rows-[auto_1fr]",
+  ]}>
+    {showcase && (
+      <ComputerScreen class:list={["border-heading/10", horizontal ? "max-md:border-b md:border-r md:self-stretch" : "border-b"]}>
+        <ServiceShowcase kind={showcase} id={id} />
+      </ComputerScreen>
+    )}
+    <div class:list={["grid grid-cols-[1fr_auto] items-center gap-6 p-7", horizontal ? "md:p-10" : "lg:p-9"]}>
+      <div>
+        <h3 class:list={["m-0 font-light tracking-tight text-heading", horizontal ? "text-3xl md:text-4xl lg:text-5xl" : "text-3xl lg:text-4xl"]}>
+          {url ? (
+            <a href={url} class="no-underline text-inherit after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+              {title}
+            </a>
+          ) : title}
+        </h3>
+        {description && <p class="mt-4 mb-0 text-lg md:text-xl font-light leading-relaxed text-heading/85">{description}</p>}
+      </div>
+      {url && (
+        <span class="showcase-card__arrow accent-card__reveal" aria-hidden="true">
+          <Icon icon="lu:arrow-up-right" className="w-8 h-8 md:w-11 md:h-11 [stroke-width:1.5]" />
+        </span>
+      )}
+    </div>
+  </article>
+</li>
+
+<style>
+  /* The button arrow (up-right) slides in diagonally with the card's hover. */
+  .showcase-card__arrow {
+    transform: translate(-0.35rem, 0.35rem);
+  }
+  :global(.accent-card:hover) .showcase-card__arrow,
+  :global(.accent-card:focus-within) .showcase-card__arrow {
+    transform: none;
+  }
+  @media (hover: none) {
+    .showcase-card__arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-card__arrow {
+      transition: none;
+    }
+  }
+</style>

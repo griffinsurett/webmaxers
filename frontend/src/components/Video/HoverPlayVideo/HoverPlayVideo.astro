@@ -108,7 +108,7 @@ const normalizePoster = (input: PosterInput): PosterInput => {
 let resolvedPoster: PosterInput = normalizePoster(poster) ?? normalizePoster(fallbackPoster);
 if (!resolvedPoster && primarySrc) {
   const generated = await generateVideoPoster(primarySrc, {
-    generateThumbAt: generateThumbAt ?? timecodeSeconds,
+    timecodeSeconds: generateThumbAt ?? timecodeSeconds,
     width: posterWidth,
   });
   resolvedPoster = generated;

@@ -6,8 +6,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseFrontmatter } from './frontmatter';
-import { getCollectionDirs } from './shared';
+import { parseFrontmatter } from './frontmatter.ts';
+import { getCollectionDirs } from './shared.ts';
 
 export interface ScannedItem {
   slug: string;
@@ -37,30 +37,39 @@ export function scanCollections(contentDir: string = DEFAULT_CONTENT_DIR): Scann
     const files = fs.readdirSync(collectionDir);
     const contentFiles = files.filter(
       (file) =>
-        (file.endsWith('.mdx') || file.endsWith('.md') || file.endsWith('.json')) &&
+        (file.endsWith('.mdx') || file.endsWith('.md')) &&
         !file.startsWith('_')
     );
 
-    const items: ScannedItem[] = [];
-    for (const file of contentFiles) {
+    const items: ScannedItem[] = contentFiles.map((file) => {
       const filePath = path.join(collectionDir, file);
-      if (file.endsWith('.json')) {
-        try {
-          const raw = fs.readFileSync(filePath, 'utf-8');
-          const json = JSON.parse(raw);
-          const rawItems = Array.isArray(json) ? json : [json];
-          rawItems.forEach((item: any, idx: number) => {
-            const slug = item.id || `${file.replace(/\.json$/, '')}-${idx}`;
-            const { id, ...data } = item;
-            items.push({ slug, data, filePath });
-          });
-        } catch (e) {
-          console.error(`[Content Scanner] Failed to parse JSON file ${filePath}:`, e);
+      const data = parseFrontmatter(filePath);
+      const slug = file.replace(/\.(mdx|md)$/, '');
+      return { slug, data, filePath };
+    });
+
+    // FileLoad collections use <collection>.json. Match Astro's array IDs
+    // and object-map keys; never silently drop malformed redirect content.
+    if (items.length === 0) {
+      const jsonFiles = files.filter(file => file.endsWith('.json') && !file.startsWith('_'));
+      const jsonName = jsonFiles.includes(`${collectionName}.json`)
+        ? `${collectionName}.json`
+        : jsonFiles.length === 1 ? jsonFiles[0] : undefined;
+      if (!jsonName && jsonFiles.length > 1) {
+        throw new Error(`Ambiguous JSON collection ${collectionDir}: declare one collection payload`);
+      }
+      const filePath = path.join(collectionDir, jsonName ?? `${collectionName}.json`);
+      if (fs.existsSync(filePath)) {
+        const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+        const entries = Array.isArray(parsed)
+          ? parsed.map((data) => [data.id, data] as const)
+          : Object.entries(parsed);
+        for (const [id, data] of entries) {
+          if (id === undefined || id === null || id === '') {
+            throw new Error(`Missing JSON entry id in ${filePath}`);
+          }
+          items.push({ slug: String(id), data: data as Record<string, any>, filePath });
         }
-      } else {
-        const data = parseFrontmatter(filePath);
-        const slug = file.replace(/\.(mdx|md)$/, '');
-        items.push({ slug, data, filePath });
       }
     }
 

@@ -1,3 +1,11 @@
+// src/components/LoopTemplates/FaqAccordion.tsx
+/**
+ * FAQ accordion — the editorial question list from the previous Webmaxxers
+ * site: large question rows between hairline rules, a thin plus that turns
+ * into a minus when open. Answers are server-rendered MDX that ContentBridge
+ * hides on the page; a row clones its answer in the first time it opens.
+ * One open row at a time unless `allowMultiple`.
+ */
 import { useEffect, useRef, useState } from "react";
 import { animationProps } from "@/integrations/scroll-animations";
 
@@ -55,7 +63,7 @@ export default function FaqAccordion({
   }, [expandedItems, items]);
 
   return (
-    <div className={`border-t border-border ${className}`.trim()}>
+    <div className={`border-t border-heading/10 ${className}`.trim()}>
       {items.map((item, index) => {
         const itemId = item.id || `item-${index}`;
         const isExpanded = expandedItems.has(itemId);
@@ -63,7 +71,7 @@ export default function FaqAccordion({
         return (
           <div
             key={itemId}
-            className="border-b border-border"
+            className="border-b border-heading/10"
             {...animationProps("fade-in-up", { once: false })}
           >
             <button

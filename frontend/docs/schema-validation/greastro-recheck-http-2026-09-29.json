@@ -1,0 +1,170 @@
+[
+  {
+    "route": "/404",
+    "expected": 404,
+    "status": "404",
+    "passed": true
+  },
+  {
+    "route": "/about-us",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/blog/first-post",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/blog",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/contact-us",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/cookie-policy",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/faq",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/links",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/privacy-policy",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/projects/ecommerce-platform",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/projects",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/services/digital-marketing",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/services",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/terms-of-service",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/testimonials",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/web-development",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/robots.txt",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/llms.txt",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/llms-full.txt",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/sitemap.xml",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/sitemap-index.xml",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/sitemap-0.xml",
+    "expected": 200,
+    "status": "200",
+    "passed": true
+  },
+  {
+    "route": "/authors/jane-doe",
+    "expected": 404,
+    "status": "404",
+    "passed": true
+  },
+  {
+    "route": "/schema-lifecycle-test",
+    "expected": 404,
+    "status": "404",
+    "passed": true
+  },
+  {
+    "route": "/schema-reliability-test",
+    "expected": 404,
+    "status": "404",
+    "passed": true
+  },
+  {
+    "route": "/projects/schema-reference-fixture",
+    "expected": 404,
+    "status": "404",
+    "passed": true
+  },
+  {
+    "route": "/projects/schema-child-fixture",
+    "expected": 404,
+    "status": "404",
+    "passed": true
+  }
+]

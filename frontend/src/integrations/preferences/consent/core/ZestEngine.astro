@@ -44,7 +44,7 @@ const configJson = JSON.stringify(config);
       runtimeConfig.geo.endpoint = new URL(runtimeConfig.geo.endpoint, window.location.origin).href;
     }
     var initSnapshot = Zest.init(runtimeConfig);
-    window.__webmaxxersZestInitSnapshot = initSnapshot;
+    window.__greastroZestInitSnapshot = initSnapshot;
     if (initSnapshot && initSnapshot.geoPending) {
       document.addEventListener('zest:geo', function () {
         initSnapshot.geoPending = false;

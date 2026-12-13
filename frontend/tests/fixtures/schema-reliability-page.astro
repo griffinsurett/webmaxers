@@ -1,0 +1,158 @@
+---
+import assert from 'node:assert/strict';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Schema from '@/components/Schema/Schema.astro';
+import ContentRenderer from '@/components/ContentRenderer/ContentRenderer.astro';
+import { query, related, getFirstParentId } from '@/utils/query';
+import { getCollectionMeta, prepareEntry, getTestimonialQuote } from '@/utils/collections';
+import { absoluteWebUrl, canonicalWebUrl } from '@/utils/links/linkBehavior';
+import { getPageCanonicalUrl, setPageCanonicalUrl, resolveAuthor, resolveAuthorEntry, resolveAuthorId, buildItemSEOProps } from '@/utils/seo';
+import { resolveSchema, resolveSubject } from '@/utils/schema/resolve';
+import { itemIdentity } from '@/utils/schema/itemIdentity';
+import { collectedSections } from '@/utils/schema/collector';
+import { entriesOf, buildPersonSchema } from '@/utils/schema/identity';
+import { shouldProcessCollectionData } from '@/utils/pages/pageRules';
+import { rootLevelFilter, collectionLevelFilter } from '@/utils/pages/pageGeneration/itemPageHelpers';
+import { transforms } from '@/utils/schema/transforms';
+import { getLayoutSchemaKind } from '@/layouts/collections/helpers/layoutUtils';
+import { siteData } from '@site/content/siteData';
+
+const canonical = canonicalWebUrl('/schema-preferred/', siteData.url) + '/';
+const seo = { canonicalUrl: canonical };
+const pathname = Astro.url.pathname;
+const locals = Astro.locals;
+setPageCanonicalUrl(locals, pathname, seo);
+assert.equal(getPageCanonicalUrl(locals, pathname), canonical);
+assert.equal(canonicalWebUrl('/a///', 'https://example.test/'), 'https://example.test/a');
+assert.equal(canonicalWebUrl('/', 'https://example.test/'), 'https://example.test/');
+assert.equal(absoluteWebUrl('//cdn.example.test/image.png', 'https://example.test/'), 'https://cdn.example.test/image.png');
+assert.equal(absoluteWebUrl('mailto:a@example.test', siteData.url), undefined);
+assert.equal(absoluteWebUrl('#contact', 'https://example.test/services/a'), 'https://example.test/services/a#contact');
+assert.equal(absoluteWebUrl('details', 'https://example.test/services/a'), 'https://example.test/services/details');
+assert.throws(() => setPageCanonicalUrl(locals, pathname, { canonicalUrl: 'https://example.test/conflict' }), /Conflicting canonical/);
+const earlyLocals = {};
+await resolveSchema({ kind: 'faq', items: [{ id: 'early', title: 'Early question', renderedAnswer: '<p>Early answer</p>' }], pathname, locals: earlyLocals });
+setPageCanonicalUrl(earlyLocals, pathname, seo);
+assert.equal(collectedSections(earlyLocals)[0]['@id'], `${canonical}#faq`);
+
+const meta = getCollectionMeta('services');
+const raw = (id: string, data: Record<string, any> = {}) => ({ id, collection: 'services', data: { title: id, ...data } }) as any;
+const root = await prepareEntry(raw('root-entry'), 'services', { ...meta, itemsRootPath: true });
+const nested = await prepareEntry(raw('nested-entry'), 'services', { ...meta, itemsRootPath: false });
+assert.equal(root.url, '/root-entry');
+assert.equal(nested.url, '/services/nested-entry');
+assert.equal(root.canonicalUrl, canonicalWebUrl(root.url!, siteData.url));
+const explicit = await prepareEntry(raw('custom-canonical', { seo: { canonicalUrl: 'https://example.test/authoritative/' } }), 'services', meta);
+assert.equal(explicit.canonicalUrl, 'https://example.test/authoritative/');
+// Koi exposed an index/item drift: an index canonical/title must not become
+// every child's identity. Both page SEO and prepared schema must agree.
+const indexMeta = { ...meta, seo: { canonicalUrl: 'https://example.test/index', metaTitle: 'Index title', ogImage: '/index.jpg', robots: 'noindex, follow', keywords: ['shared-policy'] } };
+const inherited = await prepareEntry(raw('inherited'), 'services', indexMeta);
+const inheritedSEO = await buildItemSEOProps(raw('inherited'), indexMeta);
+assert.equal(inherited.canonicalUrl, canonicalWebUrl('/inherited', siteData.url));
+assert.equal(inheritedSEO.seo?.canonicalUrl, undefined);
+assert.equal(inheritedSEO.seo?.metaTitle, undefined);
+assert.equal(inheritedSEO.seo?.ogImage, undefined);
+assert.equal(inheritedSEO.seo?.robots, 'noindex, follow');
+assert.deepEqual(inheritedSEO.seo?.keywords, ['shared-policy']);
+const overriddenSEO = await buildItemSEOProps(raw('overridden', { seo: { canonicalUrl: 'https://example.test/item/', metaTitle: 'Item title' } }), indexMeta);
+assert.equal(overriddenSEO.seo?.canonicalUrl, 'https://example.test/item/');
+assert.equal(overriddenSEO.seo?.metaTitle, 'Item title');
+const child = await prepareEntry(raw('child', { parent: 'parent' }), 'services', meta, new Map([['parent', raw('parent', { childHasPage: false })]]));
+assert.equal(child.pageUrl, undefined);
+const parent = raw('parent', { childHasPage: false });
+assert.equal(collectionLevelFilter(raw('child', { parent: 'parent' }), meta, parent), false);
+assert.equal(rootLevelFilter(raw('child', { parent: ['parent'], rootPath: true }), meta, parent), false);
+assert.equal(collectionLevelFilter(raw('child', { parent: 'parent', hasPage: true }), { ...meta, itemsRootPath: false }, parent), true);
+assert.equal(getFirstParentId([{ collection: 'services', id: 'parent.mdx' }]), 'parent');
+const noPagesMeta = { ...meta, itemsHasPage: false, itemsRootPath: false };
+const optInParent = raw('parent', { childHasPage: true });
+const optedInChild = raw('child', { parent: 'parent' });
+assert.equal(shouldProcessCollectionData([optInParent, optedInChild], noPagesMeta), true);
+assert.equal(shouldProcessCollectionData([raw('parent', { childHasPage: true, draft: true }), optedInChild], noPagesMeta), false);
+assert.equal(shouldProcessCollectionData([optedInChild], { ...noPagesMeta, itemsChildHasPage: true }), true);
+assert.equal(shouldProcessCollectionData([raw('empty-parent', { parent: [] })], { ...noPagesMeta, itemsChildHasPage: true }), false);
+assert.equal(collectionLevelFilter(optedInChild, noPagesMeta, optInParent), true);
+const optInPrepared = await prepareEntry(optedInChild, 'services', noPagesMeta, new Map([['parent', optInParent]]));
+assert.equal(optInPrepared.pageUrl, '/services/child');
+
+// Display names and Person nodes share the same published-author lookup.
+assert.equal(resolveAuthorId([{ collection: 'authors', id: 'jane-doe.json' }]), 'jane-doe');
+assert.equal(resolveAuthorId({ collection: 'services', id: 'jane-doe' }), undefined);
+assert.equal(await resolveAuthor('jane-doe'), (await buildPersonSchema('jane-doe.json'))?.name);
+assert.equal((await resolveAuthorEntry({ id: 'jane-doe' }))?.id, 'jane-doe');
+assert.equal(await buildPersonSchema('missing-fixture-author'), null);
+
+// Schema receives the same prepared body as the testimonial card, including
+// an intentionally empty quote (which must not leak a hidden description).
+const reviewLocals = {};
+const rawReview = { collection: 'testimonials', id: 'body-fixture', body: 'Displayed body', data: { title: 'Reviewer', content: 'Shadow body', description: 'Fallback body' } };
+const preparedReview = await prepareEntry(rawReview as any, 'testimonials', getCollectionMeta('testimonials'));
+await resolveSchema({ kind: 'reviews', items: [rawReview, { id: 'empty-quote', title: 'Reviewer', content: '', description: 'Hidden fallback' }, { id: 'draft-quote', title: 'Reviewer', description: 'Draft quote', draft: true }], pathname, locals: reviewLocals });
+const reviewNodes = collectedSections(reviewLocals);
+assert.equal(reviewNodes[0].review.length, 1);
+assert.equal(reviewNodes[0].review[0].reviewBody, getTestimonialQuote(preparedReview));
+assert.equal(reviewNodes[0].review[0].reviewBody, 'Displayed body');
+
+// Two page-less entries may link to the same checkout without sharing identity.
+const cardMeta = { ...meta, itemsHasPage: false, itemsLinkBehavior: { mode: 'field', link: 'checkout' } } as any;
+const cards = await Promise.all(['card-a', 'card-b'].map((id) => prepareEntry(raw(id, { checkout: 'https://example.test/checkout' }), 'services', cardMeta)));
+assert.equal(cards[0].url, cards[1].url);
+assert.equal(cards[0].pageUrl, undefined);
+assert.equal(cards[0].canonicalUrl, undefined);
+const nodes = await Promise.all(cards.map((entry) => resolveSchema({ kind: 'service', entry, pathname, locals })));
+assert.notEqual(nodes[0]?.['@id'], nodes[1]?.['@id']);
+assert.equal(nodes[0]?.['@id'], itemIdentity('service', cards[0], 'https://example.test/another-page').id);
+const disabledLink = await prepareEntry(raw('no-link', { url: '/stale', linkBehavior: { mode: 'none' } }), 'services', { ...meta, itemsHasPage: false });
+assert.equal(disabledLink.url, undefined);
+assert.equal(disabledLink.canonicalUrl, undefined);
+const mapContact = await prepareEntry(raw('map-link', { url: 'https://example.test/map' }), 'services', { ...meta, itemsHasPage: false, itemsLinkBehavior: { mode: 'prefixed', linkPrefix: 'linkPrefix', link: 'url', valueFormatter: 'none' } });
+assert.equal(mapContact.url, 'https://example.test/map');
+assert.equal(mapContact.canonicalUrl, undefined);
+
+const subject = await resolveSubject(Astro, { kind: 'service', entry: { id: 'subject', title: 'Canonical subject' }, seo });
+assert.equal(subject?.['@id'], `${canonical}#service`);
+assert.equal(subject?.url, canonical);
+const context = { pathname, locals: {} };
+await assert.rejects(() => resolveSchema({ ...context, kind: 'product', entry: { id: 'bad', title: 'Bad override', schema: { offers: { '@type': 'Offer', price: '-10', priceCurrency: 'USD' } } } }), /nonnegative numeric price/);
+await assert.rejects(() => resolveSchema({ ...context, kind: 'faq', items: [], extra: { mainEntity: [] } }), /cannot be overridden/);
+await assert.rejects(() => resolveSchema({ ...context, kind: 'faq', items: [], map: { answer: { from: 'description' } } }), /cannot be overridden/);
+await assert.rejects(() => resolveSchema({ ...context, kind: 'service', entry: { id: 'changed', title: 'Changed', schema: { '@id': 'https://example.test/other' } } }), /cannot be overridden/);
+await assert.rejects(() => resolveSchema({ ...context, kind: 'reviews', map: { rating: { value: 5 } }, items: [] }), /only be read from content/);
+await assert.rejects(() => resolveSchema({ ...context, kind: 'service', entry: { title: 'Anonymous item' } }), /needs an entry ID/);
+assert.deepEqual(await entriesOf('missing-optional-fixture'), []);
+
+// Reference identity comes from selected layout + existing preparation, not a collection-name table.
+assert.equal(getLayoutSchemaKind('@/layouts/collections/ServiceLayout.astro'), 'service');
+const service = await query('services').first();
+assert.ok(service);
+const scopedFaqs = await related('faq', 'service', service.id).all();
+assert.deepEqual((await related('faq', 'service', `${service.id}.mdx`).all()).map((entry) => entry.id), scopedFaqs.map((entry) => entry.id));
+const emittedService = await resolveSchema({ kind: 'service', entry: service, pathname, locals });
+const target = await transforms.reviewTarget([{ collection: 'services', id: service.id }], { data: {}, url: canonical, locals }) as any;
+assert.equal(target['@id'], emittedService?.['@id']);
+assert.equal(target['@type'], 'Service');
+await assert.rejects(async () => transforms.reviewTarget([{ collection: 'services', id: 'nonexistent-fixture' }], { data: {}, url: canonical, locals }), /missing\/unpublished/);
+const customEntry = await query('projects').where((entry) => entry.id === 'schema-reference-fixture').first();
+assert.ok(customEntry);
+const customNode = await resolveSchema({ kind: 'service', entry: customEntry, pathname, locals });
+const customTarget = await transforms.reviewTarget([{ collection: 'projects', id: customEntry.id }], { data: {}, url: canonical, locals }) as any;
+assert.equal(customTarget['@type'], 'Service');
+assert.equal(customTarget['@id'], customNode?.['@id']);
+assert.equal(customTarget.url, undefined);
+const childEntry = await query('projects').where((entry) => entry.id === 'schema-child-fixture').first();
+assert.ok(childEntry);
+const preparedChild = await prepareEntry(childEntry, 'projects', getCollectionMeta('projects'));
+assert.equal(preparedChild.pageUrl, undefined);
+assert.equal(preparedChild.canonicalUrl, undefined);
+console.log('Schema reliability assertions passed: URL and page inheritance, author lookup, prepared sections, visible quotes, item identity, canonical overrides, protected output, references.');
+---
+<BaseLayout title="Schema reliability fixture" seo={seo} noindex>
+  <h1>Canonical subject</h1>
+  <Schema node={subject} />
+  {nodes.map((node) => <><p>{node?.name}</p><Schema node={node} /></>)}
+  <Schema node={emittedService} />
+  <p>Reference fixture offering</p>
+  <Schema node={customNode} />
+  <ContentRenderer query={query('faq')} variant="AccordionVariant" />
+</BaseLayout>

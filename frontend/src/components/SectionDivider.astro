@@ -1,0 +1,54 @@
+---
+// src/components/SectionDivider.astro
+/**
+ * Section Divider — the site's section eyebrow: the white Webmaxxers mark
+ * between two thin brand-blue rules that fade out toward the edges.
+ * SectionHeading renders it, centered, above every section header.
+ *
+ * Variant 2 (`variant="label"`): just the `label` text, small and uppercase
+ * in the light-to-brand blue gradient, with no mark or rule. Used as a
+ * side-column eyebrow (testimonials).
+ */
+import { Image } from "astro:assets";
+import mark from "@/assets/GWS-animated.png";
+
+interface Props {
+  /** "mark" (default): the mark between rules. "label": variant 2, text only. */
+  variant?: "mark" | "label";
+  /** The eyebrow text for variant 2. */
+  label?: string;
+  class?: string;
+}
+
+const { variant = "mark", label, class: className = "" } = Astro.props as Props;
+---
+
+{variant === "label" ? (
+  <p class:list={["self-start text-xs lg:text-sm font-light leading-tight uppercase tracking-[0.2em] emphasized-text", className]}>{label}</p>
+) : (
+<div
+  class:list={[
+    "section-divider flex items-center justify-center gap-4 w-full max-w-3xl mx-auto",
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <span class="section-divider__rule section-divider__rule--in" />
+  <Image src={mark} alt="" width={64} widths={[32, 64]} sizes="32px" class="w-7 h-7 md:w-8 md:h-8 object-contain shrink-0" />
+  <span class="section-divider__rule section-divider__rule--out" />
+</div>
+)}
+
+<style>
+  .section-divider__rule {
+    flex: 1 1 0%;
+    height: 1px;
+  }
+  /* Rules are solid blue beside the mark and fade to nothing at their far end. */
+  .section-divider__rule--in {
+    background: linear-gradient(90deg, transparent, var(--color-accent));
+  }
+  .section-divider__rule--out {
+    background: linear-gradient(90deg, var(--color-accent), transparent);
+  }
+</style>

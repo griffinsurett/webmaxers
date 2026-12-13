@@ -5,7 +5,7 @@
  * Initial consent prompt that appears for first-time visitors.
  * Loads eagerly on first user interaction via client:firstInteraction.
  *
- * After consent is given, enables scripts via scriptManager.
+ * Zest owns consent state and releases scripts after consent is granted.
  */
 
 import { useState, useEffect, useTransition, lazy, Suspense, useCallback } from "react";
@@ -27,8 +27,8 @@ export default function CookieConsentBanner() {
   const showBanner =
     decided === false && geoPending === false && !dismissed;
 
-  const openSettings = useCallback(() => setShowModal(true), []);
-  useCookieSettingsRequests(openSettings);
+  const handleOpenSettings = useCallback(() => setShowModal(true), []);
+  useCookieSettingsRequests(handleOpenSettings);
 
   const handleAcceptAll = () => {
     acceptAll();
@@ -52,43 +52,22 @@ export default function CookieConsentBanner() {
 
   return (
     <>
-      {/* modal={false}: this is a non-blocking notice, not a dialog. As a modal
-          the Modal marks header/main/footer `inert`, which leaves the page
-          scrollable but makes nothing on it clickable until the banner is
-          answered. */}
-      {showBanner && <Modal
+      <Modal
         isOpen={showBanner}
         onClose={() => setDismissed(true)}
         closeButton={false}
-        position="bottom-full"
-        className="consent-banner"
+        position="bottom-left"
+        className="max-w-xl w-full bg-transparent border-0 p-0 shadow-none outline-none focus:outline-none focus-visible:outline-none"
         overlayClass="bg-transparent pointer-events-none"
         allowScroll={true}
-        modal={false}
         ssr={false}
         ariaLabel="Cookie consent banner"
       >
-        <div
-          id="cookie-consent-banner"
-          className="outer-card-transition group text-left"
-        >
-          <div className="outer-card-style card-bg-2 rounded-none border-x-0 border-b-0 px-0 py-6">
-            <div
-              className="inner-card-style inner-card-transition inner-card-color"
-              aria-hidden="true"
-            />
-            {/* Full-bleed bar, container-width content: the copy and the actions
-                sit on one row from `lg` up, stacking below that so the buttons
-                stay full-width and thumb-reachable on phones. */}
-            <div className="relative z-10 section-container mx-auto flex w-full max-w-[1600px] flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-              {/* items-center so the cookie sits level with the text block
-                  rather than pinned to its first line. */}
-              <div className="flex items-center gap-3">
-                <span
-                  className="text-2xl leading-none shrink-0"
-                  role="img"
-                  aria-label="Cookie"
-                >
+        <div id="cookie-consent-banner" className="group text-left transition-all duration-300">
+          <div className="rounded-3xl border border-text/10 bg-surface p-6 shadow-md backdrop-blur-sm">
+            <div className="flex flex-col gap-6">
+              <div className="flex items-start gap-3">
+                <span className="text-2xl" role="img" aria-label="Cookie">
                   🍪
                 </span>
                 <p className="text-sm text-text leading-relaxed">
@@ -96,7 +75,7 @@ export default function CookieConsentBanner() {
                   marketing purposes.{" "}
                   <Button
                     variant="link"
-                    onClick={openSettings}
+                    onClick={handleOpenSettings}
                     type="button"
                     className="text-sm"
                   >
@@ -105,15 +84,12 @@ export default function CookieConsentBanner() {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 lg:shrink-0">
-                {/* Stacked on phones it stretches like the hero's mobile CTA; in
-                    the row it sits level with Accept All. No arrow: it's an
-                    in-place action (secondary only defaults one on links). */}
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Button
                   variant="secondary"
                   onClick={handleRejectAll}
                   type="button"
-                  className="w-full! max-w-none! self-stretch! sm:w-fit! sm:self-center! lg:whitespace-nowrap"
+                  className="text-center"
                   size="md"
                   disabled={isPending}
                 >
@@ -122,9 +98,7 @@ export default function CookieConsentBanner() {
                 <Button
                   variant="primary"
                   onClick={handleAcceptAll}
-                  fullWidth={true}
-                  className="flex-1 text-xs lg:w-auto lg:flex-none lg:whitespace-nowrap"
-                  animated={false}
+                  className="flex-1"
                   type="button"
                   size="md"
                   disabled={isPending}
@@ -135,7 +109,7 @@ export default function CookieConsentBanner() {
             </div>
           </div>
         </div>
-      </Modal>}
+      </Modal>
 
       {showModal && (
         <Suspense fallback={null}>

@@ -1,267 +1,93 @@
 ---
-// PortfolioScreenVariant.astro
-// Same structure as the old variant — ComputerScreen chrome + PortfolioScreenShowcase —
-// but each slide renders video natively (plays to end) or scrolls the full-site image
-// to the bottom before advancing. Includes the bottom-image-fade mask.
+// src/components/ContentRenderer/variants/PortfolioScreenVariant.astro
+/**
+ * Portfolio Screen Variant — projects shown one after another on a screen,
+ * the old site's portfolio carousel (PortfolioScreenShowcase). It fills its
+ * container, so the caller supplies the screen frame and size (the service
+ * cards' ComputerScreen). Video projects get a poster frame; image projects
+ * get a responsive full-site screenshot capped in height.
+ *
+ * The first project renders as a still for first paint, no JavaScript and
+ * reduced motion; the island takes over when it mounts.
+ */
 import { getImage } from "astro:assets";
 import type { BaseVariantProps } from "../ContentRenderer.types";
 import PortfolioScreenShowcase from "@/components/LoopTemplates/Portfolio/PortfolioScreenShowcase";
-import ComputerScreen from "@/components/LoopTemplates/ComputerScreen.astro";
-import { getImageAlt, resolveImageMetadata } from "@/utils/images";
-import { toArray } from "@/utils/array";
+import type { PortfolioMediaEntry } from "@/components/LoopComponents/Portfolio/types";
+import { resolveImageMetadata } from "@/utils/images";
 import { generateVideoPoster } from "@/utils/videoThumbnails";
 
-type Breakpoint = "sm" | "md" | "lg" | "xl" | "2xl";
-
-interface ResponsivityConfig {
-  show?: Breakpoint;
-  hide?: Breakpoint;
-}
-
-interface Props extends BaseVariantProps {
-  responsivity?: ResponsivityConfig;
-  optimizeForLCP?: boolean;
-  size?: "normal" | "large";
-}
-
-const {
-  items = [],
-  className = "",
-  id,
-  responsivity,
-  clientLoadPlaceholder = true,
-  optimizeForLCP = false,
-  size = "large",
-} = Astro.props as Props;
-
-const breakpointMap: Record<Breakpoint, string> = {
-  sm: "(min-width: 640px)",
-  md: "(min-width: 768px)",
-  lg: "(min-width: 1024px)",
-  xl: "(min-width: 1280px)",
-  "2xl": "(min-width: 1536px)",
-};
-const breakpointMaxMap: Record<Breakpoint, string> = {
-  sm: "(max-width: 639px)",
-  md: "(max-width: 767px)",
-  lg: "(max-width: 1023px)",
-  xl: "(max-width: 1279px)",
-  "2xl": "(max-width: 1535px)",
-};
-
-let mediaQuery: string | undefined;
-if (responsivity?.show) {
-  mediaQuery = breakpointMap[responsivity.show];
-} else if (responsivity?.hide) {
-  mediaQuery = breakpointMaxMap[responsivity.hide];
-}
-
-const safeItems = toArray(items);
-if (!safeItems.length) return;
+const { items = [], className = "", id } = Astro.props as BaseVariantProps;
+if (!items.length) return;
 
 const IMAGE_WIDTHS = [480, 640, 850, 1024];
-const SIZES =
-  "(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) min(calc(100vw - 48px), 850px), 850px";
+const SIZES = "(max-width: 768px) 100vw, 420px";
 const MAX_RENDER_HEIGHT = 2500;
-type OptimizedFormat = "avif" | "webp";
-const FALLBACK_FORMAT: OptimizedFormat = "webp";
-const IMAGE_FORMATS: { format: OptimizedFormat; quality: number }[] = [
-  { format: "avif", quality: 60 },
-  { format: "webp", quality: 75 },
+const FORMATS = [
+  { format: "avif" as const, quality: 60 },
+  { format: "webp" as const, quality: 75 },
 ];
 
-const processedItems = await Promise.all(
-  safeItems.map(async (item, index) => {
-    const featuredVideo =
-      typeof item.featuredVideo === "string" && item.featuredVideo.length > 0
-        ? item.featuredVideo
-        : undefined;
-    const primaryImage = item.fullSiteImage ?? item.bannerImage;
-    const altText = featuredVideo
-      ? item.title ?? "Project preview"
-      : primaryImage
-        ? getImageAlt(primaryImage, item.title ?? "Project preview")
-        : (item.title ?? "Project preview");
-
-    // Video item — generate a poster for the SSR placeholder only
-    if (featuredVideo) {
-      const poster = await generateVideoPoster(featuredVideo, {
-        generateThumbAt: 0.75,
-        width: 1280,
-      });
-      const isFirst = index === 0;
-      const lcpFirst = optimizeForLCP && isFirst;
-      return {
-        data: { ...item, alt: altText },
-        mediaEntry: {
-          src: poster.src,
-          width: poster.width,
-          height: poster.height,
-          alt: altText,
-          loading: (lcpFirst ? "eager" : "lazy") as const,
-          decoding: (lcpFirst ? "sync" : "async") as const,
-          fetchPriority: (lcpFirst ? "high" : "auto") as const,
-        },
-      };
+const media: (PortfolioMediaEntry | undefined)[] = await Promise.all(
+  items.map(async (item: any) => {
+    if (item.featuredVideo) {
+      const poster = await generateVideoPoster(item.featuredVideo, { width: 1280 });
+      return { src: poster.src, width: poster.width, height: poster.height };
     }
 
-    // Image item — full responsive srcset
-    const metadata = resolveImageMetadata(primaryImage);
-    if (!metadata) return { data: item, mediaEntry: undefined };
+    const metadata = resolveImageMetadata(item.fullSiteImage ?? item.bannerImage);
+    if (!metadata) return undefined;
 
-    const optimizedByFormat = await Promise.all(
-      IMAGE_FORMATS.map(async ({ format, quality }) => {
+    const byFormat = await Promise.all(
+      FORMATS.map(async ({ format, quality }) => {
         const images = await Promise.all(
           IMAGE_WIDTHS.map((width) => {
-            const aspectRatio = metadata.height / metadata.width;
-            const naturalHeight = Math.round(aspectRatio * width);
-            const constrainedHeight = Math.min(naturalHeight, MAX_RENDER_HEIGHT);
-            const shouldConstrain = constrainedHeight < naturalHeight;
-            const resizeOptions = shouldConstrain
-              ? { height: constrainedHeight, fit: "cover" as const, position: "top" as const }
-              : {};
-            return getImage({ src: metadata, width, format, quality, ...resizeOptions });
+            const natural = Math.round((metadata.height / metadata.width) * width);
+            const capped = Math.min(natural, MAX_RENDER_HEIGHT);
+            const crop = capped < natural ? { height: capped, fit: "cover" as const, position: "top" as const } : {};
+            return getImage({ src: metadata, width, format, quality, ...crop });
           }),
         );
-        return { format, images };
+        return { format, srcSet: images.map((img, i) => `${img.src} ${IMAGE_WIDTHS[i]}w`).join(", "), images };
       }),
     );
 
-    const fallbackEntry =
-      optimizedByFormat.find((e) => e.format === FALLBACK_FORMAT) ??
-      optimizedByFormat[optimizedByFormat.length - 1];
-    if (!fallbackEntry?.images.length) return { data: item, mediaEntry: undefined };
-
-    const fallbackImages = fallbackEntry.images;
-    const fallbackSrcSet = fallbackImages
-      .map((img, i) => `${img.src} ${IMAGE_WIDTHS[i]}w`)
-      .join(", ");
-    const defaultImage = fallbackImages[fallbackImages.length - 1];
-    const defaultWidth = IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1];
-    const defaultHeight = Math.min(
-      Math.round((metadata.height / metadata.width) * defaultWidth),
-      MAX_RENDER_HEIGHT,
-    );
-
-    const pictureSources = optimizedByFormat
-      .filter((e) => e.format !== FALLBACK_FORMAT)
-      .map((e) => ({
-        type: `image/${e.format}`,
-        srcSet: e.images.map((img, i) => `${img.src} ${IMAGE_WIDTHS[i]}w`).join(", "),
-        sizes: SIZES,
-      }));
-
-    const isFirst = index === 0;
-    const lcpFirst = optimizeForLCP && isFirst;
-
+    const webp = byFormat[byFormat.length - 1];
+    const widest = IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1];
     return {
-      data: item,
-      mediaEntry: {
-        src: defaultImage.src,
-        srcSet: fallbackSrcSet,
-        sizes: SIZES,
-        width: defaultWidth,
-        height: defaultHeight,
-        alt: altText,
-        loading: (lcpFirst ? "eager" : "lazy") as const,
-        decoding: (lcpFirst ? "sync" : "async") as const,
-        fetchPriority: (lcpFirst ? "high" : "auto") as const,
-        sources: pictureSources,
-      },
+      src: webp.images[webp.images.length - 1].src,
+      srcSet: webp.srcSet,
+      sizes: SIZES,
+      width: widest,
+      height: Math.min(Math.round((metadata.height / metadata.width) * widest), MAX_RENDER_HEIGHT),
+      sources: byFormat.slice(0, -1).map((entry) => ({ type: `image/${entry.format}`, srcSet: entry.srcSet, sizes: SIZES })),
     };
   }),
 );
 
-const portfolioItems = processedItems.map((e) => e.data);
-const showcaseMedia = processedItems.map((e) => e.mediaEntry);
-
-const showcaseProps = {
-  items: portfolioItems,
-  mediaEntries: showcaseMedia,
-  className: "w-full mx-auto",
-  optimizeFirstImage: optimizeForLCP,
-};
-
-let visibilityClasses = "";
-if (responsivity?.show) {
-  visibilityClasses = `hidden ${responsivity.show}:block`;
-} else if (responsivity?.hide) {
-  visibilityClasses = `block ${responsivity.hide}:hidden`;
-}
-
-const firstMedia = showcaseMedia[0];
-const firstItem = portfolioItems[0];
-const shouldEagerLoad = optimizeForLCP || !clientLoadPlaceholder;
-
-const heightClasses =
-  size === "large"
-    ? "aspect-[23/15] max-h-[600px]"
-    : "aspect-[23/15] max-h-[450px]";
+const slides = items.map((item: any) => ({ id: item.id, title: item.title, featuredVideo: item.featuredVideo }));
+const first = media[0];
 ---
 
-<div
-  id={id}
-  class={`relative overflow-hidden z-10 ${className} ${visibilityClasses}`.trim()}
->
-  <div class={`relative w-full max-w-230 mx-auto ${heightClasses}`}>
-    <div class="relative h-full top-0 rounded-lg">
-      <ComputerScreen>
-        <div
-          class="relative h-full bottom-image-fade"
-          data-portfolio-container
-        >
-          {firstMedia && (
-            <figure
-              class="absolute inset-0 pointer-events-none overflow-hidden bg-black/40 z-0"
-              data-ssr-placeholder
-            >
-              <picture>
-                {firstMedia.sources?.map((source) => (
-                  <source
-                    type={source.type}
-                    srcset={source.srcSet}
-                    sizes={source.sizes || firstMedia.sizes}
-                  />
-                ))}
-                <img
-                  src={firstMedia.src}
-                  srcset={firstMedia.srcSet}
-                  sizes={firstMedia.sizes}
-                  alt={firstMedia.alt || firstItem?.title || "Project preview"}
-                  width={firstMedia.width}
-                  height={firstMedia.height}
-                  loading={shouldEagerLoad ? "eager" : "lazy"}
-                  decoding={shouldEagerLoad ? "sync" : "async"}
-                  fetchpriority={shouldEagerLoad ? "high" : "auto"}
-                  draggable={false}
-                  class="block h-auto min-h-full w-full select-none object-cover object-top"
-                />
-              </picture>
-            </figure>
-          )}
-
-          <div class="relative z-10 h-full">
-            {mediaQuery ? (
-              <PortfolioScreenShowcase
-                client:media={mediaQuery}
-                {...showcaseProps}
-              />
-            ) : (
-              <PortfolioScreenShowcase client:visible {...showcaseProps} />
-            )}
-          </div>
-        </div>
-      </ComputerScreen>
-    </div>
+<div id={id} class:list={["relative h-full w-full overflow-hidden bg-black", className]} data-portfolio-container>
+  {first && (
+    <picture data-ssr-placeholder>
+      {first.sources?.map((source) => <source type={source.type} srcset={source.srcSet} sizes={source.sizes} />)}
+      <img
+        src={first.src}
+        srcset={first.srcSet}
+        sizes={first.sizes}
+        alt={`${slides[0].title ?? "Project"} website preview`}
+        width={first.width}
+        height={first.height}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        class="absolute inset-0 h-full w-full select-none object-cover object-top"
+      />
+    </picture>
+  )}
+  <div class="absolute inset-0">
+    <PortfolioScreenShowcase client:visible items={slides} mediaEntries={media} />
   </div>
 </div>
-
-<style>
-  [data-ssr-placeholder] {
-    opacity: 1;
-    visibility: visible;
-    transition:
-      opacity 0.3s ease-out,
-      visibility 0.3s ease-out;
-  }
-</style>

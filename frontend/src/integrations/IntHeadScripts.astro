@@ -8,6 +8,7 @@
  *
  * Includes:
  * - Google Tag Manager (with Consent Mode v2)
+ * - OneSignal Web Push (consent-gated; active only when env IDs are set)
  * - Accessibility Script (applies saved preferences before render)
  * - Language Detection Script (detects browser language)
  *
@@ -20,6 +21,7 @@
 import ZestEngine from "@/integrations/preferences/consent/core/ZestEngine.astro";
 import { zestConfig } from "@/integrations/preferences/consent/core/consentConfig";
 import GoogleTagManager from "@/integrations/analytics/GoogleTagManager.astro";
+import OneSignalPush from "@/integrations/onesignal/OneSignalPush.astro";
 import AccessibilityScript from "@/integrations/preferences/accessibility/core/scripts/AccessibilityScript.astro";
 import LanguageDetectionScript from "@/integrations/preferences/language/core/scripts/LanguageDetectionScript.astro";
 ---
@@ -29,6 +31,7 @@ import LanguageDetectionScript from "@/integrations/preferences/language/core/sc
 
 <!-- Analytics: Google Tag Manager with Consent Mode v2 -->
 <GoogleTagManager />
+<OneSignalPush />
 
 <!-- Accessibility: Apply saved preferences before content renders (prevents FOUC) -->
 <AccessibilityScript />

@@ -1,0 +1,70 @@
+---
+// src/components/ServiceShowcase.astro
+/**
+ * Service Showcase — what plays on a service card's screen, chosen by the
+ * service's `showcase` field:
+ *   - "portfolio": our featured projects in the portfolio carousel
+ *   - "ai-search": a roofer recommended in a Google AI Overview, then in a
+ *     ChatGPT chat (search and AI visibility). It is a full 800×500 desktop
+ *     screen, scaled to fill the 16:10 screen edge to edge.
+ *   - "call-booking": the AI front desk answering a call, booking it onto the
+ *     calendar and texting the homeowner, then putting a caller through to
+ *     the owner (AI agents). Also a full 800×500 screen, edge to edge.
+ * Demos are scaled down (never up) to fit, so a phone's smaller screen shows
+ * the whole demo instead of cropping it.
+ */
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import AISearchVisibilityDemo from "@/components/AnimatedExamples/AISearchVisibilityDemo";
+import AIFrontDeskDemo from "@/components/AnimatedExamples/AIFrontDeskDemo";
+import { sortByOrder, byTag } from "@/utils/query";
+
+export type ShowcaseKind = "portfolio" | "ai-search" | "call-booking";
+
+interface Props {
+  kind: ShowcaseKind;
+  id: string;
+}
+
+const { kind, id } = Astro.props as Props;
+---
+
+{kind === "portfolio" ? (
+  <ContentRenderer
+    query={byTag("projects", "featured").orderBy(sortByOrder())}
+    variant="PortfolioScreenVariant"
+    id={`${id}-portfolio`}
+    showHeadingSection={false}
+    className="absolute inset-0"
+  />
+) : (
+  <div
+    class="hero-field absolute inset-0 flex items-center justify-center overflow-hidden"
+    data-showcase-fit="1"
+  >
+    <div class="shrink-0" data-showcase-fit-content>
+      {kind === "ai-search" && <AISearchVisibilityDemo client:visible />}
+      {kind === "call-booking" && <AIFrontDeskDemo client:visible />}
+    </div>
+  </div>
+)}
+
+<script>
+  // Scale each demo down to fit its screen; data-showcase-fit is the share of
+  // the screen it may fill (1 = edge to edge).
+  document.querySelectorAll<HTMLElement>("[data-showcase-fit]").forEach((box) => {
+    const content = box.querySelector<HTMLElement>("[data-showcase-fit-content]");
+    if (!content) return;
+    const MARGIN = Number(box.dataset.showcaseFit) || 1;
+    const fit = () => {
+      const scale = Math.min(
+        1,
+        (box.clientWidth * MARGIN) / content.offsetWidth,
+        (box.clientHeight * MARGIN) / content.offsetHeight,
+      );
+      content.style.transform = `scale(${scale})`;
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(box);
+    observer.observe(content);
+  });
+</script>

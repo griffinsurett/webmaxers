@@ -1,5 +1,21 @@
 [
   {
+    "id": "location",
+    "title": "Based in",
+    "value": "Freehold, New Jersey",
+    "icon": "lu:map-pin",
+    "tags": ["location"]
+  },
+  {
+    "id": "phone",
+    "title": "Call Us",
+    "value": "7329391309",
+    "icon": "lu:phone",
+    "tags": ["phone"],
+    "linkPrefix": "tel:",
+    "phoneCountryCode": "1"
+  },
+  {
     "id": "contact-page",
     "title": "Contact Us",
     "description": "/contact-us",

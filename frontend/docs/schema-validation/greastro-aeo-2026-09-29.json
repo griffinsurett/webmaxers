@@ -1,0 +1,128 @@
+{
+  "date": "2026-09-29",
+  "deployment": {
+    "uid": "dpl_59eZC7179eVGjywpyhcKEsLE3PUe",
+    "url": "greastro-ea2hhdahs-griffinjoshs-projects.vercel.app",
+    "readyState": "READY",
+    "sha": "8e49bff7c0a995ece6d3b281a876440238aa727f"
+  },
+  "unit_tests": 15,
+  "build": "pass",
+  "typecheck": {
+    "errors": 0,
+    "warnings": 0,
+    "hints": 56
+  },
+  "draft_and_dynamic_build_fixture": "pass",
+  "release_isolation": "pass; unrelated video work excluded",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/404.html",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/testimonials",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/about-us",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/cookie-policy",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/privacy-policy",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/projects/ecommerce-platform",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/blog/first-post",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/links",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/contact-us",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/terms-of-service",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/web-development",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/services/digital-marketing",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "exact-deployment/llms-full.txt",
+      "status": 200,
+      "pass": true
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "mode": "existing approved Codex automation header; protection unchanged"
+}

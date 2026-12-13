@@ -5,8 +5,8 @@
  *
  * Fades + lifts its slotted content away as soon as the page is scrolled, and
  * brings it back on the way up. This is the header's "recedes while you read"
- * behaviour — the logo wordmark and the header's Ask-AI trigger both use it, so
- * they animate out together as one lockup.
+ * behaviour — the logo wordmark and the header's inline menu both use it, so
+ * they animate out together.
  *
  * Mechanism (unchanged from the one TextLogoStatic has always used, just made
  * reusable and multi-instance):
@@ -57,9 +57,12 @@ const { class: className = "", enabled = true } = Astro.props;
         opacity: 1;
         transform: translateY(0);
       }
+      /* visibility flips halfway, so faded links (the header menu) can't
+         be clicked or tabbed to while invisible. */
       to {
         opacity: 0;
         transform: translateY(-1rem);
+        visibility: hidden;
       }
     }
   }
@@ -75,6 +78,11 @@ const { class: className = "", enabled = true } = Astro.props;
     [data-scroll-fade-css][data-scrolled="true"] {
       opacity: 0;
       transform: translateY(-1rem);
+      visibility: hidden;
+      transition:
+        opacity 300ms ease,
+        transform 300ms ease,
+        visibility 0s 300ms;
     }
   }
 
@@ -94,7 +102,7 @@ const { class: className = "", enabled = true } = Astro.props;
 
 <script is:inline>
   // Drives every [data-scroll-fade-css] on the page. Guarded so that multiple
-  // instances of this component (header logo + header Ask-AI button) don't each
+  // instances of this component (header logo + header menu) don't each
   // install their own listener — the first one to run wires up all of them, and
   // re-runs (view transitions) pick up any newly-added elements.
   (() => {
@@ -119,7 +127,7 @@ const { class: className = "", enabled = true } = Astro.props;
         // page, so a restored scroll position can't start it mid-fade.
         if (!armed && y <= 5) armed = true;
         // Arm every element each pass, not just on the transition to armed:
-        // wrappers around client:* islands (the header's Ask-AI pill) can enter
+        // wrappers around client:* islands (the header menu's islands) can enter
         // the DOM after that moment, and would otherwise never be activated —
         // they'd stay fully visible while the rest of the lockup faded.
         if (armed) {

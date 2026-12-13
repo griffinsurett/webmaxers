@@ -1,0 +1,225 @@
+{
+  "checked_on": "2026-09-29",
+  "method": "Public server-returned HTML; parsed application/ld+json and itemtype attributes. This is a page sample, not a whole-site or browser-hydrated markup audit. Schema choices are recommendations based on site facts plus Schema.org definitions, not an endorsement of peer implementations.",
+  "observations": [
+    {
+      "key": "greenpower",
+      "url": "https://greenpowerenergy.com/about-us/",
+      "final_url": "https://greenpowerenergy.com/about-us/",
+      "status": 200,
+      "jsonld_blocks": 1,
+      "microdata_types": [],
+      "parse_errors": [],
+      "observed_types": [
+        "BreadcrumbList",
+        "ContactPoint",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "OfferCatalog",
+        "PostalAddress",
+        "Service",
+        "State",
+        "WebSite"
+      ],
+      "named_identity_nodes": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://greenpowerenergy.com/#organization",
+          "name": "Green Power Energy",
+          "url": "https://greenpowerenergy.com/"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://greenpowerenergy.com/#website",
+          "name": "Green Power Energy",
+          "url": "https://greenpowerenergy.com"
+        }
+      ]
+    },
+    {
+      "key": "twobrothers",
+      "url": "https://tbcdemo.com/",
+      "error": "HTTP Error 500: Internal Server Error",
+      "observed_types": [],
+      "named_identity_nodes": []
+    },
+    {
+      "key": "splendor",
+      "url": "https://splendordesign.com/",
+      "error": "HTTP Error 403: Forbidden",
+      "observed_types": [],
+      "named_identity_nodes": []
+    },
+    {
+      "key": "bearbull",
+      "url": "https://bearbulltraders.com/education",
+      "final_url": "https://bearbulltraders.com/education",
+      "status": 200,
+      "jsonld_blocks": 0,
+      "microdata_types": [],
+      "parse_errors": [],
+      "observed_types": [],
+      "named_identity_nodes": []
+    },
+    {
+      "key": "hnwlaw",
+      "url": "https://hnwlaw.com/",
+      "final_url": "https://hnwlaw.com/",
+      "status": 200,
+      "jsonld_blocks": 1,
+      "microdata_types": [],
+      "parse_errors": [],
+      "observed_types": [
+        "BreadcrumbList",
+        "EntryPoint",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "PropertyValueSpecification",
+        "ReadAction",
+        "SearchAction",
+        "WebPage",
+        "WebSite"
+      ],
+      "named_identity_nodes": [
+        {
+          "@type": "WebSite",
+          "@id": "https://hnwlaw.com/#website",
+          "name": "Hanlon Niemann &amp; Wright Law Firm | New Jersey Attorneys",
+          "url": "https://hnwlaw.com/"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://hnwlaw.com/#organization",
+          "name": "Hanlon Niemann & Wright, P.C.",
+          "url": "https://hnwlaw.com/"
+        }
+      ]
+    },
+    {
+      "key": "pfister",
+      "url": "https://pfisterroofing.com/contact/",
+      "error": "HTTP Error 403: Forbidden",
+      "observed_types": [],
+      "named_identity_nodes": []
+    },
+    {
+      "key": "russ",
+      "url": "https://www.russworld.com/",
+      "final_url": "https://www.russworld.com/",
+      "status": 200,
+      "jsonld_blocks": 1,
+      "microdata_types": [],
+      "parse_errors": [],
+      "observed_types": [
+        "WebSite"
+      ],
+      "named_identity_nodes": [
+        {
+          "@type": "WebSite",
+          "name": "RUSS WORLD",
+          "url": "https://www.russworld.com"
+        }
+      ]
+    },
+    {
+      "key": "webfx",
+      "url": "https://www.webfx.com/locations/harrisburg-pa/web-design/",
+      "status": 200,
+      "final_url": "https://www.webfx.com/locations/harrisburg-pa/",
+      "jsonld_blocks": 12,
+      "microdata_types": [],
+      "parse_errors": [
+        "Invalid control character at: line 24 column 91 (char 812)"
+      ],
+      "observed_types": [
+        "AggregateRating",
+        "Brand",
+        "BreadcrumbList",
+        "EntryPoint",
+        "GeoCoordinates",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "OpeningHoursSpecification",
+        "Organization",
+        "PostalAddress",
+        "Product",
+        "PropertyValueSpecification",
+        "QuantitativeValue",
+        "ReadAction",
+        "SearchAction",
+        "VideoObject",
+        "WebPage",
+        "WebSite"
+      ],
+      "named_identity_nodes": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.webfx.com/#website",
+          "name": "WebFX",
+          "url": "https://www.webfx.com/"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.webfx.com/#organization",
+          "name": "WebFX",
+          "url": "https://www.webfx.com/"
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "",
+          "name": "WebFX",
+          "url": "https://www.webfx.com/locations/harrisburg-pa/"
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "",
+          "name": "WebFX",
+          "url": "https://www.webfx.com/locations/harrisburg-pa/"
+        }
+      ]
+    },
+    {
+      "key": "brothersrecycling",
+      "url": "https://brothersrecyclingllc.com/",
+      "status": 200,
+      "final_url": "https://brothersrecyclingllc.com/",
+      "jsonld_blocks": 4,
+      "microdata_types": [],
+      "parse_errors": [],
+      "observed_types": [
+        "Answer",
+        "City",
+        "FAQPage",
+        "GeneralContractor",
+        "LocalBusiness",
+        "OpeningHoursSpecification",
+        "Person",
+        "Question",
+        "WebSite"
+      ],
+      "named_identity_nodes": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://brothers-recyclingllc.com/#brothers",
+          "name": "Brothers Recycling LLC",
+          "url": "https://brothers-recyclingllc.com/dumpster-junk-removal"
+        },
+        {
+          "@type": "GeneralContractor",
+          "@id": "https://brothers-recyclingllc.com/#njg",
+          "name": "NJG Home Renovation LLC",
+          "url": "https://brothers-recyclingllc.com/construction-remodeling"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://brothers-recyclingllc.com/#website",
+          "name": "Brothers Recycling LLC & NJG Home Renovation LLC",
+          "url": "https://brothers-recyclingllc.com/"
+        }
+      ]
+    }
+  ]
+}

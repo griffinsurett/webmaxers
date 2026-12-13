@@ -116,7 +116,7 @@ function AskBar({
   // Shared pill shell — the "looks like an input" styling. Used verbatim by both
   // the real input (form) and the trigger (button) so they're visually identical.
   const shell = [
-    "flex w-full items-center gap-2 rounded-full border border-heading/15 bg-bg2",
+    "flex w-full items-center gap-2 rounded-full border border-heading/15 bg-surface",
     "shadow-sm transition-colors",
     big ? "px-5 py-3.5" : "px-4 py-2.5",
   ].join(" ");
@@ -322,7 +322,6 @@ export default function AskAi({
         isOpen={open}
         onClose={() => setOpen(false)}
         position="center"
-        animation="slide-up"
         ariaLabel="Ask AI"
         className={[
           // Mobile / small screens: full-bleed sheet — full width + height, no
@@ -330,7 +329,7 @@ export default function AskAi({
           "h-[100dvh] w-screen max-w-none overflow-y-auto rounded-none p-6",
           // sm+ : back to the centered, rounded card.
           "sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:w-[min(48rem,calc(100vw-2rem))] sm:rounded-3xl sm:p-10",
-          "bg-bg2 shadow-2xl",
+          "bg-surface shadow-2xl",
         ].join(" ")}
         // Overlay tint + stack ABOVE the site header so the sheet covers it. (GWS
         // Modal has no overlayZClass prop, so the z utility rides on overlayClass.)

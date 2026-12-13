@@ -3,16 +3,13 @@
 /**
  * "Play for a discount" — Saucer Defender, full screen.
  *
- * ── Why this uses BaseLayout and not SiteLayout ────────────────────────────
- * Deliberately OUTSIDE the site chrome. The game is a fixed-size playfield with
- * its own HUD in all four corners, and the site's furniture fought it: the
- * fixed header (z-[100000]) sat over the score and clock, and the AskAi bar
- * floated across the middle of the playfield. Neither is dismissible mid-run.
- *
- * So: BaseLayout directly (no Header, no Footer — those live in SiteLayout),
- * and `noChat` to drop the AskAi bar. The consent banner is intentionally NOT
- * suppressed: it is outside the noChat gate in BaseLayout because consent is a
- * legal requirement, and it self-hides once answered.
+ * ── Why there is no header, footer or chat ─────────────────────────────────
+ * The game is a fixed-size playfield with its own HUD in all four corners. The
+ * fixed site header would sit over the score and clock, and the Ask AI bar and
+ * promo popup would float over the playfield, so `header={false}`,
+ * `footer={false}` and `noChat` drop them. The consent banner still renders
+ * (BaseLayout always renders it): consent is a legal requirement, and it
+ * self-hides once answered.
  *
  * The game itself lives in `src/components/SpaceGame/` and is a vendored copy
  * of the standalone project at `applications/space-game`. Re-copy to update;
@@ -21,18 +18,17 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SpaceGameSurface from "@/components/SpaceGame/SpaceGameSurface";
 import "@/components/SpaceGame/rocket-loader.css";
-import { siteData } from "@/content/siteData";
 ---
 
 <BaseLayout
-  title={`Play for a Discount | ${siteData.title}`}
+  title="Play for a Discount"
   description="Beat Saucer Defender — score 10,000 points in 90 seconds — and claim a discount on your website project."
-  noChat={true}
-  showSkipLink={false}
+  header={false}
+  footer={false}
+  noChat
   bodyClass="antialiased space-game-page"
-  mainClass="h-dvh w-full"
-  mainAriaLabel="Saucer Defender game"
 >
+<main class="h-dvh w-full" aria-label="Saucer Defender game">
   {/*
     Force dark mode for this route.
 
@@ -241,4 +237,5 @@ import { siteData } from "@/content/siteData";
     the server at all.
   */}
   <SpaceGameSurface client:only="react" />
+</main>
 </BaseLayout>

@@ -3,13 +3,18 @@
 /**
  * Default Collection Index Layout
  *
- * Plain wrapper for collection index pages.
- * Custom page structure should live inside each collection's _meta.mdx body.
+ * The default layout for collection index pages (e.g., /blog, /services).
+ * 
+ * Behavior:
+ * - Always shows SecondaryHero with title and description
+ * - Uses featuredImage from _meta.mdx if provided, otherwise default
+ * - If MDX Content exists → Renders it
+ * - If no MDX Content → Renders default grid
  */
 import type { CollectionKey } from "astro:content";
-import CollectionIndexBackdrop from "./CollectionIndexBackdrop.astro";
-import SiteLayout from "@/layouts/SiteLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import SecondaryHero from "@/layouts/SecondaryHero.astro";
 import { query } from "@/utils/query";
 
 export interface Props {
@@ -24,23 +29,39 @@ export interface Props {
 const {
   Content,
   collectionName,
+  collectionMeta,
   seoProps,
   hasContent = false,
 } = Astro.props;
 
+const { title: pageTitle, description: pageDescription } = seoProps;
+
+// Use featuredImage from _meta.mdx if provided, otherwise undefined (will use default)
+const heroImage = collectionMeta.featuredImage;
 ---
 
-<SiteLayout {...seoProps}>
-  <CollectionIndexBackdrop>
-  {
-    hasContent && Content ? (
-      <Content />
-    ) : (
-      <ContentRenderer
-        query={query(collectionName)}
-        variant="CardVariant"
-      />
-    )
-  }
-  </CollectionIndexBackdrop>
-</SiteLayout>
+<BaseLayout {...seoProps}>
+  <main class="flex-1">
+    {/* Header - Always displayed */}
+    <SecondaryHero
+      title={pageTitle}
+      heading={collectionMeta.heading}
+      description={pageDescription}
+      image={heroImage}
+      minHeight="50vh"
+    />
+
+    {/* Content - Either custom MDX or default grid */}
+    <div class="container mx-auto px-4 pb-16">
+      {
+        hasContent && Content ? (
+          /* Custom MDX content from _meta.mdx body */
+          <Content />
+        ) : (
+          /* Default: Grid of collection items */
+          <ContentRenderer query={query(collectionName)} variant="GridVariant" />
+        )
+      }
+    </div>
+  </main>
+</BaseLayout>

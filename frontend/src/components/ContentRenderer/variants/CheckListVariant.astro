@@ -1,0 +1,66 @@
+---
+// src/components/ContentRenderer/variants/CheckListVariant.astro
+/**
+ * Check List Variant — items as a list of checked lines (CheckItem).
+ *
+ * `layout="row"` wraps the items across one centred line (the hero; on
+ * phones it becomes a left-aligned stack);
+ * `layout="stack"` (default) lists them vertically.
+ *
+ * The checkmarks' gradient can only be referenced by id, so it is defined once
+ * here per list and keyed to this renderer's unique id.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import CheckItem from "@/components/LoopComponents/CheckItem.astro";
+
+interface Props extends BaseVariantProps {
+  layout?: "stack" | "row";
+  /** Accessible name for the list. */
+  label?: string;
+  /** Classes for each item's text. */
+  textClass?: string;
+}
+
+const {
+  items = [],
+  className = "",
+  id,
+  layout = "stack",
+  label,
+  textClass,
+} = Astro.props as Props;
+
+const gradientId = `${id ?? "checklist"}-check-gradient`;
+---
+
+<svg
+  aria-hidden="true"
+  width="0"
+  height="0"
+  focusable="false"
+  class="absolute pointer-events-none w-0 h-0 overflow-hidden"
+>
+  <defs>
+    <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="currentColor" class="text-primary-100" />
+      <stop offset="55%" stop-color="currentColor" class="text-primary" />
+      <stop offset="100%" stop-color="currentColor" class="text-primary-800" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<ul
+  id={id}
+  aria-label={label}
+  class:list={[
+    "m-0 p-0",
+    layout === "row"
+      ? "flex flex-col items-start gap-y-3 sm:flex-row sm:flex-wrap sm:justify-center gap-x-8"
+      : "space-y-2 lg:space-y-3",
+    className,
+  ]}
+>
+  {items.map((item) => (
+    <CheckItem title={item.title} gradientId={gradientId} textClass={textClass} />
+  ))}
+</ul>

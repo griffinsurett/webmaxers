@@ -13,7 +13,7 @@ interface ZestApi {
 
 interface ZestWindow extends Window {
   Zest?: ZestApi;
-  __webmaxxersZestInitSnapshot?: { geoPending?: boolean };
+  __greastroZestInitSnapshot?: { geoPending?: boolean };
 }
 
 function getZest(): ZestApi | null {
@@ -23,9 +23,7 @@ function getZest(): ZestApi | null {
 
 function readGeoPending(): boolean {
   if (typeof window === "undefined") return true;
-  return (
-    (window as ZestWindow).__webmaxxersZestInitSnapshot?.geoPending === true
-  );
+  return (window as ZestWindow).__greastroZestInitSnapshot?.geoPending === true;
 }
 
 export function useZestConsent() {

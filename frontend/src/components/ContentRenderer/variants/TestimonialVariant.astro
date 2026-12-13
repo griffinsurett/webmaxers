@@ -1,0 +1,54 @@
+---
+// src/components/ContentRenderer/variants/TestimonialVariant.astro
+/**
+ * Testimonial Variant — a responsive grid of review cards, driven by the
+ * testimonials collection. Emits Review + AggregateRating for the reviews shown
+ * (via <Schema kind="reviews">), attached to each explicit reviewedItem or the business.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import TestimonialCard from "@/components/LoopComponents/TestimonialCard.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import Schema from "@/components/Schema/Schema.astro";
+import type { KindName } from "@/utils/schema/kinds";
+
+interface Props extends BaseVariantProps {
+  columns?: 1 | 2 | 3;
+  /** Structured data for what this shows (default "reviews"); false = none. */
+  schema?: KindName | false;
+}
+
+const {
+  items = [],
+  title,
+  description,
+  className = "",
+  columns = 3,
+  schema = "reviews",
+  id,
+} = Astro.props as Props;
+
+const safeItems = Array.isArray(items) ? items : [];
+
+const columnClasses = {
+  1: "grid-cols-1 max-w-2xl mx-auto",
+  2: "grid-cols-1 md:grid-cols-2",
+  3: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+};
+---
+{schema && <Schema kind={schema} items={safeItems} />}
+
+<section id={id} class={`py-16 ${className}`}>
+  <div class="container mx-auto px-4">
+    <SectionHeading title={title} description={description} />
+
+    {safeItems.length > 0 && (
+      <ul class={`grid gap-6 list-none ${columnClasses[columns]}`}>
+        {safeItems.map((item: any) => (
+          <li>
+            <TestimonialCard {...item} />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
