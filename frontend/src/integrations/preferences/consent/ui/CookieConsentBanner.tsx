@@ -84,12 +84,15 @@ export default function CookieConsentBanner() {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              {/* Reject All is the quieter text link (the site's secondary
+                  link style, no arrow); Accept All the white pill. Stacked on
+                  phones with the pill on top. */}
+              <div className="flex flex-col-reverse items-center gap-3 sm:flex-row sm:gap-6">
                 <Button
-                  variant="primary"
+                  variant="link"
                   onClick={handleRejectAll}
                   type="button"
-                  className="flex-1 text-center"
+                  className="!text-heading/80 hover:!text-heading hover:!no-underline"
                   size="md"
                   disabled={isPending}
                 >
@@ -98,7 +101,7 @@ export default function CookieConsentBanner() {
                 <Button
                   variant="primary"
                   onClick={handleAcceptAll}
-                  className="flex-1"
+                  className="w-full sm:w-auto sm:flex-1"
                   type="button"
                   size="md"
                   disabled={isPending}
