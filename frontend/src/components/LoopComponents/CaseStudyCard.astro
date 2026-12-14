@@ -6,9 +6,11 @@
  * small label ("Case study"), the name and a short description. The
  * whole card links to `url`; external links open in a new tab.
  * Used for projects (site screenshot, live site link) and blog posts
- * (featured image, the post page).
+ * (featured image, the post page). A project with only a video shows a still
+ * frame from it (the shared video poster) in place of the image.
  */
 import { Image } from "astro:assets";
+import { generateVideoPoster } from "@/utils/videoThumbnails";
 
 export interface Props {
   name: string;
@@ -17,11 +19,14 @@ export interface Props {
   image?: { src: ImageMetadata; alt?: string };
   /** Top-anchored crop, for full-page site screenshots. */
   imageTop?: boolean;
+  /** Public video path; its poster frame stands in when there is no image. */
+  video?: string;
   url?: string;
   external?: boolean;
 }
 
-const { name, label, description, image, imageTop = false, url, external = false } = Astro.props;
+const { name, label, description, image, imageTop = false, video, url, external = false } = Astro.props;
+const poster = !image?.src && video ? await generateVideoPoster(video, { width: 960 }) : undefined;
 ---
 
 <li class="case-study-card group relative list-none snap-start shrink-0 w-[85%] sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]">
@@ -34,6 +39,17 @@ const { name, label, description, image, imageTop = false, url, external = false
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
         class:list={["case-study-card__image absolute inset-0 h-full w-full object-cover", imageTop && "object-top"]}
         loading="lazy"
+      />
+    )}
+    {poster && (
+      <img
+        src={poster.src}
+        alt={`${name} website`}
+        width={poster.width}
+        height={poster.height}
+        class="case-study-card__image absolute inset-0 h-full w-full object-cover object-top"
+        loading="lazy"
+        decoding="async"
       />
     )}
   </div>

@@ -1,8 +1,8 @@
 ---
 title: "Law Firms"
-description: "Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team."
+description: "Make after-hours intake easier for your team, get found when people need help, and give them a professional site that makes contacting you straightforward."
 heading: "Bring in more of the right cases with less friction."
-order: 10
+order: 11
 icon: "fa6-solid:scale-balanced"
 # Served at /law-firms rather than /industries/law-firms.
 rootPath: true
@@ -10,59 +10,140 @@ rootPath: true
 tags: ["who-we-help"]
 schema:
   name: "Websites for Law Firms"
-  serviceType: "Websites, local visibility and AI agents"
+  serviceType: "AI agents, local visibility and websites"
+footerCta:
+  heading: "Ready for more of the right cases?"
+  lead: "Intake support, search visibility and a site, built for law firms."
+  text: "We'll look at how people find your firm when something happens, how easy it is to reach you, and what happens to inquiries that come in after hours."
+  closing: "Your firm approves every word."
+  closingStrong: "We handle the rest."
+  # Hidden with the client work below until there are real case studies:
+  # secondaryCta:
+  #   text: "See our law firm work"
+  #   link: "#work"
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
-import AboutSection from "@/layouts/sections/AboutSection.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
-import { contactCtaData } from "@/content/siteData";
+import { query, sortByOrder, sortByDate, byTag, related } from "@/utils/query";
+import { contactCtaData, quoteCtaData } from "@/content/siteData";
 
-{/* The page, section by section, in the same order as the homepage:
-    hero → About → projects → benefits → technologies →
-    blog → closing CTA. Every heading and description here is this page's own. */}
+{/* The page, section by section, in the homepage's order: hero → story →
+    testimonials → services → before/after → this industry's projects →
+    FAQs → next step → articles. Every heading and description is this
+    page's own, so no two pages repeat each other's copy. */}
 
 <FrontPageHero
   title="Bring in more of the right cases with less friction."
-  description="Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team."
+  description="Make after-hours intake easier for your team, get found when people need help, and give them a professional site that makes contacting you straightforward."
   primaryCTA={{ text: "Get a free growth review", link: contactCtaData.link }}
+  checklist={[
+    "Professional sites built around your practice areas",
+    "Found when people search or ask AI",
+    "After-hours intake that hands off to your team",
+    "One team, start to finish",
+  ]}
+  scrollTarget="#law-story"
+  testimonialsLink="#law-testimonials"
 />
 
-<AboutSection
-  statement="Potential clients often search or ask AI when something happens."
-  leftText="If they can't find you, or the path to contact you is unclear, they move on."
-  rightText="A stronger web presence helps the right people reach you, and opening the site to your team (plus optional AI intake) reduces the back-and-forth so staff can focus on the work that matters."
-  ctaText="See How It Helps"
-  ctaLink="#benefits"
-/>
+<CurtainReveal class="relative z-10">
+  <div slot="top">
+    <ContentRenderer
+      items={[
+        { title: "Something happens, and the first thing most people do is search or ask AI who can help." },
+        { title: "They look at a few firms and judge each one in seconds by its website." },
+        { title: "If the practice areas are unclear or the contact form is buried, they move on." },
+        { title: "And inquiries that come in after 5 p.m. often wait until the next morning." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="law-story"
+      revealTitle="So we built a system for law firms."
+      revealLead="Make reaching you easy, be found, and be clear."
+      revealText="Optional AI intake gathers the basics and hands them to your team without giving legal advice, your firm shows up when people search or ask AI, and your site explains your practice areas plainly."
+      revealClosing="Stop losing inquiries overnight."
+      revealClosingStrong="Start every morning with them sorted."
+      ctaText="Get a free growth review"
+      ctaLink={contactCtaData.link}
+      stats={query("stats").orderBy(sortByOrder())}
+    />
+  </div>
+
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="law-testimonials" />
+
+    <div slot="bottom" class="hero-field flex min-h-svh flex-col justify-center">
+      <ContentRenderer
+        query={query("services").orderBy(sortByOrder())}
+        variant="ShowcaseCardsVariant"
+        id="law-services"
+        title="What we do for law firms."
+        description="Start with intake, visibility or the website, whichever is holding the firm back most."
+      />
+    </div>
+  </CurtainReveal>
+</CurtainReveal>
 
 <ContentRenderer
-  query={byTag("projects", "featured").orderBy(sortByOrder())}
-  variant="GridVariant"
+  items={[
+    { before: "Evening and weekend inquiries waiting until Monday", after: "After-hours intake that gathers details for your team" },
+    { before: "Hard to find when people search for help nearby", after: "Showing up on Google and in AI answers for your practice areas" },
+    { before: "Practice areas listed in one long block of text", after: "A clear page for each practice area" },
+    { before: "Every site change goes through an outside developer", after: "A site your staff can update" },
+    { before: "A different vendor for intake, listings and the site", after: "One team, start to finish" },
+  ]}
+  variant="ComparisonVariant"
+  id="law-comparison"
+  title="What changes for your firm."
+  description="The same attorneys and staff, before and after."
+  afterLabel="With Webmaxxers"
+  ctaText="Get a free growth review"
+  ctaLink={contactCtaData.link}
+  clientsLink="#law-testimonials"
+/>
+
+{/* Client work: hidden until there are real case studies. To restore it,
+    uncomment this section and the footer CTA's secondaryCta in the
+    frontmatter, and give the story back secondaryCtaText="See our law firm work"
+    secondaryCtaLink="#work". Lists the projects whose `industry` is this page.
+
+<ContentRenderer
+  query={related("projects", "industry", "law-firms")}
+  variant="CaseStudyVariant"
   id="work"
-  title={"Selected work\n& explorations"}
+  title="Law firm work"
+  description="Sites we've built for attorneys and law practices."
 />
+*/}
 
 <ContentRenderer
-  query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
-  variant="CardVariant"
-  id="benefits"
-  title="How we help law firms grow."
-  description="More of the right cases, smoother intake, and a site your staff can keep current."
+  query={byTag("faq", "law-firms").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="law-faq"
+  heading="What firms ask before we start."
+  description="Advertising rules, confidentiality, intake and practice area pages."
+  showCollectionCta={false}
 />
 
-<ContentRenderer
-  query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-  variant="GridVariant"
-  columns={4}
-  title="Featured Technologies"
-  description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+<CtaPanel
+  id="law-next-step"
+  eyebrow="Questions about your firm?"
+  heading={["Tell us about", "your practice."]}
+  text="Share your practice areas and where you take clients from. We'll explain how people are finding firms like yours and what would help them find you."
+  prompt="Find your answer"
+  primary={{ text: "Ask your question", link: quoteCtaData.link }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
 />
 
 <ContentRenderer
   query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
   variant="BlogVariant"
-  title="Latest Articles"
-  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+  id="law-articles"
+  className="py-16! lg:py-24!"
+  eyebrow="From the blog"
+  title="Articles for law firms"
+  heading={{ before: "Ideas for Growing Your Practice." }}
 />

@@ -1,0 +1,149 @@
+---
+title: "Junk Removal & Demolition"
+description: "Let AI answer and book while your crew is on a job, get found when people need a cleanout, haul-away or demolition, and make getting a quote simple."
+heading: "Turn more calls and quote requests into booked jobs."
+order: 10
+icon: "fa6-solid:truck"
+# Served at /junk-removal-and-demolition rather than /industries/junk-removal-and-demolition.
+rootPath: true
+# Linked from the homepage's "Who we help" section.
+tags: ["who-we-help"]
+schema:
+  name: "Websites for Junk Removal and Demolition Companies"
+  serviceType: "AI agents, local visibility and websites"
+footerCta:
+  heading: "Ready to book more hauls and demo jobs?"
+  lead: "AI answering, search visibility and a site, built for junk removal and demolition."
+  text: "We'll look at how people find you when they need something gone, how fast quote requests get a reply, and which jobs are going to the next company on the list."
+  closing: "Fast replies win the job."
+  closingStrong: "We help you reply first."
+  # Hidden with the client work below until there are real case studies:
+  # secondaryCta:
+  #   text: "See our junk removal and demolition work"
+  #   link: "#work"
+---
+
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, sortByDate, byTag, related } from "@/utils/query";
+import { contactCtaData, quoteCtaData } from "@/content/siteData";
+
+{/* The page, section by section, in the homepage's order: hero → story →
+    testimonials → services → before/after → this industry's projects →
+    FAQs → next step → articles. Every heading and description is this
+    page's own, so no two pages repeat each other's copy. */}
+
+<FrontPageHero
+  title="Turn more calls and quote requests into booked jobs."
+  description="Let AI answer and book while your crew is on a job, get found when people need a cleanout, haul-away or demolition, and make getting a quote simple."
+  primaryCTA={{ text: "Get a free growth review", link: contactCtaData.link }}
+  checklist={[
+    "Sites that make quotes easy",
+    "Found for cleanouts, hauling and demo",
+    "AI that answers while you're loading up",
+    "One team, start to finish",
+  ]}
+  scrollTarget="#junk-story"
+  testimonialsLink="#junk-testimonials"
+/>
+
+<CurtainReveal class="relative z-10">
+  <div slot="top">
+    <ContentRenderer
+      items={[
+        { title: "Someone's clearing out a house, a garage or a whole job site, and they want it gone this week." },
+        { title: "They search, call two or three companies, and send a few photos asking for a price." },
+        { title: "Your crew is loading a truck or knocking down a wall, so the call waits." },
+        { title: "By the time you call back, they've booked someone else." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="junk-story"
+      revealTitle="So we built a system for haulers and demo crews."
+      revealLead="Answer first, get found, and get the quote request."
+      revealText="An AI agent answers and books while your crew works, you show up when people search or ask AI, and your site shows what you take and where you work and makes sending photos for a quote easy."
+      revealClosing="Stop losing jobs to slow callbacks."
+      revealClosingStrong="Start booking them on the first call."
+      ctaText="Get a free growth review"
+      ctaLink={contactCtaData.link}
+      stats={query("stats").orderBy(sortByOrder())}
+    />
+  </div>
+
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="junk-testimonials" />
+
+    <div slot="bottom" class="hero-field flex min-h-svh flex-col justify-center">
+      <ContentRenderer
+        query={query("services").orderBy(sortByOrder())}
+        variant="ShowcaseCardsVariant"
+        id="junk-services"
+        title="What we do for junk removal and demolition."
+        description="Start with whatever is sending the most jobs to competitors and build from there."
+      />
+    </div>
+  </CurtainReveal>
+</CurtainReveal>
+
+<ContentRenderer
+  items={[
+    { before: "Calls missed while the crew is on a job", after: "AI that answers, gathers the details and books the pickup" },
+    { before: "Hard to find when people search for a haul-away nearby", after: "Showing up on Google and in AI answers in your area" },
+    { before: "No easy way to send photos and get a price", after: "A quick quote request that takes photos and details" },
+    { before: "Unclear what you take, what you demolish and where you go", after: "Pages for each service and every town you cover" },
+    { before: "A different vendor for the phones, listings and site", after: "One team, start to finish" },
+  ]}
+  variant="ComparisonVariant"
+  id="junk-comparison"
+  title="What changes for your hauling or demo business."
+  description="The same trucks and crew, before and after."
+  afterLabel="With Webmaxxers"
+  ctaText="Get a free growth review"
+  ctaLink={contactCtaData.link}
+  clientsLink="#junk-testimonials"
+/>
+
+{/* Client work: hidden until there are real case studies. To restore it,
+    uncomment this section and the footer CTA's secondaryCta in the
+    frontmatter, and give the story back secondaryCtaText="See our work"
+    secondaryCtaLink="#work". Lists the projects whose `industry` is this page.
+
+<ContentRenderer
+  query={related("projects", "industry", "junk-removal-and-demolition")}
+  variant="CaseStudyVariant"
+  id="work"
+  title="Junk removal and demolition work"
+  description="Sites we've built for haulers and demolition contractors."
+/>
+*/}
+
+<ContentRenderer
+  query={byTag("faq", "junk-removal-and-demolition").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="junk-faq"
+  heading="What haulers and demo crews ask us."
+  description="Photo quotes, service areas, missed calls and residential versus commercial work."
+  showCollectionCta={false}
+/>
+
+<CtaPanel
+  id="junk-next-step"
+  eyebrow="Got a question?"
+  heading={["Tell us what", "you haul."]}
+  text="Let us know what you take on and where you work. We'll show you what people in your area search for and how to be the company they call."
+  prompt="Find your answer"
+  primary={{ text: "Ask your question", link: quoteCtaData.link }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
+/>
+
+<ContentRenderer
+  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+  variant="BlogVariant"
+  id="junk-articles"
+  className="py-16! lg:py-24!"
+  eyebrow="From the blog"
+  title="Articles for junk removal and demolition companies"
+  heading={{ before: "Ideas for Booking More Jobs." }}
+/>

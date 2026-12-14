@@ -4,6 +4,7 @@
 // tool, which talks to the Blueprint Agent API (backend/, PUBLIC_AGENT_API_URL)
 // and falls back to a demo when that is not configured. `noChat`: the tool is
 // itself a chat, and the floating Ask AI bar would sit over its message box.
+// The basic footer: the page is already the next step, so no closing CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SecondaryHero from "@/layouts/SecondaryHero.astro";
 import BlueprintAgentSection from "@/components/BlueprintAgent/BlueprintAgentSection.astro";
@@ -13,6 +14,7 @@ import BlueprintAgentSection from "@/components/BlueprintAgent/BlueprintAgentSec
   title="AI Website Blueprint Builder"
   description="Plan your website architecture, content strategy, and get an instant transparent investment estimate with our AI website strategist."
   noChat
+  footer="minimal"
 >
   <SecondaryHero
     title="AI Website Blueprint Builder"

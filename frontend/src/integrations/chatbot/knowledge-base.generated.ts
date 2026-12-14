@@ -25,7 +25,7 @@ FORMATTING RULES (the chat widget renders Markdown, so use it):
 ---
 ## Site Content Knowledge Base
 # Webmaxxers
-> Websites, visibility and AI that bring in real work.
+> Be the business AI powers and recommends.
 
 Webmaxxers builds websites that bring in work, gets small businesses found on Google and in AI answers, and sets up AI agents that answer, qualify and book.
 
@@ -40,7 +40,7 @@ Summary index: https://webmaxxers.com/llms.txt
 
 ---
 
-### Grow Your Business and Make the Work Easier
+### Be the Business AI Powers and Recommends
 URL: https://webmaxxers.com/
 > Webmaxxers builds websites that bring in work, gets small businesses found on Google and in AI answers, and sets up AI agents that answer, qualify and book.
 
@@ -403,6 +403,86 @@ URL: https://webmaxxers.com/game
 
 ---
 
+### HVAC
+URL: https://webmaxxers.com/hvac
+> Let AI answer and book while your techs are on a job, get found when heating or cooling breaks down, and make it easy to request service or a quote.
+
+Let AI answer and book while your techs are on a job, get found when heating or cooling breaks down, and make it easy to request service or a quote.
+
+Pick the piece that would fill your schedule fastest, then add the others when you're ready.
+
+The same techs and trucks, before and after.
+
+Sites we've built for heating, cooling and mechanical contractors.
+
+Emergency calls, seasonal rushes, maintenance plans and commercial work.
+
+What HVAC owners ask us.
+
+Ideas for Filling Your Service Schedule.
+
+---
+
+### Junk Removal & Demolition
+URL: https://webmaxxers.com/junk-removal-and-demolition
+> Let AI answer and book while your crew is on a job, get found when people need a cleanout, haul-away or demolition, and make getting a quote simple.
+
+Let AI answer and book while your crew is on a job, get found when people need a cleanout, haul-away or demolition, and make getting a quote simple.
+
+Start with whatever is sending the most jobs to competitors and build from there.
+
+The same trucks and crew, before and after.
+
+Sites we've built for haulers and demolition contractors.
+
+Photo quotes, service areas, missed calls and residential versus commercial work.
+
+What haulers and demo crews ask us.
+
+Ideas for Booking More Jobs.
+
+---
+
+### Law Firms
+URL: https://webmaxxers.com/law-firms
+> Make after-hours intake easier for your team, get found when people need help, and give them a professional site that makes contacting you straightforward.
+
+Make after-hours intake easier for your team, get found when people need help, and give them a professional site that makes contacting you straightforward.
+
+Start with intake, visibility or the website, whichever is holding the firm back most.
+
+The same attorneys and staff, before and after.
+
+Sites we've built for attorneys and law practices.
+
+Advertising rules, confidentiality, intake and practice area pages.
+
+What firms ask before we start.
+
+Ideas for Growing Your Practice.
+
+---
+
+### Roofing & Solar
+URL: https://webmaxxers.com/roofing
+> Let AI answer and book while your crew is on the job, get found when homeowners need a roof or solar, and turn more visitors into booked inspections and consultations.
+
+Let AI answer and book while your crew is on the job, get found when homeowners need a roof or solar, and turn more visitors into booked inspections and consultations.
+
+Start with what's costing you the most jobs right now and add the rest later.
+
+The same crew, before and after.
+
+Sites we've built for roofing and solar companies.
+
+Storm seasons, solar leads, project photos and missed calls.
+
+What roofers ask before we start.
+
+Ideas for Booking More Roofing Jobs.
+
+---
+
 ### Services
 URL: https://webmaxxers.com/services
 > Websites, search and AI visibility, and AI agents for small businesses.
@@ -558,6 +638,12 @@ We build the parts of your website that need to keep working: the code, setup, a
 Questions about our websites, visibility on Google and in AI answers, AI agents, pricing and ongoing support.
 
 
+**Can customers send photos for a quote?**
+Yes. We build a quote form that takes photos and the basic details, so you can price the job without a site visit when it makes sense.
+
+**Can customers sign up for maintenance plans online?**
+Yes. We add a clear page for your plans with a simple sign-up or request form, connected to the scheduling or CRM tools you already use.
+
 **Can I add pages or services later?**
 Yes. Sites are built so new pages, services and locations can be added without a redesign.
 
@@ -570,8 +656,20 @@ Yes. We can keep handling visibility for you, hand it over gradually, or leave y
 **Can I improve my search and AI visibility myself?**
 You can update your Google Business Profile and basic site text yourself. Getting consistently named in AI answers also takes crawler access checks, schema, answer-first content and ongoing testing across AI tools, which most owners don't have time for.
 
+**Can my roofing site handle storm season surges?**
+Yes. The site stays fast when traffic jumps, and an AI agent can answer the extra calls and book inspections, so a storm brings you jobs instead of a full voicemail box.
+
+**Can the AI agent book pickups and estimates?**
+Yes. It answers while your crew is on a job, asks what needs to go and where, and books the pickup or estimate on your calendar. You get a text summary of each call.
+
 **Can the AI agent give legal or tax advice?**
 No. For law firms and accountants it handles intake, common questions and booking, and passes anything that needs professional judgment to your team.
+
+**Can the AI agent handle emergency heating and cooling calls?**
+Yes. It answers right away, asks what's wrong, and books the visit or flags it as urgent and sends it to whoever is on call, based on the rules you set.
+
+**Can you build pages for every town I serve?**
+Yes. We create pages for the areas you cover, each with its own useful details rather than copied text, so you can show up when people search in those towns.
 
 **Can you collaborate with our internal marketing or dev team?**
 Definitely. We regularly partner with in-house teams and agencies—sharing documentation, staging access, and async updates so your crew stays in the loop.
@@ -588,6 +686,9 @@ Yes. We can help shape page messaging, write or refine copy, and guide image sel
 **Can you redesign my current site or do you only build from scratch?**
 Both. We can redesign, rebuild, or clean up an existing site depending on what is worth keeping. We also carry strong brand patterns from things like business cards, flyers, or work trucks into the website so your brand stays easy to recognize everywhere.
 
+**Can you show my past roofing and solar jobs?**
+Yes. We build in project galleries and reviews from your real jobs, so homeowners can see your work before they call. You send the photos, and we lay them out by service and area.
+
 **Do I have to pay for hosting?**
 Yes — hosting is required, and it's part of what keeps your website working properly over time.
 
@@ -598,8 +699,17 @@ Even though your site is built to minimize upkeep, it still needs a stable envir
 **Do I need all three services?**
 No. Start with whatever is costing you the most work right now, whether that's a website that doesn't bring in calls, not showing up in search, or calls going to voicemail. Add the rest when it makes sense. Because one team builds everything, each piece is set up to work with the others.
 
+**Do you build a page for each practice area?**
+Yes. Each practice area gets its own page that explains it in plain language, which helps visitors find what they need and helps search engines and AI tools understand what your firm does.
+
+**Do you build pages for commercial HVAC work?**
+Yes. Commercial buyers like facility managers look for different things than homeowners, so commercial services get their own pages and their own way to request a quote.
+
 **Do you do SEO?**
 Yes. Technical SEO, on-page work, local SEO and your Google Business Profile are all part of our visibility service, which also gets your business into AI answers from ChatGPT, Perplexity and Google AI Overviews.
+
+**Do you follow attorney advertising rules?**
+We write plain, factual copy and avoid claims like \\
 
 **Do you handle hosting and maintenance?**
 Yes. We offer hosting and maintenance so the same team who builds the site can also keep it updated, monitored, backed up, fast, and stable after launch.
@@ -609,6 +719,9 @@ Yes. People now ask ChatGPT, Perplexity and Google's AI Overviews for a roofer, 
 
 **How are projects priced?**
 Every project starts with a free call and a written quote for the work you choose, whether that's a website, visibility work or an AI agent. Builds are split into milestone payments. Ongoing services such as hosting and care are scoped separately, so you always know what you're paying for.
+
+**How do roofers show up in the map pack?**
+The map pack draws on your Google Business Profile, reviews, location and service pages, and consistent business details across the web. We set those up and keep them current for the towns you serve.
 
 **How do we get started?**
 Book a free call. We'll look at your website, how you show up on Google and in AI answers, and how calls and inquiries are handled today, then send a clear plan and quote. For a new website, you can also get an instant estimate from our AI blueprint tool.
@@ -631,8 +744,20 @@ It depends on how many channels it answers and how much setup your calls need. Y
 **How much does visibility work cost?**
 It depends on what the free check finds and how much needs fixing. You get a written quote for the work you choose before anything starts, so you always know what you're paying for.
 
+**Is intake information kept confidential?**
+Intake goes only to the people at your firm you choose. We set up what is collected and where it goes with you, and keep the form to the basics your team needs to follow up.
+
 **Is this only for bigger companies?**
 No. We work with small businesses like roofers, accountants and law firms, and scope the work to what your business actually needs.
+
+**Should junk removal and demolition be on the same site?**
+They can share one site with separate pages. Someone clearing out a garage and a contractor planning a teardown need different information, so each service gets its own page and quote path.
+
+**Should roofing and solar have separate pages?**
+Usually, yes. Homeowners looking for a roof repair and homeowners comparing solar are asking different questions, so each gets its own page and its own way to request an inspection or consultation.
+
+**Does this help in the slow season too?**
+Yes. Between rushes, the site and search visibility keep bringing in maintenance, tune-ups and replacement quotes, so your schedule stays fuller between heat waves and cold snaps.
 
 **What does a website project include?**
 We plan the pages, shape the messaging, design and build for mobile and desktop, and set up clear contact paths. Forms, booking tools, and other integrations are scoped to your needs. Hosting and ongoing support can be arranged separately.
@@ -661,6 +786,9 @@ Ongoing support can include hosting, monitoring, backups, security updates, perf
 **Who controls what the AI agent says?**
 You do. You decide what it says, what it asks, when it hands off to your team, and how caller data is handled.
 
+**Will AI intake give people legal advice?**
+No. It gathers contact details and a short description of the matter, then hands it to your team. Questions that need a lawyer's judgment are passed to your firm.
+
 **Will callers know they're talking to AI?**
 Yes. Callers are told it's AI and hear a recording notice. It hands off to a real person whenever it should.
 
@@ -681,41 +809,76 @@ Yes. We improve the site you already have so Google and AI tools can find it, un
 
 ### Industries
 
-Websites, visibility and AI agents shaped around how your industry wins work.
+AI agents, visibility and websites shaped around how your industry wins work.
 
 
-**Accountants & CPAs**
-Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team.
+**HVAC**
+Let AI answer and book while your techs are on a job, get found when heating or cooling breaks down, and make it easy to request service or a quote.
 
-Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team.
+Let AI answer and book while your techs are on a job, get found when heating or cooling breaks down, and make it easy to request service or a quote.
 
-Better-fit clients, easier intake, and a site your team can keep accurate.
+Pick the piece that would fill your schedule fastest, then add the others when you're ready.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+The same techs and trucks, before and after.
 
-Stay Informed. Read Our Latest Insights.
+Sites we've built for heating, cooling and mechanical contractors.
+
+Emergency calls, seasonal rushes, maintenance plans and commercial work.
+
+What HVAC owners ask us.
+
+Ideas for Filling Your Service Schedule.
+
+**Junk Removal & Demolition**
+Let AI answer and book while your crew is on a job, get found when people need a cleanout, haul-away or demolition, and make getting a quote simple.
+
+Let AI answer and book while your crew is on a job, get found when people need a cleanout, haul-away or demolition, and make getting a quote simple.
+
+Start with whatever is sending the most jobs to competitors and build from there.
+
+The same trucks and crew, before and after.
+
+Sites we've built for haulers and demolition contractors.
+
+Photo quotes, service areas, missed calls and residential versus commercial work.
+
+What haulers and demo crews ask us.
+
+Ideas for Booking More Jobs.
 
 **Law Firms**
-Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
+Make after-hours intake easier for your team, get found when people need help, and give them a professional site that makes contacting you straightforward.
 
-Get found when people need help, give them a professional site that makes contacting you straightforward, and make after-hours intake easier for your team.
+Make after-hours intake easier for your team, get found when people need help, and give them a professional site that makes contacting you straightforward.
 
-More of the right cases, smoother intake, and a site your staff can keep current.
+Start with intake, visibility or the website, whichever is holding the firm back most.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+The same attorneys and staff, before and after.
 
-Stay Informed. Read Our Latest Insights.
+Sites we've built for attorneys and law practices.
 
-**Roofing**
-Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job.
+Advertising rules, confidentiality, intake and practice area pages.
 
-Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job.
+What firms ask before we start.
 
-More booked inspections, fewer missed calls, and a site your crew can keep current.
+Ideas for Growing Your Practice.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+**Roofing & Solar**
+Let AI answer and book while your crew is on the job, get found when homeowners need a roof or solar, and turn more visitors into booked inspections and consultations.
 
-Stay Informed. Read Our Latest Insights.
+Let AI answer and book while your crew is on the job, get found when homeowners need a roof or solar, and turn more visitors into booked inspections and consultations.
+
+Start with what's costing you the most jobs right now and add the rest later.
+
+The same crew, before and after.
+
+Sites we've built for roofing and solar companies.
+
+Storm seasons, solar leads, project photos and missed calls.
+
+What roofers ask before we start.
+
+Ideas for Booking More Roofing Jobs.
 
 ### Projects
 

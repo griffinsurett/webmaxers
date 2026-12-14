@@ -1,6 +1,8 @@
 ---
 title: "Accountants & CPAs"
-description: "Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team."
+# Shelved until there is an accounting client to show; remove to publish.
+draft: true
+description: "Make intake easier for your team, get found by the businesses and individuals who actually fit your firm, and give them a clear website that builds trust."
 heading: "Attract better clients and spend less time on the wrong inquiries."
 order: 9
 icon: "fa6-solid:calculator"
@@ -10,7 +12,7 @@ rootPath: true
 tags: ["who-we-help"]
 schema:
   name: "Websites for Accountants and CPAs"
-  serviceType: "Websites, local visibility and AI agents"
+  serviceType: "AI agents, local visibility and websites"
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
@@ -25,7 +27,7 @@ import { contactCtaData } from "@/content/siteData";
 
 <FrontPageHero
   title="Attract better clients and spend less time on the wrong inquiries."
-  description="Get found by the businesses and individuals who actually fit your firm, give them a clear website that builds trust, and make intake easier for your team."
+  description="Make intake easier for your team, get found by the businesses and individuals who actually fit your firm, and give them a clear website that builds trust."
   primaryCTA={{ text: "Get a free growth review", link: contactCtaData.link }}
 />
 
@@ -37,12 +39,15 @@ import { contactCtaData } from "@/content/siteData";
   ctaLink="#benefits"
 />
 
+{/* Client work: hidden until there are real case studies.
+
 <ContentRenderer
   query={byTag("projects", "featured").orderBy(sortByOrder())}
   variant="GridVariant"
   id="work"
   title={"Selected work\n& explorations"}
 />
+*/}
 
 <ContentRenderer
   query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
@@ -57,7 +62,7 @@ import { contactCtaData } from "@/content/siteData";
   variant="GridVariant"
   columns={4}
   title="Featured Technologies"
-  description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+  description="Some of the tools and platforms behind the AI agents, search visibility and websites we build."
 />
 
 <ContentRenderer

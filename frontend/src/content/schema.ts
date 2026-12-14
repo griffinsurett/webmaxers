@@ -468,6 +468,9 @@ export const metaSchema = ({ image }: { image: Function }) =>
     itemsLinkBehavior: LinkBehaviorConfig,
     llms: llmsMetaSchema,
     indexLayout: z.string().default('../layouts/collections/CollectionIndexLayout.astro'),
+    // The index page's footer: "minimal" for the basic footer (just the
+    // legal bar), false for none. Default: the site footer.
+    footer: z.union([z.boolean(), z.literal("minimal")]).optional(),
     itemsLayout: z.string().default('../layouts/collections/CollectionLayout.astro'),
   });
 

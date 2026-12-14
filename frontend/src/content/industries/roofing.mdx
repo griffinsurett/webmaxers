@@ -1,7 +1,7 @@
 ---
-title: "Roofing"
-description: "Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job."
-heading: "Grow your roofing business and stop losing jobs to missed calls."
+title: "Roofing & Solar"
+description: "Let AI answer and book while your crew is on the job, get found when homeowners need a roof or solar, and turn more visitors into booked inspections and consultations."
+heading: "Grow your roofing and solar business and stop losing jobs to missed calls."
 order: 8
 icon: "fa6-solid:house-chimney"
 # Served at /roofing rather than /industries/roofing.
@@ -9,60 +9,141 @@ rootPath: true
 # Linked from the homepage's "Who we help" section.
 tags: ["who-we-help"]
 schema:
-  name: "Websites for Roofing Companies"
-  serviceType: "Websites, local visibility and AI agents"
+  name: "Websites for Roofing and Solar Companies"
+  serviceType: "AI agents, local visibility and websites"
+footerCta:
+  heading: "Ready to book more roofs and solar installs?"
+  lead: "AI answering, search visibility and a site, built for roofing and solar."
+  text: "We'll look at how homeowners find you today, where inspection requests slip away, and what would bring in more of the jobs you want."
+  closing: "No vague promises."
+  closingStrong: "Just a plan built around your service area."
+  # Hidden with the client work below until there are real case studies:
+  # secondaryCta:
+  #   text: "See our roofing work"
+  #   link: "#work"
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
-import AboutSection from "@/layouts/sections/AboutSection.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
-import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
-import { contactCtaData } from "@/content/siteData";
+import { query, sortByOrder, sortByDate, byTag, related } from "@/utils/query";
+import { contactCtaData, quoteCtaData } from "@/content/siteData";
 
-{/* The page, section by section, in the same order as the homepage:
-    hero → About → projects → benefits → technologies →
-    blog → closing CTA. Every heading and description here is this page's own. */}
+{/* The page, section by section, in the homepage's order: hero → story →
+    testimonials → services → before/after → this industry's projects →
+    FAQs → next step → articles. Every heading and description is this
+    page's own, so no two pages repeat each other's copy. */}
 
 <FrontPageHero
-  title="Grow your roofing business and stop losing jobs to missed calls."
-  description="Get found when homeowners need a roof, turn more visitors into booked inspections, and give your team a site they can actually update — plus AI that answers and books while you're on the job."
+  title="Grow your roofing and solar business and stop losing jobs to missed calls."
+  description="Let AI answer and book while your crew is on the job, get found when homeowners need a roof or solar, and turn more visitors into booked inspections and consultations."
   primaryCTA={{ text: "Get a free roofing growth review", link: contactCtaData.link }}
+  checklist={[
+    "Roofing and solar sites that book inspections",
+    "Found in the map pack and AI answers",
+    "AI that answers while you're on a roof",
+    "One team, start to finish",
+  ]}
+  scrollTarget="#roofing-story"
+  testimonialsLink="#roofing-testimonials"
 />
 
-<AboutSection
-  statement="Roofers lose work every week to missed calls, weak or outdated websites, and not showing up when people search or ask AI."
-  leftText="Storms create surges. The phone rings while the crew is already on a roof."
-  rightText="A stronger web presence turns those moments into booked work, and opening the site to your team makes it easier to keep information current without extra hassle."
-  ctaText="See How It Helps"
-  ctaLink="#benefits"
-/>
+<CurtainReveal class="relative z-10">
+  <div slot="top">
+    <ContentRenderer
+      items={[
+        { title: "A storm rolls through and every homeowner in town starts searching for a roofer." },
+        { title: "Solar shoppers compare three or four companies before they ever pick up the phone." },
+        { title: "And the calls come in while your crew is up on a roof, so half of them hit voicemail." },
+        { title: "The jobs you lose aren't about your work. They're about who answers first." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="roofing-story"
+      revealTitle="So we built a system for roofers."
+      revealLead="Never miss the call, get found, and look trustworthy."
+      revealText="An AI agent answers and books while you're on the job, you show up when homeowners search or ask AI, and your site shows them your work and makes booking an inspection easy."
+      revealClosing="Stop losing jobs to voicemail."
+      revealClosingStrong="Start booking the calls you miss."
+      ctaText="Get a free roofing growth review"
+      ctaLink={contactCtaData.link}
+      stats={query("stats").orderBy(sortByOrder())}
+    />
+  </div>
+
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="roofing-testimonials" />
+
+    <div slot="bottom" class="hero-field flex min-h-svh flex-col justify-center">
+      <ContentRenderer
+        query={query("services").orderBy(sortByOrder())}
+        variant="ShowcaseCardsVariant"
+        id="roofing-services"
+        title="What we do for roofers."
+        description="Start with what's costing you the most jobs right now and add the rest later."
+      />
+    </div>
+  </CurtainReveal>
+</CurtainReveal>
 
 <ContentRenderer
-  query={byTag("projects", "featured").orderBy(sortByOrder())}
-  variant="GridVariant"
+  items={[
+    { before: "Inspection calls going to voicemail while you're on a roof", after: "AI that answers, qualifies and books the inspection" },
+    { before: "Buried below competitors after every storm", after: "Showing up in the map pack and AI answers when homeowners search" },
+    { before: "A site that doesn't show your past roofs or solar installs", after: "Project photos and reviews that build trust before the call" },
+    { before: "Roofing and solar mixed together on one confusing page", after: "Separate paths for roof repair, replacement and solar" },
+    { before: "A different vendor for the phones, ads and site", after: "One team, start to finish" },
+  ]}
+  variant="ComparisonVariant"
+  id="roofing-comparison"
+  title="What changes for your roofing business."
+  description="The same crew, before and after."
+  afterLabel="With Webmaxxers"
+  ctaText="Get a free roofing growth review"
+  ctaLink={contactCtaData.link}
+  clientsLink="#roofing-testimonials"
+/>
+
+{/* Client work: hidden until there are real case studies. To restore it,
+    uncomment this section and the footer CTA's secondaryCta in the
+    frontmatter, and give the story back secondaryCtaText="See our roofing work"
+    secondaryCtaLink="#work". Lists the projects whose `industry` is this page.
+
+<ContentRenderer
+  query={related("projects", "industry", "roofing")}
+  variant="CaseStudyVariant"
   id="work"
-  title={"Selected work\n& explorations"}
+  title="Roofing and solar work"
+  description="Sites we've built for roofing and solar companies."
 />
+*/}
 
 <ContentRenderer
-  query={byTag("benefits", "outcomes").orderBy(sortByOrder())}
-  variant="CardVariant"
-  id="benefits"
-  title="How we help roofers grow."
-  description="More booked inspections, fewer missed calls, and a site your crew can keep current."
+  query={byTag("faq", "roofing").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="roofing-faq"
+  heading="What roofers ask before we start."
+  description="Storm seasons, solar leads, project photos and missed calls."
+  showCollectionCta={false}
 />
 
-<ContentRenderer
-  query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
-  variant="GridVariant"
-  columns={4}
-  title="Featured Technologies"
-  description="Some of the tools and platforms behind the websites, search visibility and AI agents we build."
+<CtaPanel
+  id="roofing-next-step"
+  eyebrow="Got a roofing question?"
+  heading={["Ask us about", "your market."]}
+  text="Tell us where you work and what you install. We'll tell you how homeowners are finding roofers there and what it would take to show up first."
+  prompt="Find your answer"
+  primary={{ text: "Ask your question", link: quoteCtaData.link }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
 />
 
 <ContentRenderer
   query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
   variant="BlogVariant"
-  title="Latest Articles"
-  heading={{ before: "Stay Informed. Read Our Latest Insights." }}
+  id="roofing-articles"
+  className="py-16! lg:py-24!"
+  eyebrow="From the blog"
+  title="Articles for roofing and solar companies"
+  heading={{ before: "Ideas for Booking More Roofing Jobs." }}
 />

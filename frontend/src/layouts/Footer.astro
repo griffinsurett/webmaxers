@@ -20,8 +20,8 @@
  */
 import Button from "@/components/Button/Button";
 import Logo from "@/components/Logo/Logo.astro";
-import LegalLinks from "@/components/LegalLinks.astro";
-import { siteData, closingCtaData, contactCtaData, type ClosingCta } from "@/content/siteData";
+import FooterLegalBar from "@/components/FooterLegalBar.astro";
+import { closingCtaData, contactCtaData, type ClosingCta } from "@/content/siteData";
 
 interface Props {
   /** This page's closing call to action; anything left out is sitewide. */
@@ -83,17 +83,7 @@ const linkAttrs = (link: string) =>
       </div>
     </div>
 
-    {/* The legal bar, as wide as the header (same side padding): copyright
-        over the DBA notice on the left; social profiles above the legal links
-        on the right. Stacked and centred below xl (side by side, the two rows
-        need more width than lg gives them), copyright last. */}
-    <div class="w-full px-6 xl:px-10 pb-8 flex flex-col-reverse items-center gap-3 xl:flex-row xl:items-end xl:justify-between xl:gap-10">
-      <ul class="footer-links footer-links--stacked justify-center">
-        <li>&copy; {new Date().getFullYear()} {siteData.legalName}</li>
-        {siteData.dbaNotice && <li>{siteData.dbaNotice}</li>}
-      </ul>
-      <LegalLinks class="xl:items-end" listClass="xl:justify-end" socialsClass="xl:-mr-2.5" />
-    </div>
+    <FooterLegalBar />
   </div>
 
   {/* The lockup beneath: the header's mark + wordmark at full width.

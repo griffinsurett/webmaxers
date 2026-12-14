@@ -1,0 +1,149 @@
+---
+title: "HVAC"
+description: "Let AI answer and book while your techs are on a job, get found when heating or cooling breaks down, and make it easy to request service or a quote."
+heading: "Answer every no-heat, no-cool call and book more service."
+order: 9
+icon: "fa6-solid:fan"
+# Served at /hvac rather than /industries/hvac.
+rootPath: true
+# Linked from the homepage's "Who we help" section.
+tags: ["who-we-help"]
+schema:
+  name: "Websites for HVAC Companies"
+  serviceType: "AI agents, local visibility and websites"
+footerCta:
+  heading: "Ready to catch every service call?"
+  lead: "AI answering, search visibility and a site, built for HVAC."
+  text: "We'll look at how customers find you when their system fails, how quickly calls get answered, and where service requests are slipping to competitors."
+  closing: "Busy season or slow season,"
+  closingStrong: "the phone gets answered."
+  # Hidden with the client work below until there are real case studies:
+  # secondaryCta:
+  #   text: "See our HVAC work"
+  #   link: "#work"
+---
+
+import FrontPageHero from "@/layouts/FrontPageHero.astro";
+import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
+import CtaPanel from "@/layouts/sections/CtaPanel.astro";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
+import { query, sortByOrder, sortByDate, byTag, related } from "@/utils/query";
+import { contactCtaData, quoteCtaData } from "@/content/siteData";
+
+{/* The page, section by section, in the homepage's order: hero → story →
+    testimonials → services → before/after → this industry's projects →
+    FAQs → next step → articles. Every heading and description is this
+    page's own, so no two pages repeat each other's copy. */}
+
+<FrontPageHero
+  title="Answer every no-heat, no-cool call and book more service."
+  description="Let AI answer and book while your techs are on a job, get found when heating or cooling breaks down, and make it easy to request service or a quote."
+  primaryCTA={{ text: "Get a free HVAC growth review", link: contactCtaData.link }}
+  checklist={[
+    "HVAC sites built for service and installs",
+    "Found when systems break down",
+    "AI that answers emergency calls",
+    "One team, start to finish",
+  ]}
+  scrollTarget="#hvac-story"
+  testimonialsLink="#hvac-testimonials"
+/>
+
+<CurtainReveal class="relative z-10">
+  <div slot="top">
+    <ContentRenderer
+      items={[
+        { title: "The first heat wave hits and every AC in town seems to quit on the same day." },
+        { title: "A homeowner with no heat at 9 p.m. calls the first company they find, then the next." },
+        { title: "Your techs are already on jobs, and the office line rings out." },
+        { title: "Whoever answers first gets the repair, and often the replacement after it." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="hvac-story"
+      revealTitle="So we built a system for HVAC."
+      revealLead="Answer when they call. Show up when it breaks."
+      revealText="An AI agent answers and books around the clock, you appear when people search for heating and cooling repair or ask AI, and your site makes it simple to request service."
+      revealClosing="Stop sending emergencies to voicemail."
+      revealClosingStrong="Start booking them."
+      ctaText="Get a free HVAC growth review"
+      ctaLink={contactCtaData.link}
+      stats={query("stats").orderBy(sortByOrder())}
+    />
+  </div>
+
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="hvac-testimonials" />
+
+    <div slot="bottom" class="hero-field flex min-h-svh flex-col justify-center">
+      <ContentRenderer
+        query={query("services").orderBy(sortByOrder())}
+        variant="ShowcaseCardsVariant"
+        id="hvac-services"
+        title="What we do for HVAC companies."
+        description="Pick the piece that would fill your schedule fastest, then add the others when you're ready."
+      />
+    </div>
+  </CurtainReveal>
+</CurtainReveal>
+
+<ContentRenderer
+  items={[
+    { before: "After-hours calls going unanswered", after: "AI that answers, triages and books the visit" },
+    { before: "Missing when people search for emergency repair nearby", after: "Showing up on Google and in AI answers when a system fails" },
+    { before: "One page that lists every service in a single paragraph", after: "Clear pages for repair, installation, maintenance plans and commercial work" },
+    { before: "Maintenance plans nobody can sign up for online", after: "Simple ways to request service, a quote or a tune-up" },
+    { before: "A different vendor for the phones, listings and site", after: "One team, start to finish" },
+  ]}
+  variant="ComparisonVariant"
+  id="hvac-comparison"
+  title="What changes for your HVAC business."
+  description="The same techs and trucks, before and after."
+  afterLabel="With Webmaxxers"
+  ctaText="Get a free HVAC growth review"
+  ctaLink={contactCtaData.link}
+  clientsLink="#hvac-testimonials"
+/>
+
+{/* Client work: hidden until there are real case studies. To restore it,
+    uncomment this section and the footer CTA's secondaryCta in the
+    frontmatter, and give the story back secondaryCtaText="See our HVAC work"
+    secondaryCtaLink="#work". Lists the projects whose `industry` is this page.
+
+<ContentRenderer
+  query={related("projects", "industry", "hvac")}
+  variant="CaseStudyVariant"
+  id="work"
+  title="HVAC work"
+  description="Sites we've built for heating, cooling and mechanical contractors."
+/>
+*/}
+
+<ContentRenderer
+  query={byTag("faq", "hvac").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="hvac-faq"
+  heading="What HVAC owners ask us."
+  description="Emergency calls, seasonal rushes, maintenance plans and commercial work."
+  showCollectionCta={false}
+/>
+
+<CtaPanel
+  id="hvac-next-step"
+  eyebrow="Got an HVAC question?"
+  heading={["Tell us how your", "phones run today."]}
+  text="Walk us through what happens when a call comes in after hours or during a rush. We'll show you where jobs are slipping and how to catch them."
+  prompt="Find your answer"
+  primary={{ text: "Ask your question", link: quoteCtaData.link }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
+/>
+
+<ContentRenderer
+  query={query("blog").orderBy(sortByDate("publishDate", "desc")).limit(4)}
+  variant="BlogVariant"
+  id="hvac-articles"
+  className="py-16! lg:py-24!"
+  eyebrow="From the blog"
+  title="Articles for HVAC companies"
+  heading={{ before: "Ideas for Filling Your Service Schedule." }}
+/>

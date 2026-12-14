@@ -22,6 +22,21 @@ import { baseSchema, MenuSchema, MenuItemFields, refSchema } from "./content/sch
 import { GlobLoad, FileLoad } from "@/utils/loaders/loaderUtils";
 import { MenuItemsLoader } from "@/utils/loaders/MenuItemsLoader";
 
+/** A page's own footer call to action (services and industries, read by
+ *  ServiceLayout). Any field left out comes from siteData's closingCtaData;
+ *  see ClosingCta. */
+const footerCtaSchema = z
+  .object({
+    heading: z.string().optional(),
+    lead: z.string().optional(),
+    text: z.string().optional(),
+    closing: z.string().optional(),
+    closingStrong: z.string().optional(),
+    primaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
+    secondaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
+  })
+  .optional();
+
 export const collections = {
   // ── menus.json ─────────────────────────────────────────
   "menus": defineCollection({
@@ -271,28 +286,22 @@ export const collections = {
         /** What the service includes, one short line each: the /services
          *  "What's included" cards and the service page's own list. */
         included: z.array(z.string()).optional(),
-        /** This service's footer call to action (any fields; the rest come
-         *  from siteData's closingCtaData). See ClosingCta. */
-        footerCta: z
-          .object({
-            heading: z.string().optional(),
-            lead: z.string().optional(),
-            text: z.string().optional(),
-            closing: z.string().optional(),
-            closingStrong: z.string().optional(),
-            primaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
-            secondaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
-          })
-          .optional(),
+        /** This service's footer call to action. See footerCtaSchema. */
+        footerCta: footerCtaSchema,
       }),
   }),
 
 
   // ── industries ────────────────────────────────────────────
+  // One page per industry at a root URL (/roofing, /hvac…), declared section
+  // by section in its MDX body in the homepage's order, with its own copy.
   "industries": defineCollection({
     loader: GlobLoad("industries"),
     schema: ({ image }) =>
-      baseSchema({ image }),
+      baseSchema({ image }).extend({
+        /** This industry's footer call to action. See footerCtaSchema. */
+        footerCta: footerCtaSchema,
+      }),
   }),
 
   // ── technologies ──────────────────────────────────────────

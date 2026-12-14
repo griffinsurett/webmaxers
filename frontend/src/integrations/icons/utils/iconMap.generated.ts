@@ -4,7 +4,7 @@
 import type { IconType } from 'react-icons';
 import { LuArrowLeft, LuArrowRight, LuArrowUp, LuArrowUpRight, LuAudioLines, LuBookOpen, LuBot, LuCalendarCheck, LuChartLine, LuChevronDown, LuChevronRight, LuCircleCheck, LuClock, LuCode, LuContact, LuCopy, LuEllipsisVertical, LuGauge, LuGlobe, LuGrip, LuHouse, LuImage, LuImages, LuInstagram, LuLink, LuLinkedin, LuLock, LuMail, LuMapPin, LuMessageSquare, LuMic, LuMonitor, LuPanelLeft, LuPencilLine, LuPhone, LuPhoneIncoming, LuPlug, LuPlus, LuRefreshCw, LuScanSearch, LuSearch, LuSend, LuSettings, LuShieldCheck, LuSlidersHorizontal, LuSparkles, LuSquarePen, LuStar, LuThumbsDown, LuThumbsUp, LuTrendingUp, LuUpload, LuUsers, LuX } from 'react-icons/lu';
 import { SiAstro, SiClaude, SiElementor, SiExpress, SiFacebook, SiFramer, SiGithubcopilot, SiMake, SiNextdotjs, SiNotion, SiOpenai, SiPerplexity, SiTailwindcss, SiTypescript, SiVercel, SiWebflow, SiZapier } from 'react-icons/si';
-import { FaAddressCard, FaArrowsUpDownLeftRight, FaAws, FaBolt, FaBookOpen, FaBriefcase, FaBullseye, FaCalculator, FaCalendarCheck, FaChartLine, FaCircleInfo, FaCircleQuestion, FaClockRotateLeft, FaCloudflare, FaCode, FaCommentDots, FaComments, FaCompass, FaCompassDrafting, FaCss3Alt, FaEnvelope, FaEye, FaFeather, FaFigma, FaFileLines, FaGamepad, FaGithub, FaHandPointer, FaHandshake, FaHeadset, FaHouse, FaHouseChimney, FaHtml5, FaJs, FaLayerGroup, FaLifeRing, FaLink, FaLocationDot, FaMagnifyingGlass, FaMagnifyingGlassChart, FaMagnifyingGlassLocation, FaMobileScreenButton, FaNodeJs, FaPalette, FaPeopleArrows, FaPhone, FaPhoneVolume, FaReact, FaRobot, FaRotateLeft, FaScaleBalanced, FaShieldHalved, FaShopify, FaSliders, FaTableList, FaUniversalAccess, FaWandMagicSparkles, FaWordpress, FaXmark } from 'react-icons/fa6';
+import { FaAddressCard, FaArrowsUpDownLeftRight, FaAws, FaBolt, FaBookOpen, FaBriefcase, FaBullseye, FaCalculator, FaCalendarCheck, FaChartLine, FaCircleInfo, FaCircleQuestion, FaClockRotateLeft, FaCloudflare, FaCode, FaCommentDots, FaComments, FaCompass, FaCompassDrafting, FaCss3Alt, FaEnvelope, FaEye, FaFan, FaFeather, FaFigma, FaFileLines, FaGamepad, FaGithub, FaHandPointer, FaHandshake, FaHeadset, FaHouse, FaHouseChimney, FaHtml5, FaJs, FaLayerGroup, FaLifeRing, FaLink, FaLocationDot, FaMagnifyingGlass, FaMagnifyingGlassChart, FaMagnifyingGlassLocation, FaMobileScreenButton, FaNodeJs, FaPalette, FaPeopleArrows, FaPhone, FaPhoneVolume, FaReact, FaRobot, FaRotateLeft, FaScaleBalanced, FaShieldHalved, FaShopify, FaSliders, FaTableList, FaTruck, FaUniversalAccess, FaWandMagicSparkles, FaWordpress, FaXmark } from 'react-icons/fa6';
 
 export const iconMap = {
   'fa6:address-card': FaAddressCard,
@@ -29,6 +29,7 @@ export const iconMap = {
   'fa6:css3-alt': FaCss3Alt,
   'fa6:envelope': FaEnvelope,
   'fa6:eye': FaEye,
+  'fa6:fan': FaFan,
   'fa6:feather': FaFeather,
   'fa6:figma': FaFigma,
   'fa6:file-lines': FaFileLines,
@@ -62,6 +63,7 @@ export const iconMap = {
   'fa6:shopify': FaShopify,
   'fa6:sliders': FaSliders,
   'fa6:table-list': FaTableList,
+  'fa6:truck': FaTruck,
   'fa6:universal-access': FaUniversalAccess,
   'fa6:wand-magic-sparkles': FaWandMagicSparkles,
   'fa6:wordpress': FaWordpress,

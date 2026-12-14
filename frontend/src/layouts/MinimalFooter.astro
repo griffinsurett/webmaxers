@@ -1,0 +1,16 @@
+---
+// src/layouts/MinimalFooter.astro
+/**
+ * The basic footer: just the legal bar (copyright, DBA notice, social
+ * profiles, legal links and "Your Privacy Choices"), with no closing call to
+ * action or lockup. For pages that are already the next step, such as the
+ * contact page and the blueprint builder. Chosen with BaseLayout's
+ * `footer="minimal"` (a collection index: `footer: "minimal"` in its
+ * `_meta.mdx`).
+ */
+import FooterLegalBar from "@/components/FooterLegalBar.astro";
+---
+
+<footer class="site-footer mt-auto border-t border-text/10 bg-bg">
+  <FooterLegalBar class="py-8" />
+</footer>

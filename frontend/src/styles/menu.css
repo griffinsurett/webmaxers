@@ -99,8 +99,10 @@
     color: var(--color-muted);
   }
   /* Copyright and DBA notice: two lines, left-aligned when side by side. */
+  /* The copyright and DBA lines: the legal links' colour, so they read on the glow. */
   .footer-links--stacked {
     text-align: center;
+    color: var(--color-text);
   }
   @media (min-width: 80rem) {
     .footer-links--stacked {

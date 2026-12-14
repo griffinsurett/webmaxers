@@ -13,8 +13,10 @@
  *
  * Footer per page or page type (a page, or a collection layout):
  * - default: the site footer (Footer.astro)
+ * - the basic footer, just the legal bar: <BaseLayout footer="minimal">
+ *   (MinimalFooter; a collection index sets `footer: "minimal"` in _meta)
  * - a different footer: pass it in the footer slot,
- *     <BaseLayout …><MinimalFooter slot="footer" /></BaseLayout>
+ *     <BaseLayout …><OtherFooter slot="footer" /></BaseLayout>
  * - no footer: <BaseLayout footer={false}>
  * `header={false}` drops the header the same way (full-screen pages).
  * `footerCta` swaps the site footer's call to action (any fields).
@@ -31,6 +33,7 @@ import Theme from "./Theme.astro";
 import BodyTags from "./BodyTags.astro";
 import Header from "./Header.astro"; 
 import Footer from "./Footer.astro";
+import MinimalFooter from "./MinimalFooter.astro";
 import type { ClosingCta } from "@/content/siteData";
 import SchemaBoundary from "@/components/Schema/SchemaBoundary.astro";
 import IntFooterScripts from "@/integrations/IntFooterScripts.astro";
@@ -42,9 +45,10 @@ import { setPageCanonicalUrl } from "@/utils/seo";
 export interface Props {
   /** Site header. `false` for full-screen pages such as /game. */
   header?: boolean;
-  /** Footer: `false` for none. To use a different footer, pass it in the
-   *  `footer` slot instead (it replaces the site footer). */
-  footer?: boolean;
+  /** Footer: `false` for none, `"minimal"` for the basic footer
+   *  (MinimalFooter). To use a different footer, pass it in the `footer`
+   *  slot instead (it replaces the site footer). */
+  footer?: boolean | "minimal";
   /** This page's footer call to action (site footer only); fields left out
    *  use the sitewide `closingCtaData`. */
   footerCta?: Partial<ClosingCta>;
@@ -103,8 +107,12 @@ await initializeBreadcrumbs(Astro, { title: seoProps.title, items: seoProps.brea
       <slot />
       
       {/* Footer at bottom: the page's own (the `footer` slot), else the site
-          footer; none when `footer={false}`. */}
-      {footer && <slot name="footer"><Footer cta={footerCta} /></slot>}
+          footer (or the basic one); none when `footer={false}`. */}
+      {footer && (
+        <slot name="footer">
+          {footer === "minimal" ? <MinimalFooter /> : <Footer cta={footerCta} />}
+        </slot>
+      )}
     </div>
 
     {/* Consent banner and its scripts, independent of the footer: consent is a

@@ -24,10 +24,10 @@ export interface Props {
   [key: string]: any;
 }
 
-const { Content, collectionName, seoProps, hasContent = false } = Astro.props as Props;
+const { Content, collectionName, collectionMeta, seoProps, hasContent = false } = Astro.props as Props;
 ---
 
-<BaseLayout {...seoProps}>
+<BaseLayout {...seoProps} footer={collectionMeta?.footer ?? true}>
   <main class="flex-1">
     {hasContent && Content ? (
       <Content />

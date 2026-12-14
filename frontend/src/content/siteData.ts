@@ -65,7 +65,7 @@ export const siteData = {
   language: "en",
   location: "Freehold, New Jersey, United States",
   address: null,
-  tagline: "Websites, visibility and AI that bring in real work.",
+  tagline: "Be the business AI powers and recommends.",
   /**
    * The live promo — an entry id in the `promos` collection (filename without
    * extension). Empty string or a slug that does not resolve = no popup, with

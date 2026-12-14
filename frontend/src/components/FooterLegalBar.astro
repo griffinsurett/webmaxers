@@ -1,0 +1,27 @@
+---
+// src/components/FooterLegalBar.astro
+/**
+ * The footer's legal bar, as wide as the header (same side padding):
+ * copyright over the DBA notice on the left; social profiles above the legal
+ * links on the right. Stacked and centred below xl (side by side, the two
+ * rows need more width than lg gives them), copyright last. Shared by the
+ * site footer (Footer) and the basic footer (MinimalFooter).
+ */
+import LegalLinks from "@/components/LegalLinks.astro";
+import { siteData } from "@/content/siteData";
+
+interface Props {
+  /** Extra classes on the bar (e.g. its padding). */
+  class?: string;
+}
+
+const { class: className = "pb-8" } = Astro.props;
+---
+
+<div class:list={["w-full px-6 xl:px-10 flex flex-col-reverse items-center gap-3 xl:flex-row xl:items-end xl:justify-between xl:gap-10", className]}>
+  <ul class="footer-links footer-links--stacked justify-center">
+    <li>&copy; {new Date().getFullYear()} {siteData.legalName}</li>
+    {siteData.dbaNotice && <li>{siteData.dbaNotice}</li>}
+  </ul>
+  <LegalLinks class="xl:items-end" listClass="xl:justify-end" socialsClass="xl:-mr-2.5" />
+</div>

@@ -2,14 +2,14 @@
 // src/layouts/collections/ServiceLayout.astro
 /**
  * ServiceLayout — item page for one service (/websites, /visibility, /ai)
- * or one industry (/roofing, /accountants, /law-firms).
+ * or one industry (/roofing, /hvac, /law-firms).
  *
  * The page is declared section by section in the entry's MDX body (hero,
  * About, projects, benefits… each with its own props), in the same order as
  * the homepage. This layout only supplies the site chrome and the schema
  * subject, and hands the body the entry's `included` lines (services) as
  * `props.included`, so the page's list and the /services card share them.
- * A service's `footerCta` frontmatter becomes its footer call to action.
+ * The entry's `footerCta` frontmatter becomes its footer call to action.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Schema from "@/components/Schema/Schema.astro";

@@ -1,14 +1,18 @@
 ---
 title: "Industries"
 heading: "Industries"
-description: "Websites, visibility and AI agents shaped around how your industry wins work."
-# Industry pages live at the root (/roofing, /accountants, /law-firms) via
-# each entry's `rootPath`, and the homepage's "Who we help" section links to
-# them. There is no /industries index page, so /industries redirects home.
-# Industry pages are off for now: set itemsHasPage back to true to publish
-# them again.
+description: "AI agents, visibility and websites shaped around how your industry wins work."
+# Industry pages live at the root (/roofing, /hvac, /law-firms) via each
+# entry's `rootPath`. In the main menu, "Industries" is a dropdown (no link of
+# its own) holding every industry page, after Services. There is no
+# /industries index page, so /industries redirects home.
 hasPage: false
 indexRedirect: "/"
-itemsHasPage: false
+addToMenu:
+  - menu: "main-menu"
+    order: 2.2
+itemsAddToMenu:
+  - menu: "main-menu"
+itemsHasPage: true
 itemsLayout: "../../layouts/collections/ServiceLayout.astro"
 ---
