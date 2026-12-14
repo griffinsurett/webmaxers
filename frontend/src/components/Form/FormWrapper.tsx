@@ -282,7 +282,7 @@ export default function FormWrapper({
           {...common}
           options={field.options ?? []}
           placeholder={field.placeholder}
-          defaultValue={field.defaultValue ?? ""}
+          defaultValue=""
         />
       );
     }

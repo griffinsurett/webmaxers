@@ -29,21 +29,10 @@ footerCta:
   closing: "Callers are told it's AI."
   closingStrong: "You stay in control of what it says."
   secondaryCta:
-    text: "Get my free AI automation audit"
-    link: "#free-audit"
+    text: "Get an instant estimate"
+    link: "/blueprint"
   # Testimonial circles beside the buttons, linking to this page's testimonials.
   clientsLink: "#ai-testimonials"
-# The free audit's popup (links to #free-audit open it).
-audit:
-  name: "Free AI automation audit"
-  title: "Get your free AI automation audit."
-  description: "We look at how your business runs today, from calls and inquiries to booking, follow-ups and the busywork in between, then show you where AI could save time and win more work."
-  fields: ["name", "email", "phone", "company", "challenge"]
-  phoneRequired: true
-  sent:
-    title: "Got it. Let's find a time."
-    text: "Every business runs differently, so the audit happens on a short call. Pick a time that works and we'll walk through how your business runs and where AI could help."
-    booking: true
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
@@ -64,7 +53,7 @@ import { contactCtaData } from "@/content/siteData";
   title="Stop losing jobs to voicemail."
   description="Your AI agent answers calls and inquiries, books the appointment and texts you the summary while you're busy."
   primaryCTA={{ text: "Book a free call", link: contactCtaData.link }}
-  secondaryCTA={{ text: "Get my free audit", link: "#free-audit" }}
+  secondaryCTA={{ text: "Get an instant estimate", link: "/blueprint" }}
   checklist={[
     "Answers calls, texts and website inquiries",
     "Books appointments on your calendar",

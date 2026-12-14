@@ -29,20 +29,10 @@ footerCta:
   closing: "No guaranteed rankings."
   closingStrong: "Just the process that gives you the best shot."
   secondaryCta:
-    text: "Get my free AI-visibility audit"
-    link: "#free-audit"
+    text: "Get an instant estimate"
+    link: "/blueprint"
   # Testimonial circles beside the buttons, linking to this page's testimonials.
   clientsLink: "#visibility-testimonials"
-# The free audit's popup (links to #free-audit open it).
-audit:
-  name: "Free AI-visibility audit"
-  title: "Get your free AI-visibility audit."
-  description: "We ask ChatGPT, Perplexity and Google the questions your customers ask, then show you who gets recommended and where you stand."
-  fields: ["name", "email", "company", "website", "serviceArea", "mainService", "phone"]
-  sent:
-    title: "Got it. Your audit is on its way."
-    text: "We'll run your customers' questions through ChatGPT, Perplexity and Google and email you what we find. Want to go over it together? Book a call any time."
-    booking: true
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
@@ -64,7 +54,7 @@ import { contactCtaData } from "@/content/siteData";
   title="Get found when customers ask AI."
   description="Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it with AI visibility work backed by local SEO."
   primaryCTA={{ text: "Book a free call", link: contactCtaData.link }}
-  secondaryCTA={{ text: "Get my free audit", link: "#free-audit" }}
+  secondaryCTA={{ text: "Get an instant estimate", link: "/blueprint" }}
   checklist={[
     "Local SEO for Google and the map pack",
     "ChatGPT, Perplexity and AI Overviews",
@@ -92,8 +82,8 @@ import { contactCtaData } from "@/content/siteData";
       revealText="We run the questions your customers ask in ChatGPT, Perplexity and Google, show you exactly who appears and why, then fix what keeps you off the list."
       revealClosing="No one can guarantee a ranking or an AI citation."
       revealClosingStrong="We follow the process that gives you the best shot."
-      ctaText="Get my free audit"
-      ctaLink="#free-audit"
+      ctaText="Get an instant estimate"
+      ctaLink="/blueprint"
       stats={query("stats").orderBy(sortByOrder())}
     />
   </div>
@@ -138,7 +128,7 @@ import { contactCtaData } from "@/content/siteData";
 <ContentRenderer
   items={[
     {
-      title: "Free AI-visibility audit",
+      title: "Free AI-visibility check",
       description: "We ask ChatGPT, Perplexity and Google the questions your customers ask, then show you who gets recommended and where you stand.",
       points: ["Your customers' real questions tested", "ChatGPT, Perplexity and Google compared", "The competitors getting named", "Where you stand today"],
     },
