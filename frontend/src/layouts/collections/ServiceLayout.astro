@@ -9,13 +9,15 @@
  * the homepage. This layout only supplies the site chrome and the schema
  * subject, and hands the body the entry's `included` lines (services) as
  * `props.included`, so the page's list and the /services card share them.
- * The entry's `footerCta` frontmatter becomes its footer call to action.
+ * The entry's `footerCta` frontmatter becomes its footer call to action, and
+ * a service with an `audit` gets the free-audit popup (links to #free-audit).
  * It records the entry as the page's entry (utils/pageEntry), so sections can
  * adapt to it: on an industry page the service cards play that industry's
  * examples.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Schema from "@/components/Schema/Schema.astro";
+import FreeAudit from "@/components/FreeAudit/FreeAudit.astro";
 import { resolveSubject } from "@/utils/schema/resolve";
 import { setPageEntry } from "@/utils/pageEntry";
 import type { CollectionLayoutProps } from "./types";
@@ -36,4 +38,5 @@ const subject = await resolveSubject(Astro, { kind: schemaKind, entry, seo: seoP
   <main class="flex-1">
     {Content && <Content included={(entry.data as { included?: string[] }).included ?? []} />}
   </main>
+  {entry.collection === "services" && (entry.data as { audit?: unknown }).audit && <FreeAudit serviceId={entry.id} />}
 </BaseLayout>

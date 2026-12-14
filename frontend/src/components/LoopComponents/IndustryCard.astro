@@ -1,0 +1,73 @@
+---
+// src/components/LoopComponents/IndustryCard.astro
+/**
+ * Industry Card — on the shared .accent-card panel (global.css): the
+ * industry's icon in an accent tile, the up-right button arrow opposite it,
+ * then the title and description. The whole card links to the industry page;
+ * hovering or focusing it lights the panel and slides in the arrow (always
+ * shown on touch screens, which have no hover). Rendered by
+ * IndustryCardsVariant.
+ */
+import Icon from "@/components/Icon";
+
+export interface Props {
+  title: string;
+  description?: string;
+  url?: string;
+  icon?: any;
+}
+
+const { title, description, url, icon } = Astro.props;
+---
+
+<li class="list-none h-full">
+  <article class="accent-card relative flex h-full flex-col rounded-2xl p-7 lg:p-8">
+    <div class="flex items-start justify-between gap-4">
+      {icon && (
+        <span class="industry-card__icon flex h-14 w-14 items-center justify-center rounded-2xl text-accent">
+          <Icon icon={icon} size="md" />
+        </span>
+      )}
+      {url && (
+        <span class="industry-card__arrow accent-card__reveal" aria-hidden="true">
+          <Icon icon="lu:arrow-up-right" className="w-7 h-7 [stroke-width:1.5]" />
+        </span>
+      )}
+    </div>
+    <h3 class="mt-10 mb-0 text-2xl lg:text-3xl font-light tracking-tight leading-tight text-heading">
+      {url ? (
+        <a href={url} class="no-underline text-inherit after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+          {title}
+        </a>
+      ) : title}
+    </h3>
+    {description && <p class="mt-4 mb-0 text-base font-light leading-relaxed text-heading/70">{description}</p>}
+  </article>
+</li>
+
+<style>
+  /* The icon sits in a tile lit with the accent, like the lit card border. */
+  .industry-card__icon {
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+    background: radial-gradient(
+      circle at 30% 20%,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      color-mix(in srgb, var(--color-accent) 6%, transparent)
+    );
+    box-shadow: 0 0 28px -8px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+  /* The button arrow (up-right) slides in diagonally with the card's hover. */
+  .industry-card__arrow {
+    transform: translate(-0.35rem, 0.35rem);
+  }
+  :global(.accent-card:hover) .industry-card__arrow,
+  :global(.accent-card:focus-within) .industry-card__arrow {
+    transform: none;
+  }
+  @media (hover: none) {
+    .industry-card__arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

@@ -6,11 +6,20 @@ order: 1
 tags: ["ai"]
 ---
 
-import AIChatSimulation from "@/components/AnimatedExamples/AIChatSimulation";
+import FrontDeskMoment from "@/components/AnimatedExamples/FrontDeskMoment";
 
-<AIChatSimulation
-  title="AI Agent"
-  status="Answers calls, texts and chat"
-  message="Thanks for reaching out! I can get you on the schedule this week. What's the address, and is the leak active right now?"
+<FrontDeskMoment
+  scene="inbox"
+  businessName="Your Roofing Co."
+  conversations={[
+    { channel: "text", name: "James R.", preview: "Do you repair gutters too?", result: "Answered in 4 seconds", time: "11:42 PM" },
+    { channel: "call", name: "Sarah M.", preview: "Leak over the kitchen after the storm", result: "Inspection booked", time: "11:57 PM" },
+    { channel: "chat", name: "Maria L.", preview: "Are you open on Saturdays?", result: "Answered in 3 seconds", time: "6:12 AM" },
+  ]}
+  lines={[
+    { who: "caller", at: "1", say: "Do you repair gutters too?" },
+    { who: "desk", at: "2", say: "We do! Gutter repairs and replacements. Want me to set up a free estimate?" },
+    { who: "caller", at: "3", say: "Yes, this week if you can." },
+  ]}
   client:visible
 />

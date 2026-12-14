@@ -1,0 +1,113 @@
+---
+// src/components/CtaBox.astro
+/**
+ * CTA Box — the site's one "next step" box: the cards' lit accent border and
+ * glow (held on: .accent-card--lit) on a raised surface. Eyebrow, heading and
+ * a short line on the left; the actions on the right, vertically centred,
+ * with an optional small note set just under them as part of the same
+ * left-aligned group (stacked on phones). Every box
+ * like this on the site renders through here; CtaPanel wraps it as a page
+ * section, and variants (e.g. IndustryCardsVariant) place it directly.
+ *
+ * `size`: "lg" for a section of its own, "md" for a box under other content.
+ * Actions use the site's call-to-action buttons: the main one is the white
+ * pill with the up-right arrow, the second the underlined arrow link.
+ */
+import Button from "@/components/Button/Button";
+import Icon from "@/components/Icon";
+
+export interface CtaBoxAction {
+  text: string;
+  link: string;
+}
+
+export interface Props {
+  eyebrow?: string;
+  /** One string, or one entry per heading line. */
+  heading: string | string[];
+  text?: string;
+  primary: CtaBoxAction;
+  secondary?: CtaBoxAction;
+  /** Small print under the actions, with an optional trailing link. */
+  note?: { text: string; linkText?: string; link?: string };
+  size?: "lg" | "md";
+  /** The heading's level: h2 for a section, h3 inside one. */
+  as?: "h2" | "h3";
+  class?: string;
+}
+
+const {
+  eyebrow,
+  heading,
+  text,
+  primary,
+  secondary,
+  note,
+  size = "lg",
+  as: Heading = size === "lg" ? "h2" : "h3",
+  class: className = "",
+} = Astro.props as Props;
+
+const lines = Array.isArray(heading) ? heading : [heading];
+const lg = size === "lg";
+const linkAttrs = (link?: string) =>
+  link && /^https?:\/\//.test(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<div class:list={[
+  "cta-box accent-card accent-card--lit rounded-2xl grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center",
+  lg ? "p-8 md:p-12 lg:p-14 lg:gap-20" : "p-7 md:p-10 lg:gap-16",
+  className,
+]}>
+  <div class="max-w-2xl">
+    {eyebrow && <span class="section-pretitle !mb-5">{eyebrow}</span>}
+    <Heading class:list={[
+      "m-0 font-light tracking-tight leading-[1.1] text-heading",
+      lg ? "text-3xl md:text-5xl" : "text-2xl md:text-4xl",
+    ]}>
+      {lines.map((line, i) => <Fragment>{i > 0 && " "}<span class="block">{line}</span></Fragment>)}
+    </Heading>
+    {text && (
+      <p class:list={["mt-5 mb-0 font-light leading-relaxed text-heading/75", lg ? "text-lg md:text-xl" : "text-base md:text-lg"]}>
+        {text}
+      </p>
+    )}
+  </div>
+  <div class="flex flex-col items-start gap-4">
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Button href={primary.link} variant="primary" size="lg" rightIcon="lu:arrow-up-right" {...linkAttrs(primary.link)}>
+        {primary.text}
+      </Button>
+      {secondary && (
+        <Button href={secondary.link} variant="underline" size="lg" {...linkAttrs(secondary.link)}>
+          {secondary.text}
+        </Button>
+      )}
+    </div>
+    {note && (
+      <p class="m-0 flex items-center gap-2 pl-1 text-sm text-text/60">
+        <Icon icon="lu:check" className="h-4 w-4 shrink-0 text-accent" />
+        <span>
+          {note.text}
+          {note.linkText && note.link && (
+            <Fragment>
+              {" "}
+              <a href={note.link} class="underline underline-offset-2 hover:text-heading" {...linkAttrs(note.link)}>{note.linkText}</a>.
+            </Fragment>
+          )}
+        </span>
+      </p>
+    )}
+  </div>
+</div>
+
+<style>
+  /* Raised surface easing into the page. */
+  .cta-box {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface) 0%,
+      color-mix(in oklch, var(--color-surface) 40%, var(--color-bg)) 100%
+    );
+  }
+</style>

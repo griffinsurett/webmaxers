@@ -6,19 +6,21 @@ order: 4
 tags: ["ai"]
 ---
 
-import LeadsSpreadsheet from "@/components/AnimatedExamples/LeadsSpreadsheet";
+import FrontDeskMoment from "@/components/AnimatedExamples/FrontDeskMoment";
 
-<LeadsSpreadsheet
-  title="Conversation Summaries"
-  leads={[
-    { name: "Sarah M.", source: "Phone", status: "booked" },
-    { name: "James R.", source: "Text", status: "qualified" },
-    { name: "Maria L.", source: "Web chat", status: "booked" },
-    { name: "David K.", source: "Phone", status: "new" },
-    { name: "Emma T.", source: "Phone", status: "booked" },
-    { name: "Michael B.", source: "Text", status: "qualified" },
-    { name: "Lisa P.", source: "Web chat", status: "new" },
-    { name: "Chris W.", source: "Phone", status: "booked" },
+<FrontDeskMoment
+  scene="summary"
+  notifications={[
+    { title: "Inspection booked", body: "Sarah M. · leak over the kitchen · Thu 10:00 AM", time: "6:49 PM" },
+    { title: "New lead", body: "James R. wants a gutter estimate this week", time: "11:43 PM" },
+    { title: "Question answered", body: "Maria L. asked about Saturday hours", time: "6:12 AM" },
+  ]}
+  details={[
+    { label: "Caller", value: "Sarah M. · (555) 014-2290" },
+    { label: "Needs", value: "Leak over the kitchen after Monday's storm" },
+    { label: "Address", value: "14 Oak Street, Westfield" },
+    { label: "Booked", value: "Roof inspection, Thursday 10:00 AM" },
+    { label: "Next step", value: "Confirmation text sent to Sarah" },
   ]}
   client:visible
 />

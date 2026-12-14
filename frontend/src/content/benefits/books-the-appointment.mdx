@@ -6,6 +6,24 @@ order: 2
 tags: ["ai"]
 ---
 
-import CallBookingDemo from "@/components/AnimatedExamples/CallBookingDemo";
+import FrontDeskMoment from "@/components/AnimatedExamples/FrontDeskMoment";
 
-<CallBookingDemo client:visible />
+<FrontDeskMoment
+  scene="booking"
+  businessName="Your Roofing Co."
+  callTime="Tuesday 6:48 PM"
+  lines={[
+    { who: "desk", at: "0:00", say: "Thanks for calling Your Roofing Co., this is the virtual assistant. This call is recorded. How can I help?" },
+    { who: "caller", at: "0:06", say: "There's a leak over the kitchen. We're at 14 Oak Street." },
+    { who: "desk", at: "0:14", say: "I can have an inspector there Thursday at 10 AM. Does that work?" },
+    { who: "caller", at: "0:20", say: "Perfect, thanks." },
+  ]}
+  day="Thursday"
+  jobs={[
+    { start: 8, hours: 1.5, title: "Gutter estimate", detail: "Maple Ave" },
+    { start: 11.5, hours: 2, title: "Repair visit", detail: "Crew B" },
+  ]}
+  booked={{ start: 10, hours: 1, title: "Roof inspection", detail: "Sarah M. · 14 Oak Street" }}
+  notification="New booking: Sarah M., leak over the kitchen, Thu 10:00 AM."
+  client:visible
+/>

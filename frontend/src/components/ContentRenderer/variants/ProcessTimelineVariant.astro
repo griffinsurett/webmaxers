@@ -4,7 +4,8 @@
  * Process Timeline Variant — a process told step by step, 50/50:
  *
  *   • LEFT  — the section heading, then a vertical timeline of the steps
- *     (the white Webmaxxers mark as each marker, linking to its card). It is
+ *     (a small dot as each marker, linking to its card; the current step's
+ *     dot becomes the white Webmaxxers mark). It is
  *     sticky (CSS), like the benefits card stack: it stays in view while the
  *     cards scroll past, and the step whose card is mid-screen lights up with
  *     the line filled down to it.
@@ -124,9 +125,23 @@ const stepId = (i: number) => `${id}-step-${i + 1}`;
     background: var(--color-bg);
     transition: filter 0.3s ease, transform 0.3s ease;
   }
-  /* Fade the mark, not the marker, so its solid backing still hides the line. */
+  /* Only the current step shows the mark; the others show a small dot. The
+     marker keeps its solid backing, so it still hides the line behind it. */
   .process-nav__marker img {
-    opacity: 0.35;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .process-nav__marker::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-heading) 35%, transparent);
+    background: var(--color-bg);
     transition: opacity 0.3s ease;
   }
   .process-nav__title {
@@ -137,7 +152,8 @@ const stepId = (i: number) => `${id}-step-${i + 1}`;
   .process-nav__link:focus-visible .process-nav__title {
     color: color-mix(in srgb, var(--color-heading) 75%, transparent);
   }
-  .process-nav__link[data-active] .process-nav__marker img { opacity: 1; }
+  .process-nav__link[data-active] .process-nav__marker img { opacity: 1; transform: none; }
+  .process-nav__link[data-active] .process-nav__marker::after { opacity: 0; }
   .process-nav__link[data-active] .process-nav__marker {
     transform: scale(1.12);
     filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-accent) 70%, transparent));
@@ -150,6 +166,7 @@ const stepId = (i: number) => `${id}-step-${i + 1}`;
     .process-nav__fill,
     .process-nav__marker,
     .process-nav__marker img,
+    .process-nav__marker::after,
     .process-nav__title { transition: none; }
   }
 </style>

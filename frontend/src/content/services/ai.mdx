@@ -29,8 +29,21 @@ footerCta:
   closing: "Callers are told it's AI."
   closingStrong: "You stay in control of what it says."
   secondaryCta:
-    text: "See how it works"
-    link: "#process"
+    text: "Get my free AI automation audit"
+    link: "#free-audit"
+  # Testimonial circles beside the buttons, linking to this page's testimonials.
+  clientsLink: "#ai-testimonials"
+# The free audit's popup (links to #free-audit open it).
+audit:
+  name: "Free AI automation audit"
+  title: "Get your free AI automation audit."
+  description: "We look at how your business runs today, from calls and inquiries to booking, follow-ups and the busywork in between, then show you where AI could save time and win more work."
+  fields: ["name", "email", "phone", "company", "challenge"]
+  phoneRequired: true
+  sent:
+    title: "Got it. Let's find a time."
+    text: "Every business runs differently, so the audit happens on a short call. Pick a time that works and we'll walk through how your business runs and where AI could help."
+    booking: true
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
@@ -51,6 +64,7 @@ import { contactCtaData } from "@/content/siteData";
   title="Stop losing jobs to voicemail."
   description="Your AI agent answers calls and inquiries, books the appointment and texts you the summary while you're busy."
   primaryCTA={{ text: "Book a free call", link: contactCtaData.link }}
+  secondaryCTA={{ text: "Get my free audit", link: "#free-audit" }}
   checklist={[
     "Answers calls, texts and website inquiries",
     "Books appointments on your calendar",
@@ -162,11 +176,9 @@ import { contactCtaData } from "@/content/siteData";
 
 <CtaPanel
   id="ai-cta"
-  eyebrow="Free call"
-  heading={["See how it would", "handle your calls."]}
-  text="On a free call we walk through how the agent would answer your actual inquiries, what it would ask and when it would hand off to you."
-  prompt="No obligation after the call."
-  primary={{ text: "Book the free call", link: contactCtaData.link }}
+  heading={["Still wondering", "about AI agents?"]}
+  text="There's a full list of answers on what the agent says, what it costs and how callers react. If yours isn't there, send it over and we'll answer it personally."
+  primary={{ text: "Ask your question", link: "/contact-us" }}
   secondary={{ text: "Browse all FAQs", link: "/faq" }}
 />
 

@@ -1,8 +1,9 @@
 // src/components/LoopTemplates/CardCarousel.tsx
 /**
  * Card Carousel — a horizontal, scroll-snapping row of cards with previous /
- * next buttons on either side, vertically centred on the row. Outside the row
- * from xl, over its edges below that. A button hides at its end of the row. The cards are server-rendered and passed in as
+ * next buttons vertically centred on the row, each sitting on the row's edge
+ * (half over the first / last visible card, half in the margin). A button
+ * hides at its end of the row. The cards are server-rendered and passed in as
  * children (a list whose items are the slides); this island only adds the
  * buttons, which move one card at a time and disable at either end. The row
  * also scrolls by swipe, trackpad or keyboard (it is focusable), and works
@@ -53,7 +54,7 @@ export default function CardCarousel({ children, label }: CardCarouselProps) {
   };
 
   const buttonClass = [
-    "absolute top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-heading/15 bg-bg/70 text-heading backdrop-blur-sm transition-[color,border-color,opacity] xl:h-12 xl:w-12 xl:bg-transparent xl:backdrop-blur-none",
+    "absolute top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-heading/15 bg-bg text-heading shadow-lg shadow-black/40 transition-[color,border-color,opacity] xl:h-12 xl:w-12",
     "hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-0",
   ].join(" ");
 
@@ -70,7 +71,7 @@ export default function CardCarousel({ children, label }: CardCarouselProps) {
       </div>
       <button
         type="button"
-        className={`${buttonClass} left-3 xl:-left-16`}
+        className={`${buttonClass} left-0 -translate-x-1/2`}
         onClick={() => step(-1)}
         disabled={atStart}
         aria-label="Previous"
@@ -79,7 +80,7 @@ export default function CardCarousel({ children, label }: CardCarouselProps) {
       </button>
       <button
         type="button"
-        className={`${buttonClass} right-3 xl:-right-16`}
+        className={`${buttonClass} right-0 translate-x-1/2`}
         onClick={() => step(1)}
         disabled={atEnd}
         aria-label="Next"

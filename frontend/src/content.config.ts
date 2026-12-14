@@ -35,6 +35,34 @@ const footerCtaSchema = z
     closingStrong: z.string().optional(),
     primaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
     secondaryCta: z.object({ text: z.string(), link: z.string() }).optional(),
+    clientsLink: z.string().optional(),
+  })
+  .optional();
+
+/** A service's free audit, requested through the audit popup (FreeAudit).
+ *  Any link to `#free-audit` on the page opens it with this audit chosen. */
+const auditSchema = z
+  .object({
+    /** The audit's name, sent with the request ("Free website review"). */
+    name: z.string(),
+    /** The popup's heading. */
+    title: z.string(),
+    /** What the visitor gets, under the heading. */
+    description: z.string(),
+    /** The form's fields, in order (FreeAudit.astro defines each one). Ask
+     *  only what the audit needs; everything else waits for the call. */
+    fields: z
+      .array(z.enum(["name", "email", "phone", "company", "website", "serviceArea", "mainService", "challenge"]))
+      .default(["name", "email", "company", "website"]),
+    /** Make the phone number required (an audit done on a call). */
+    phoneRequired: z.boolean().default(false),
+    /** The popup after the request is sent: what happens next. */
+    sent: z.object({
+      title: z.string(),
+      text: z.string(),
+      /** Offer to book the call right away (the site's booking link). */
+      booking: z.boolean().default(false),
+    }),
   })
   .optional();
 
@@ -290,6 +318,8 @@ export const collections = {
         included: z.array(z.string()).optional(),
         /** This service's footer call to action. See footerCtaSchema. */
         footerCta: footerCtaSchema,
+        /** This service's free audit. See auditSchema. */
+        audit: auditSchema,
       }),
   }),
 

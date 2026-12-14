@@ -489,19 +489,19 @@ URL: https://webmaxxers.com/services
 
 ---
 
-### SEO, AEO & GEO Visibility
+### AI Visibility & Local SEO for Small Businesses
 URL: https://webmaxxers.com/visibility
-> Get found on Google and in AI answers. Our free check shows who ChatGPT and Google recommend instead of you, and what to fix.
+> Get recommended in ChatGPT and AI answers, and found on Google with local SEO. Our free check shows who AI and Google pick instead of you, and what to fix.
 
-Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it.
+Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it with AI visibility work backed by local SEO.
 
-When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make those tools more likely to include you, then track whether the calls actually increase.
+When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make AI tools more likely to name you, with the SEO that keeps you ranking on Google, then track whether the calls actually increase.
 
-What changes when customers ask AI who to hire.
+What changes when customers ask AI, or search Google, who to hire.
 
 Four steps, built around one goal: more customers finding and calling you.
 
-Straight answers on timelines, cost, guarantees and what happens if you wait.
+Straight answers on AI visibility, SEO, timelines, cost and what happens if you wait.
 
 Be the business customers and AI name.
 
@@ -527,13 +527,35 @@ URL: https://webmaxxers.com/websites
 
 Fast, clear websites that turn visitors into calls and booked jobs.
 
+A site that generates leads loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built.
+
+Six steps from a free review to a site that keeps bringing in work.
+
+Straight answers on what's included, redesigns, hosting and security.
+
 Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
 
 Some of the tools and platforms behind the AI agents, search visibility and websites we build.
 
+How it works.
+
+Questions owners ask before a new site.
+
 Your website should help with things like this.
 
 Stay Informed. Read Our Latest Insights.
+
+- We look at your current site (or your business, if you don't have one) and show you what's costing you calls.
+
+- We map the pages your business needs and give you a clear price before any work starts.
+
+- A custom design that matches your business, written for your customers.
+
+- We build it fast, mobile-first and ready to bring in work.
+
+- We test everything, go live and make sure Google can find the new site.
+
+- We keep it fast, secure and up to date after launch, so it keeps working for you.
 
 ---
 
@@ -566,7 +588,7 @@ Your website is built to support change and expansion over time. As your busines
 **Designed to Stand Out on Every Device**
 Your website looks great and feels easy to use on phones, tablets, laptops, and desktops. No pinching, zooming, or awkward layouts — just a smooth experience that makes it easy for visitors to stay engaged and take action.
 
-**Found in the Map Pack**
+**Local SEO for the Map Pack**
 For local searches, the map listings get the calls. We complete your Google Business Profile and keep your name, phone and services matching everywhere, so Google and AI tools trust what they find.
 
 **Future-Ready & AI-Prepared**
@@ -706,7 +728,7 @@ Yes. Each practice area gets its own page that explains it in plain language, wh
 Yes. Commercial buyers like facility managers look for different things than homeowners, so commercial services get their own pages and their own way to request a quote.
 
 **Do you do SEO?**
-Yes. Technical SEO, on-page work, local SEO and your Google Business Profile are all part of our visibility service, which also gets your business into AI answers from ChatGPT, Perplexity and Google AI Overviews.
+Yes, with a catch: SEO has changed, so we do what works now, not the outdated tactics many agencies still sell. That means technical SEO, site speed, local pages, your Google Business Profile and matching business details, the same signals AI tools lean on when they decide who to recommend. It helps you rank on Google and get named in ChatGPT, Perplexity and Google AI Overviews.
 
 **Do you follow attorney advertising rules?**
 We write plain, factual copy and avoid claims like \\
@@ -782,6 +804,9 @@ It transfers the call to you or someone on your team. You set the rules for when
 
 **What's included in your ongoing support?**
 Ongoing support can include hosting, monitoring, backups, security updates, performance checks, software updates, and content or technical help when needed. The exact support path depends on whether you need lightweight care or more hands-on help.
+
+**What's the difference between SEO and AI visibility?**
+SEO gets your site ranked in Google's list of links. AI visibility gets your business named when someone asks ChatGPT, Perplexity or Google's AI Overviews who to hire. More customers now start with AI, so we lead with AI visibility and keep the SEO underneath it strong.
 
 **Who controls what the AI agent says?**
 You do. You decide what it says, what it asks, when it hands off to your team, and how caller data is handled.
@@ -987,15 +1012,15 @@ Stay Informed. Read Our Latest Insights.
 **Visibility**
 Get found on Google, in AI Overviews, and in ChatGPT answers.
 
-Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it.
+Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it with AI visibility work backed by local SEO.
 
-When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make those tools more likely to include you, then track whether the calls actually increase.
+When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make AI tools more likely to name you, with the SEO that keeps you ranking on Google, then track whether the calls actually increase.
 
-What changes when customers ask AI who to hire.
+What changes when customers ask AI, or search Google, who to hire.
 
 Four steps, built around one goal: more customers finding and calling you.
 
-Straight answers on timelines, cost, guarantees and what happens if you wait.
+Straight answers on AI visibility, SEO, timelines, cost and what happens if you wait.
 
 Be the business customers and AI name.
 
@@ -1018,13 +1043,35 @@ Fast, clear websites that turn visitors into calls and booked jobs.
 
 Fast, clear websites that turn visitors into calls and booked jobs.
 
+A site that generates leads loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built.
+
+Six steps from a free review to a site that keeps bringing in work.
+
+Straight answers on what's included, redesigns, hosting and security.
+
 Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
 
 Some of the tools and platforms behind the AI agents, search visibility and websites we build.
 
+How it works.
+
+Questions owners ask before a new site.
+
 Your website should help with things like this.
 
 Stay Informed. Read Our Latest Insights.
+
+- We look at your current site (or your business, if you don't have one) and show you what's costing you calls.
+
+- We map the pages your business needs and give you a clear price before any work starts.
+
+- A custom design that matches your business, written for your customers.
+
+- We build it fast, mobile-first and ready to bring in work.
+
+- We test everything, go live and make sure Google can find the new site.
+
+- We keep it fast, secure and up to date after launch, so it keeps working for you.
 
 ### By the numbers
 

@@ -116,6 +116,9 @@ export interface ClosingCta {
   closingStrong?: string;
   primaryCta?: CtaLink;
   secondaryCta?: CtaLink;
+  /** Show the testimonial circles beside the main button, linking here
+   *  (the page's testimonials section). */
+  clientsLink?: string;
 }
 
 /**

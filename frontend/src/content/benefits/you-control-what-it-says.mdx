@@ -6,11 +6,19 @@ order: 5
 tags: ["ai"]
 ---
 
-import AIChatSimulation from "@/components/AnimatedExamples/AIChatSimulation";
+import FrontDeskMoment from "@/components/AnimatedExamples/FrontDeskMoment";
 
-<AIChatSimulation
-  title="AI Agent"
-  status="Disclosure on every call"
-  message="Hi, you've reached Your Roofing Co. I'm an AI assistant, and this call may be recorded. How can I help today?"
+<FrontDeskMoment
+  scene="settings"
+  businessName="Your Roofing Co."
+  callTime="Friday 4:05 PM"
+  greeting="Thanks for calling Your Roofing Co., this is the virtual assistant. This call is recorded. How can I help?"
+  questions={["What's going on?", "Address", "Is it leaking now?", "Best time to visit"]}
+  transfers={["Caller asks for a person", "Active emergency", "Insurance or billing"]}
+  lines={[
+    { who: "desk", at: "0:00", say: "Thanks for calling Your Roofing Co., this is the virtual assistant. This call is recorded. How can I help?" },
+    { who: "caller", at: "0:05", say: "Can I talk to a real person about my bill?" },
+    { who: "desk", at: "0:09", say: "Of course. I'll put you through to the office now." },
+  ]}
   client:visible
 />

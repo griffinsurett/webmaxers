@@ -6,7 +6,8 @@
  * The curtain (one screen tall) holds the closing call to action, laid out
  * like the homepage story's reveal: the page's own (`cta`, e.g. a service's
  * `footerCta`) over the sitewide `closingCtaData`, the main button defaulting
- * to `contactCtaData`. At its foot,
+ * to `contactCtaData`. With `clientsLink` the testimonial circles join the
+ * row. At its foot,
  * the legal bar: copyright over the DBA notice on the left, the social
  * profiles above the legal pages and "Your Privacy Choices" on the right. A
  * brand-blue glow rises from the bottom as the curtain scrolls in (the glow
@@ -21,6 +22,7 @@
 import Button from "@/components/Button/Button";
 import Logo from "@/components/Logo/Logo.astro";
 import FooterLegalBar from "@/components/FooterLegalBar.astro";
+import CtaWithClients from "@/components/CtaWithClients.astro";
 import { closingCtaData, contactCtaData, type ClosingCta } from "@/content/siteData";
 
 interface Props {
@@ -58,27 +60,39 @@ const linkAttrs = (link: string) =>
           {cta.closingStrong && <strong class="font-semibold text-heading">{cta.closingStrong}</strong>}
         </p>
       )}
-      <div class="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
-        <Button
-          href={primary.link}
-          variant="primary"
-          size="lg"
-          rightIcon="lu:arrow-up-right"
-          {...linkAttrs(primary.link)}
-        >
-          {primary.text}
-        </Button>
-        {cta.secondaryCta && (
+      {cta.clientsLink ? (
+        <CtaWithClients
+          id="footer-cta"
+          class="mt-12"
+          ctaText={primary.text}
+          ctaLink={primary.link}
+          secondaryText={cta.secondaryCta?.text}
+          secondaryLink={cta.secondaryCta?.link}
+          clientsLink={cta.clientsLink}
+        />
+      ) : (
+        <div class="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
           <Button
-            href={cta.secondaryCta.link}
-            variant="arrow"
+            href={primary.link}
+            variant="primary"
             size="lg"
-            {...linkAttrs(cta.secondaryCta.link)}
+            rightIcon="lu:arrow-up-right"
+            {...linkAttrs(primary.link)}
           >
-            {cta.secondaryCta.text}
+            {primary.text}
           </Button>
-        )}
-      </div>
+          {cta.secondaryCta && (
+            <Button
+              href={cta.secondaryCta.link}
+              variant="arrow"
+              size="lg"
+              {...linkAttrs(cta.secondaryCta.link)}
+            >
+              {cta.secondaryCta.text}
+            </Button>
+          )}
+        </div>
+      )}
     </div>
 
     <FooterLegalBar />

@@ -6,11 +6,16 @@ order: 3
 tags: ["ai"]
 ---
 
-import AIChatSimulation from "@/components/AnimatedExamples/AIChatSimulation";
+import FrontDeskMoment from "@/components/AnimatedExamples/FrontDeskMoment";
 
-<AIChatSimulation
-  title="AI Agent"
-  status="Handing off to your team"
-  message="That's a great question for the team. I'm connecting you with Mike now, and I've passed along your address and details so you won't have to repeat them."
+<FrontDeskMoment
+  scene="handoff"
+  businessName="Your Roofing Co."
+  callTime="Wednesday 2:18 PM"
+  lines={[
+    { who: "caller", at: "0:05", say: "My insurance adjuster wants to talk with whoever looked at the storm damage." },
+    { who: "desk", at: "0:12", say: "That's one for Mike. I'm putting you through now with your claim details." },
+  ]}
+  note="Insurance claim: adjuster wants to discuss storm damage at 14 Oak Street. Claim #4471."
   client:visible
 />

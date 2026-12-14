@@ -71,6 +71,9 @@ export interface FormWrapperProps {
   reloadOnSuccess?: boolean;
 
   successMessage?: string;
+  /** Native submission: where Formspree returns the visitor (default: this
+   *  page). Relative to this page, e.g. "#sent". */
+  nextUrl?: string;
   errorMessage?: string;
   loadingMessage?: string;
   resetOnSuccess?: boolean;
@@ -100,6 +103,7 @@ export default function FormWrapper({
   formspreeFormName,
   formspreeExcludeKeys = [],
   successMessage = "Thanks — your message has been sent. We'll be in touch shortly.",
+  nextUrl,
   errorMessage = "Something went wrong sending your message. Please try again.",
   loadingMessage = "Sending your message…",
   resetOnSuccess = true,
@@ -123,9 +127,9 @@ export default function FormWrapper({
 
   useEffect(() => {
     if (typeof window !== "undefined" && shouldUseNativeSubmission) {
-      setCurrentUrl(window.location.href);
+      setCurrentUrl(nextUrl ? new URL(nextUrl, window.location.href).href : window.location.href);
     }
-  }, [shouldUseNativeSubmission]);
+  }, [shouldUseNativeSubmission, nextUrl]);
   const [message, setMessage] = useState<string>("");
   // Per-field error map + terms error, keyed by field name.
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -278,7 +282,7 @@ export default function FormWrapper({
           {...common}
           options={field.options ?? []}
           placeholder={field.placeholder}
-          defaultValue=""
+          defaultValue={field.defaultValue ?? ""}
         />
       );
     }

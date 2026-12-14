@@ -16,8 +16,8 @@ included:
   - "Site speed"
   - "Local service and town pages"
 seo:
-  metaTitle: "SEO, AEO & GEO Visibility | Webmaxxers"
-  metaDescription: "Get found on Google and in AI answers. Our free check shows who ChatGPT and Google recommend instead of you, and what to fix."
+  metaTitle: "AI Visibility & Local SEO for Small Businesses | Webmaxxers"
+  metaDescription: "Get recommended in ChatGPT and AI answers, and found on Google with local SEO. Our free check shows who AI and Google pick instead of you, and what to fix."
 # Old capability page (removed).
 redirectFrom:
   - "/capabilities/seo"
@@ -29,8 +29,20 @@ footerCta:
   closing: "No guaranteed rankings."
   closingStrong: "Just the process that gives you the best shot."
   secondaryCta:
-    text: "Get my free AI-visibility check"
-    link: "/contact-us"
+    text: "Get my free AI-visibility audit"
+    link: "#free-audit"
+  # Testimonial circles beside the buttons, linking to this page's testimonials.
+  clientsLink: "#visibility-testimonials"
+# The free audit's popup (links to #free-audit open it).
+audit:
+  name: "Free AI-visibility audit"
+  title: "Get your free AI-visibility audit."
+  description: "We ask ChatGPT, Perplexity and Google the questions your customers ask, then show you who gets recommended and where you stand."
+  fields: ["name", "email", "company", "website", "serviceArea", "mainService", "phone"]
+  sent:
+    title: "Got it. Your audit is on its way."
+    text: "We'll run your customers' questions through ChatGPT, Perplexity and Google and email you what we find. Want to go over it together? Book a call any time."
+    booking: true
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
@@ -39,6 +51,7 @@ import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
 import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
+import { contactCtaData } from "@/content/siteData";
 
 {/* The page, section by section, built to sell the free AI-visibility check:
     hero → the scroll story (why customers aren't finding you) lifting off the
@@ -49,10 +62,11 @@ import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
 
 <FrontPageHero
   title="Get found when customers ask AI."
-  description="Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it."
-  primaryCTA={{ text: "Get my free check", link: "/contact-us" }}
+  description="Customers now ask ChatGPT and Google who to hire. We show you who gets recommended instead of you, then fix it with AI visibility work backed by local SEO."
+  primaryCTA={{ text: "Book a free call", link: contactCtaData.link }}
+  secondaryCTA={{ text: "Get my free audit", link: "#free-audit" }}
   checklist={[
-    "Google results and the map pack",
+    "Local SEO for Google and the map pack",
     "ChatGPT, Perplexity and AI Overviews",
     "Measured in calls, not clicks",
   ]}
@@ -74,12 +88,12 @@ import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
       variant="ScrollStoryVariant"
       id="visibility-story"
       revealTitle="Get on the list customers see."
-      revealLead="Search and AI visibility that brings in calls."
+      revealLead="AI visibility and SEO that bring in calls."
       revealText="We run the questions your customers ask in ChatGPT, Perplexity and Google, show you exactly who appears and why, then fix what keeps you off the list."
       revealClosing="No one can guarantee a ranking or an AI citation."
       revealClosingStrong="We follow the process that gives you the best shot."
-      ctaText="Run my free check"
-      ctaLink="/contact-us"
+      ctaText="Get my free audit"
+      ctaLink="#free-audit"
       stats={query("stats").orderBy(sortByOrder())}
     />
   </div>
@@ -94,7 +108,7 @@ import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
         id="benefits"
         title="What changes"
         heading="Be the business customers and AI name."
-        description="When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make those tools more likely to include you, then track whether the calls actually increase."
+        description="When people ask AI or search Google for a local service, only a few businesses get mentioned. We work on the pieces that make AI tools more likely to name you, with the SEO that keeps you ranking on Google, then track whether the calls actually increase."
       />
     </div>
   </CurtainReveal>
@@ -113,25 +127,25 @@ import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
   variant="ComparisonVariant"
   id="comparison"
   title="From invisible to recommended."
-  description="What changes when customers ask AI who to hire."
+  description="What changes when customers ask AI, or search Google, who to hire."
   beforeLabel="Right now"
   afterLabel="With Webmaxxers"
-  ctaText="See who AI picks"
-  ctaLink="/contact-us"
+  ctaText="Book a free call"
+  ctaLink={contactCtaData.link}
   clientsLink="#visibility-testimonials"
 />
 
 <ContentRenderer
   items={[
     {
-      title: "Free AI-visibility check",
+      title: "Free AI-visibility audit",
       description: "We ask ChatGPT, Perplexity and Google the questions your customers ask, then show you who gets recommended and where you stand.",
       points: ["Your customers' real questions tested", "ChatGPT, Perplexity and Google compared", "The competitors getting named", "Where you stand today"],
     },
     {
       title: "Full review",
       description: "We look at everything that affects whether Google and AI tools can find and trust your business.",
-      points: ["AI crawler access", "Google Business Profile", "Business details across listings", "Site content and schema", "Reviews and local pages"],
+      points: ["AI crawler access", "Technical SEO and site speed", "Google Business Profile", "Business details across listings", "Site content and schema", "Reviews and local pages"],
     },
     {
       title: "Priority fixes",
@@ -156,17 +170,15 @@ import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
   variant="AccordionVariant"
   id="visibility-faq"
   heading="Questions owners ask before they start."
-  description="Straight answers on timelines, cost, guarantees and what happens if you wait."
+  description="Straight answers on AI visibility, SEO, timelines, cost and what happens if you wait."
   showCollectionCta={false}
 />
 
 <CtaPanel
   id="visibility-cta"
-  eyebrow="Free AI-visibility check"
-  heading={["See who AI recommends", "instead of you."]}
-  text="The free check shows the businesses getting the calls you're missing, and what it would take to be one of them."
-  prompt="No obligation after the check."
-  primary={{ text: "Get my free check", link: "/contact-us" }}
+  heading={["Something we", "didn't cover?"]}
+  text="There's a full list of answers on Google, AI answers, timelines and cost. If yours isn't there, send it over and we'll answer it personally."
+  primary={{ text: "Ask your question", link: "/contact-us" }}
   secondary={{ text: "Browse all FAQs", link: "/faq" }}
 />
 

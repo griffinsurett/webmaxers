@@ -6,10 +6,24 @@ order: 3
 tags: ["outcomes"]
 ---
 
-import CallBookingDemo from "@/components/AnimatedExamples/CallBookingDemo";
+import FrontDeskMoment from "@/components/AnimatedExamples/FrontDeskMoment";
 
-<CallBookingDemo
-  need="Needs a quote this week"
-  appointment="Consultation"
+<FrontDeskMoment
+  scene="booking"
+  businessName="Your Business"
+  callTime="Tuesday 6:48 PM"
+  lines={[
+    { who: "desk", at: "0:00", say: "Thanks for calling Your Business, this is the virtual assistant. How can I help?" },
+    { who: "caller", at: "0:05", say: "I need a quote this week. Do you have any openings?" },
+    { who: "desk", at: "0:12", say: "We can do Thursday at 10 AM for a consultation. Should I book it?" },
+    { who: "caller", at: "0:18", say: "Yes, please." },
+  ]}
+  day="Thursday"
+  jobs={[
+    { start: 8, hours: 1.5, title: "Site visit", detail: "Maple Ave" },
+    { start: 11.5, hours: 2, title: "Project work" },
+  ]}
+  booked={{ start: 10, hours: 1, title: "Consultation", detail: "Sarah M. · quote this week" }}
+  notification="New booking: Sarah M., needs a quote this week, Thu 10:00 AM."
   client:visible
 />

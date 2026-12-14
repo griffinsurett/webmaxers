@@ -3,7 +3,7 @@
  * "Stay in control" demo: someone on the team asks for a change in plain
  * words, the AI assistant connected to the site makes it, and the live page
  * updates, with no developer ticket. Same panel style and step loop as
- * CallBookingDemo.
+ * SearchRankingDemo.
  */
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";

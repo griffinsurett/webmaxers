@@ -25,8 +25,7 @@ const storyLines = [
 //   caseStudies: "Some of the businesses we've helped" and the story's
 //                "View case studies" link
 //   benefits:    "What changes for your business."
-//   industries:  "Built for businesses like yours."
-const show = { caseStudies: false, benefits: false, industries: false };
+const show = { caseStudies: false, benefits: false };
 
 const comparisonRows = [
   { before: "A website that looks fine but doesn't bring in work", after: "A website built to turn visitors into calls" },
@@ -102,6 +101,21 @@ const comparisonRows = [
       clientsLink="#home-testimonials"
     />
 
+    <ContentRenderer
+      query={byTag("industries", "who-we-help").orderBy(sortByOrder())}
+      variant="IndustryCardsVariant"
+      id="who-we-help"
+      title="Built for businesses like yours."
+      description="See what growth looks like in your industry."
+      columns={4}
+      more={{
+        eyebrow: "Not on the list?",
+        heading: "Don't see your industry?",
+        text: "These are the industries we know best, not the only ones we work with. Every business is different, so we'll look at how yours wins work and figure out what would bring you more of it. Tell us what you do and we'll tell you honestly whether we're a good match.",
+        primary: { text: "Ask about your industry", link: quoteCtaData.link },
+      }}
+    />
+
     {show.caseStudies && (
       <ContentRenderer
         query={query("projects").where(whereExists("clientFeedback")).orderBy(sortByOrder())}
@@ -123,10 +137,8 @@ const comparisonRows = [
 
     <CtaPanel
       id="faq-next-step"
-      eyebrow="Still have questions?"
       heading={["Didn't see yours?", "Just ask."]}
       text="There's a full list of answers on AI agents, visibility, websites, pricing and support. If yours isn't there, send it over and we'll answer it personally."
-      prompt="Find your answer"
       primary={{ text: "Ask your question", link: quoteCtaData.link }}
       secondary={{ text: "Browse all FAQs", link: "/faq" }}
     />
@@ -138,17 +150,6 @@ const comparisonRows = [
         id="benefits"
         title="What changes for your business."
         description="More of the right work coming in, and less busywork keeping everything current."
-      />
-    )}
-
-    {show.industries && (
-      <ContentRenderer
-        query={byTag("industries", "who-we-help").orderBy(sortByOrder())}
-        variant="IconCardsVariant"
-        id="who-we-help"
-        title="Built for businesses like yours."
-        description="See what growth looks like in your industry."
-        columns={3}
       />
     )}
 

@@ -17,7 +17,7 @@ const safeItems = toArray(items);
 <Section
   id={id}
   animate={false}
-  class={`outer-section relative overflow-hidden border-y border-border-soft ${className}`.trim()}
+  class={`outer-section relative overflow-hidden border-y border-border ${className}`.trim()}
 >
   {safeItems.length > 0 && (
     <TechStackSection client:visible technologies={safeItems} />

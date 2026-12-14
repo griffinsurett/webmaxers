@@ -4,7 +4,9 @@
  * CTA With Clients — the centered action row from the homepage hero: the
  * primary button beside the testimonial circles (featured client faces and the
  * happy-client counter, linking to the page's testimonials). Shared by
- * FrontPageHero and ComparisonVariant so both rows stay identical.
+ * FrontPageHero, ComparisonVariant and Footer so the rows stay identical.
+ * With two buttons the circles move to their own line under the buttons, so
+ * the row never holds three calls to action.
  */
 import Button from "@/components/Button/Button";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
@@ -14,10 +16,12 @@ interface Props {
   id: string;
   ctaText?: string;
   ctaLink?: string;
-  /** Quieter second button (ghost), e.g. the hero's secondary action. */
+  /** Quieter second button (the underlined arrow link), e.g. the hero's
+   *  secondary action. */
   secondaryText?: string;
   secondaryLink?: string;
-  /** Show the client circles + counter beside the button (default true). */
+  /** Show the client circles + counter beside the button (default true;
+   *  under the buttons when there is a second button). */
   showClients?: boolean;
   /** Where the client circles link: the page's testimonials section. */
   clientsLink?: string;
@@ -35,21 +39,28 @@ const {
   class: className = "",
 } = Astro.props as Props;
 
+const hasSecondary = Boolean(secondaryText && secondaryLink);
+
 const linkAttrs = (link: string) =>
   /^https?:\/\//.test(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
-<div class:list={["flex flex-wrap items-center justify-center gap-x-8 gap-y-6", className]}>
-  {ctaText && ctaLink && (
-    <Button href={ctaLink} variant="primary" size="lg" rightIcon="lu:arrow-up-right" {...linkAttrs(ctaLink)}>
-      {ctaText}
-    </Button>
-  )}
-  {secondaryText && secondaryLink && (
-    <Button href={secondaryLink} variant="ghost" size="lg" {...linkAttrs(secondaryLink)}>
-      {secondaryText}
-    </Button>
-  )}
+<div class:list={[
+  hasSecondary ? "flex flex-col items-center gap-8" : "flex flex-wrap items-center justify-center gap-x-8 gap-y-6",
+  className,
+]}>
+  <div class={hasSecondary ? "flex flex-wrap items-center justify-center gap-x-8 gap-y-6" : "contents"}>
+    {ctaText && ctaLink && (
+      <Button href={ctaLink} variant="primary" size="lg" rightIcon="lu:arrow-up-right" {...linkAttrs(ctaLink)}>
+        {ctaText}
+      </Button>
+    )}
+    {secondaryText && secondaryLink && (
+      <Button href={secondaryLink} variant="underline" size="lg" {...linkAttrs(secondaryLink)}>
+        {secondaryText}
+      </Button>
+    )}
+  </div>
   {showClients && (
     <ContentRenderer
       query={query("testimonials").where((entry) => entry.data.featured === true).limit(3)}

@@ -1,0 +1,39 @@
+---
+// src/components/ContentRenderer/variants/IndustryCardsVariant.astro
+/**
+ * Industry Cards Variant — a centered header, the industries as cards
+ * (IndustryCard), and an optional box under them (`more`, the shared CtaBox)
+ * for visitors whose industry isn't listed. The page passes the box's copy.
+ */
+import type { BaseVariantProps } from "../ContentRenderer.types";
+import SectionHeading from "@/components/SectionHeading.astro";
+import IndustryCard from "@/components/LoopComponents/IndustryCard.astro";
+import CtaBox, { type Props as CtaBoxProps } from "@/components/CtaBox.astro";
+
+interface Props extends BaseVariantProps {
+  columns?: 2 | 3 | 4;
+  /** The "don't see your industry?" box under the cards. */
+  more?: Omit<CtaBoxProps, "size" | "as" | "class">;
+}
+
+const { items = [], title, description, className = "", id, columns = 4, more } = Astro.props as Props;
+
+const columnClasses = {
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-2 lg:grid-cols-3",
+  4: "md:grid-cols-2 lg:grid-cols-4",
+};
+---
+
+<section id={id} class={`py-24 md:py-32 ${className}`}>
+  <div class="container mx-auto px-6 max-w-6xl">
+    <SectionHeading title={title} description={description} />
+    <ul class={`m-0 p-0 grid grid-cols-1 ${columnClasses[columns]} gap-6`}>
+      {items.map((item) => (
+        <IndustryCard title={item.title} description={item.description} url={item.url} icon={item.icon} />
+      ))}
+    </ul>
+    {more && <CtaBox {...more} size="md" class="mt-6" />}
+  </div>
+</section>
+

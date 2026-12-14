@@ -32,6 +32,8 @@ export interface FieldConfig {
   rows?: number;
   options?: SelectOption[];
   placeholder?: string;
+  /** Initial value (a select's preselected option). */
+  defaultValue?: string;
   /** Grid span helper, mirrors the old containerClassName usage. */
   colSpan?: 1 | 2;
 }
