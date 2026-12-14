@@ -8,6 +8,7 @@
 
 import { resolveImageMetadata, getImageAlt } from "@/utils/images";
 import { getImage } from "astro:assets";
+import Button from "@/components/Button/Button";
 
 export interface Props {
   title: string;
@@ -104,12 +105,11 @@ const dateLabel = displayDate
   {description && <p class="ac-dark__desc">{description}</p>}
 
   {url && (
-    // The site's card link ("Learn more →" on the icon and feature cards).
-    // mt-auto pins it to the card's foot so links in one row line up.
-    <a href={url} class="mt-auto pt-6 self-start inline-flex items-center gap-2 text-heading font-medium no-underline">
+    // The site's underlined arrow link. mt-auto pins it to the card's foot
+    // so links in one row line up.
+    <Button href={url} variant="underline" className="mt-auto pt-6 self-start font-medium">
       Read article<span class="sr-only">: {title}</span>
-      <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-    </a>
+    </Button>
   )}
 </article>
 

@@ -8,7 +8,7 @@
  * own copy. Used under the homepage FAQ ("see more questions, or ask yours").
  *
  * Actions use the site's call-to-action buttons: the main one is the white
- * pill with the up-right arrow, the second the quieter text link beside it.
+ * pill with the up-right arrow, the second the underlined arrow link beside it.
  */
 import Button from "@/components/Button/Button";
 
@@ -67,10 +67,8 @@ const linkAttrs = (link?: string) =>
         {secondary && (
           <Button
             href={secondary.link}
-            variant="link"
+            variant="underline"
             size="lg"
-            rightIcon="lu:arrow-right"
-            className="!text-heading/80 hover:!text-heading hover:!no-underline gap-2"
             {...linkAttrs(secondary.link)}
           >
             {secondary.text}

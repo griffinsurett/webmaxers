@@ -6,6 +6,7 @@
  * item's page pinned to the bottom. Rendered by ChecklistCardsVariant.
  */
 import Icon from "@/components/Icon";
+import Button from "@/components/Button/Button";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 
 export interface Props {
@@ -43,10 +44,9 @@ const { id, title, description, url, icon, lines = [], ctaText = "Learn more" } 
     )}
 
     {url && (
-      <a href={url} class="mt-8 inline-flex items-center gap-2 text-heading font-medium no-underline after:absolute after:inset-0">
+      <Button href={url} variant="arrow" className="mt-8 font-medium after:absolute after:inset-0">
         {ctaText}<span class="sr-only">: {title}</span>
-        <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-      </a>
+      </Button>
     )}
   </article>
 </li>

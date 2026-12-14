@@ -422,6 +422,29 @@ html {
   .link-lg {
     @apply text-lg;
   }
+
+  /* Arrow button (Button variant="arrow"): quiet text action with a right
+     arrow that nudges forward on hover of the link or its card (.group). */
+  .link-arrow {
+    @apply inline-flex items-center gap-2 p-0 bg-transparent font-normal no-underline;
+    @apply text-heading/80 hover:text-heading transition-colors duration-200;
+    @apply focus:ring-0 focus:ring-offset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-heading;
+  }
+
+  .link-arrow > svg:last-child {
+    @apply transition-transform duration-200;
+  }
+
+  .link-arrow:hover > svg:last-child,
+  .group:hover .link-arrow > svg:last-child {
+    @apply translate-x-0.5;
+  }
+
+  /* Underline button (Button variant="underline"): the arrow button with a
+     resting underline that darkens on hover. */
+  .link-underline {
+    @apply underline underline-offset-[6px] decoration-1 decoration-heading/40 hover:decoration-heading;
+  }
 }
 
 @layer utilities {

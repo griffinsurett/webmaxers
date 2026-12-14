@@ -229,10 +229,8 @@ export default function ScrollStory({ lines, reveal = {}, stats = [] }: ScrollSt
           {hasSecondary && (
             <Button
               href={reveal.secondaryCtaLink!}
-              variant="link"
+              variant="arrow"
               size="lg"
-              rightIcon="lu:arrow-right"
-              className="!text-heading/80 hover:!text-heading hover:!no-underline gap-2"
               {...linkAttrs(reveal.secondaryCtaLink)}
             >
               {reveal.secondaryCtaText}

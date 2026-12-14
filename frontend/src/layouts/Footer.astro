@@ -71,10 +71,8 @@ const linkAttrs = (link: string) =>
         {cta.secondaryCta && (
           <Button
             href={cta.secondaryCta.link}
-            variant="link"
+            variant="arrow"
             size="lg"
-            rightIcon="lu:arrow-right"
-            className="!text-heading/80 hover:!text-heading hover:!no-underline gap-2"
             {...linkAttrs(cta.secondaryCta.link)}
           >
             {cta.secondaryCta.text}

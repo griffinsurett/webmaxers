@@ -3,7 +3,8 @@
  * Button Component System
  * 
  * Polymorphic button component that renders as either <button> or <a> based on props.
- * Supports multiple variants (primary, secondary, ghost, link) with consistent API.
+ * Supports multiple variants (primary, secondary, ghost, link, tertiary, arrow,
+ * underline) with consistent API.
  * Uses TypeScript discriminated unions for type safety between button and link modes.
  */
 
@@ -14,6 +15,8 @@ import SecondaryButton from './variants/SecondaryButton';
 import GhostButton from './variants/GhostButton';
 import LinkButton from './variants/LinkButton';
 import TertiaryButton from './variants/TertiaryButton';
+import ArrowButton from './variants/ArrowButton';
+import UnderlineButton from './variants/UnderlineButton';
 
 /**
  * Base props shared by all button variants
@@ -107,6 +110,8 @@ const VARIANT_MAP = {
   ghost: GhostButton,
   link: LinkButton,
   tertiary: TertiaryButton,
+  arrow: ArrowButton,
+  underline: UnderlineButton,
 };
 
 export type ButtonVariant = keyof typeof VARIANT_MAP;
