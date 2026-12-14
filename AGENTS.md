@@ -65,8 +65,10 @@ These are existing integrations inventoried during migration, not new services:
 - Vercel hosting/functions, existing deployment feedback, Web Analytics and
   Speed Insights. Preserve configured security headers and deployment protection.
 - Formspree at `https://formspree.io/f/`, configured by
-  `PUBLIC_FORMSPREE_CONTACT_ID`, `PUBLIC_FORMSPREE_QUOTE_ID` and the existing
-  game's `PUBLIC_FORMSPREE_WINNER_ID`.
+  `PUBLIC_FORMSPREE_CONTACT_ID`, `PUBLIC_FORMSPREE_QUOTE_ID`, the free-audit
+  popups' `PUBLIC_FORMSPREE_AUDIT_VISIBILITY_ID` and
+  `PUBLIC_FORMSPREE_AUDIT_AI_ID`, and the existing game's
+  `PUBLIC_FORMSPREE_WINNER_ID`.
 - Google Tag Manager via `PUBLIC_GTM_ID`, with the existing Google Analytics/Ads
   destinations allowed in `vercel.json`. Preserve consent behavior.
 - Google Translate (`translate.google.com`, `translate.googleapis.com`,

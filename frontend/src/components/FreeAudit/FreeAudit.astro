@@ -4,8 +4,8 @@
  * Free Audit — mounts the audit popup on a service page. The form is for
  * this page's audit only (the service's `audit` frontmatter; each service
  * serves different customers), with the fields that audit asks for, and is
- * sent with the audit's name as a hidden field to the contact form's
- * Formspree endpoint tagged "Free Audit Request". After sending, the popup
+ * sent with the audit's name as a hidden field to that audit's own Formspree
+ * form (the contact form if it has none), tagged "Free Audit Request". After sending, the popup
  * reopens on the audit's "sent" message (and the booking link, if offered).
  * Open it from anywhere on the page with a link to `#free-audit`.
  */
@@ -63,8 +63,14 @@ const library: Record<string, FieldConfig> = {
 
 const fields = (audit?.fields ?? []).map((key) => library[key]).filter(Boolean);
 
-const contactFormId = import.meta.env.PUBLIC_FORMSPREE_CONTACT_ID;
-const formspreeEndpoint = contactFormId ? `https://formspree.io/f/${contactFormId}` : undefined;
+// Each audit has its own Formspree form (its own inbox and autoresponse);
+// a service without one falls back to the contact form.
+const auditFormIds: Record<string, string | undefined> = {
+  visibility: import.meta.env.PUBLIC_FORMSPREE_AUDIT_VISIBILITY_ID,
+  ai: import.meta.env.PUBLIC_FORMSPREE_AUDIT_AI_ID,
+};
+const formId = auditFormIds[serviceId] ?? import.meta.env.PUBLIC_FORMSPREE_CONTACT_ID;
+const formspreeEndpoint = formId ? `https://formspree.io/f/${formId}` : undefined;
 ---
 
 {audit && (

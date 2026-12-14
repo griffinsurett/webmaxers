@@ -7,8 +7,8 @@
  * or by landing on the page with that hash. Copy and fields arrive as props
  * from FreeAudit.astro; this component only owns the open state.
  *
- * The form posts natively to Formspree (the contact form has reCAPTCHA, which
- * refuses AJAX), so Formspree handles the round trip and returns to the page
+ * The form posts natively to Formspree (works whether or not the form has
+ * reCAPTCHA, which refuses AJAX), so Formspree handles the round trip and returns to the page
  * at `#free-audit-sent`, which reopens the popup on the "sent" message (with
  * the booking button when the audit offers one).
  */
