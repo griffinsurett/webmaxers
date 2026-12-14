@@ -1,0 +1,84 @@
+---
+// src/components/FreeAudit/FreeAudit.astro
+/**
+ * Free Audit — mounts the audit popup on a service page. The form is for
+ * this page's audit only (the service's `audit` frontmatter; each service
+ * serves different customers), with the fields that audit asks for, and is
+ * sent with the audit's name as a hidden field to the contact form's
+ * Formspree endpoint tagged "Free Audit Request". After sending, the popup
+ * reopens on the audit's "sent" message (and the booking link, if offered).
+ * Open it from anywhere on the page with a link to `#free-audit`.
+ */
+import FreeAuditDialog from "./FreeAuditDialog";
+import type { FieldConfig } from "@/components/Form/fields";
+import { getEntry } from "astro:content";
+import { contactCtaData } from "@/content/siteData";
+
+interface Props {
+  /** The service whose audit this page offers. */
+  serviceId: string;
+}
+
+const { serviceId } = Astro.props as Props;
+
+const service = await getEntry("services", serviceId);
+const audit = (service?.data as { audit?: any } | undefined)?.audit as
+  | {
+      name: string;
+      title: string;
+      description: string;
+      fields: string[];
+      phoneRequired: boolean;
+      sent: { title: string; text: string; booking: boolean };
+    }
+  | undefined;
+
+/** Every field an audit can ask for; each audit lists the ones it needs. */
+const library: Record<string, FieldConfig> = {
+  name: { name: "name", label: "Your Name", type: "text", required: true, minLength: 2, autoComplete: "name", colSpan: 1 },
+  email: { name: "email", label: "Email Address", type: "email", required: true, autoComplete: "email", colSpan: 1 },
+  phone: {
+    name: "phone",
+    label: audit?.phoneRequired ? "Phone Number" : "Phone Number (optional)",
+    type: "tel",
+    required: audit?.phoneRequired,
+    autoComplete: "tel",
+    pattern: "[0-9]{10,}",
+    errorMessage: "Enter a phone number with at least 10 digits.",
+    colSpan: 1,
+  },
+  company: { name: "company", label: "Business Name", type: "text", required: true, autoComplete: "organization", colSpan: 1 },
+  website: { name: "website", label: "Website", type: "text", autoComplete: "url", hint: "Leave blank if you don't have one yet.", colSpan: 1 },
+  serviceArea: { name: "serviceArea", label: "City or Service Area", type: "text", required: true, autoComplete: "address-level2", colSpan: 1 },
+  mainService: { name: "mainService", label: "Main Service You Want to Be Found For", type: "text", required: true, colSpan: 2 },
+  challenge: {
+    name: "challenge",
+    label: "What takes up most of your team's time, or where do leads slip through?",
+    type: "textarea",
+    required: true,
+    rows: 4,
+    colSpan: 2,
+  },
+};
+
+const fields = (audit?.fields ?? []).map((key) => library[key]).filter(Boolean);
+
+const contactFormId = import.meta.env.PUBLIC_FORMSPREE_CONTACT_ID;
+const formspreeEndpoint = contactFormId ? `https://formspree.io/f/${contactFormId}` : undefined;
+---
+
+{audit && (
+  <FreeAuditDialog
+    client:idle
+    audit={audit.name}
+    title={audit.title}
+    description={audit.description}
+    fields={fields}
+    formspreeEndpoint={formspreeEndpoint}
+    sent={{
+      title: audit.sent.title,
+      text: audit.sent.text,
+      booking: audit.sent.booking ? { text: contactCtaData.text, link: contactCtaData.link } : undefined,
+    }}
+  />
+)}
