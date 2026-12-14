@@ -1,6 +1,7 @@
 // backend/src/services/conversation/stages.ts
 // The stage machine. Stages are decided by CODE from the slots, never by the model, so a
 // manipulated model (or visitor) cannot skip ahead or jump to a later stage.
+import { currentBrand } from '../../config/brands.js';
 import { missingRequired, type Slots } from './slots.js';
 
 export const STAGES = ['greet', 'intake', 'competitors', 'research', 'blueprint', 'refine', 'close'] as const;
@@ -38,8 +39,8 @@ export function nextStage({ stage, slots, turnsInStage }: StageContext): Stage {
   return stage;
 }
 
-export const GREETING =
-  "Hi, I'm the Webmaxxers Blueprint Agent. In a few quick questions I'll map out the pages your website should have, and show you a clear price for each one. To start: what's your business called, and what do you do?";
+export const greeting = () =>
+  `Hi, I'm the ${currentBrand().name} Blueprint Agent. In a few quick questions I'll map out the pages your website should have, and show you a clear price for each one. To start: what's your business called, and what do you do?`;
 
 export const READY_FOR_RESEARCH =
   "Thanks, that's everything I need. I'm going to look at the competition now and put your blueprint together.";

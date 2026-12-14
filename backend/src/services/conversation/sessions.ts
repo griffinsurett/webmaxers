@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { config } from '../../config/index.js';
 import { pool } from '../../db/index.js';
 import { emptySlots, type Slots } from './slots.js';
-import { GREETING, type Stage } from './stages.js';
+import { greeting, type Stage } from './stages.js';
 import type { ConversationState } from './engine.js';
 import type { ResearchRecord } from '../research/job.js';
 import type { Blueprint } from '../blueprint/types.js';
@@ -50,7 +50,7 @@ export async function createSession(ip: string): Promise<{ id: string; state: Co
   const state: ConversationState = {
     stage: 'greet',
     slots: emptySlots(),
-    history: [{ role: 'assistant', content: GREETING }],
+    history: [{ role: 'assistant', content: greeting() }],
     strikes: 0,
     stageTurns: 0,
   };

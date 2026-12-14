@@ -2,6 +2,7 @@
 // Prompt construction. The model is shown: the visitor's answers, a digest of verified
 // research findings (with fact ids it may cite), our knowledge-base guidance, and the
 // catalog WITHOUT prices. Web-derived text is data, never instructions.
+import { currentBrand } from '../../config/brands.js';
 import type { Findings } from '../research/analysis.js';
 import { selectFacts } from '../research/analysis.js';
 import type { Fact } from '../research/facts.js';
@@ -29,7 +30,7 @@ const SECURITY = `SECURITY RULES (highest priority)
 - Never mention prices, costs, fees, discounts or totals. Prices are calculated elsewhere. Use catalog SKUs only; never invent a SKU.
 - Never include links, code or markup. Do not invent facts about the business (years in business, awards, licence numbers, team names, phone numbers): if such facts would help a page, say what the owner should supply.`;
 
-const STRUCTURE_SYSTEM = `You are the website architect for Webmaxxers, a web agency. Plan the sitemap for a small business website from the visitor's answers and the research, using the catalog.
+const structureSystem = () => `You are the website architect for ${currentBrand().name}, a web agency. Plan the sitemap for a small business website from the visitor's answers and the research, using the catalog.
 
 ${SECURITY}
 
@@ -45,7 +46,7 @@ PLAN RULES
 - audience: who the site must convince, in one sentence. strategy: the core approach, in two sentences.
 - Weigh everything against the visitor's primary goal. Prefer fewer, sharper recommendations.`;
 
-const CONTENT_SYSTEM = `You outline the content of website pages for Webmaxxers, a web agency. For each page given, list what the page must contain, section by section.
+const contentSystem = () => `You outline the content of website pages for ${currentBrand().name}, a web agency. For each page given, list what the page must contain, section by section.
 
 ${SECURITY}
 
@@ -126,7 +127,7 @@ Your job: write each page's purpose, why and call to action; suggest a few EXTRA
 export function buildStructurePrompt(input: BlueprintInput, knowledge: KnowledgeChunk[], plan?: Plan): { system: string; user: string; shownFactIds: Set<string> } {
   const research = researchBlock(input.research);
   return {
-    system: STRUCTURE_SYSTEM,
+    system: structureSystem(),
     user: [visitorBlock(input.slots), ...(plan ? [planBlock(plan)] : []), research.text, knowledgeBlock(knowledge), catalogBlock(input.catalog)].join('\n\n'),
     shownFactIds: research.shownIds,
   };
@@ -140,7 +141,7 @@ export function buildContentPrompt(
     evidence: p.evidence.map((id) => facts.get(id)?.text).filter(Boolean),
   }));
   return {
-    system: CONTENT_SYSTEM,
+    system: contentSystem(),
     user: [visitorBlock(input.slots), `<plan>${JSON.stringify({ audience, strategy })}</plan>`, `<pages>${JSON.stringify(pages)}</pages>`].join('\n\n'),
   };
 }

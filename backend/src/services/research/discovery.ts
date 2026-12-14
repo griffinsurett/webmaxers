@@ -13,6 +13,7 @@ import { badOutput } from '../llm/errors.js';
 import { callLlm } from '../llm/openai.js';
 import { zodTextFormat } from 'openai/helpers/zod';
 import { z } from 'zod';
+import { BRANDS } from '../../config/brands.js';
 import { config } from '../../config/index.js';
 import { containsDomainLike, looksUnsafe, normalizeText } from '../security/inputGuard.js';
 import { validateUrlSyntax } from '../security/urlGuard.js';
@@ -69,7 +70,7 @@ const NON_COMPETITOR_HOSTS = [
   'expertise.com', 'buildzoom.com', 'networx.com', 'fixr.com', 'bark.com', 'clutch.co', 'upcity.com',
   'zocdoc.com', 'healthgrades.com', 'avvo.com', 'findlaw.com', 'justia.com', 'lawyers.com',
   'opentable.com', 'doordash.com', 'ubereats.com', 'grubhub.com', 'zillow.com', 'realtor.com', 'trulia.com',
-  'webmaxxers.com', // our own brand
+  ...BRANDS.map((b) => b.domain), // the sites this backend serves
 ];
 
 const bare = (host: string) => host.replace(/^www\./, '').toLowerCase();

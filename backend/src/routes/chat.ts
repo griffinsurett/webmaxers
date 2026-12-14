@@ -12,8 +12,9 @@ import { OpenAiTurnLlm, type TurnLlm } from '../services/conversation/llm.js';
 import { processTurn, type ConversationState } from '../services/conversation/engine.js';
 import { MAX_MESSAGE_CHARS } from '../services/security/inputGuard.js';
 import { REQUIRED_SLOTS, missingRequired } from '../services/conversation/slots.js';
-import { GREETING } from '../services/conversation/stages.js';
+import { greeting } from '../services/conversation/stages.js';
 import { SessionError, beginTurn, createSession, refundTurn, saveSession, withSessionLock } from '../services/conversation/sessions.js';
+import { currentBrand } from '../config/brands.js';
 import { sendModelFailure } from './failure.js';
 import { ragService } from '../services/rag/index.js';
 
@@ -44,13 +45,13 @@ export function publicView(state: ConversationState) {
   };
 }
 
-const LIMIT_MESSAGES = {
-  message_limit: 'This conversation has reached its length limit. Please book a strategy call with the Webmaxxers team to continue.',
-  ip_limit: 'Too many conversations started from your network today. Please contact Webmaxxers directly.',
+const limitMessage = (code: SessionError['code']): string => ({
+  message_limit: `This conversation has reached its length limit. Please book a strategy call with the ${currentBrand().name} team to continue.`,
+  ip_limit: `Too many conversations started from your network today. Please contact ${currentBrand().name} directly.`,
   not_found: 'That conversation has expired. Please start a new one.',
   not_ready: 'Your blueprint is not ready yet.',
   busy: "I'm still working on your last message. Please wait a moment.",
-} as const;
+})[code];
 const LIMIT_STATUS = { message_limit: 429, ip_limit: 429, not_found: 404, not_ready: 409, busy: 409 } as const;
 
 export interface ChatDeps extends RefineFlowDeps {
@@ -63,9 +64,9 @@ export function createChatRouter(deps: ChatDeps): Router {
   router.post('/api/chat/start', async (req, res) => {
     try {
       const { id, state } = await createSession(req.ip ?? 'unknown');
-      res.json({ sessionId: id, reply: GREETING, quickReplies: [], notices: [], ...publicView(state) });
+      res.json({ sessionId: id, reply: greeting(), quickReplies: [], notices: [], ...publicView(state) });
     } catch (err) {
-      if (err instanceof SessionError) return void res.status(LIMIT_STATUS[err.code]).json({ error: LIMIT_MESSAGES[err.code], code: err.code });
+      if (err instanceof SessionError) return void res.status(LIMIT_STATUS[err.code]).json({ error: limitMessage(err.code), code: err.code });
       throw err;
     }
   });
@@ -115,7 +116,7 @@ export function createChatRouter(deps: ChatDeps): Router {
         });
       });
     } catch (err) {
-      if (err instanceof SessionError) return void res.status(LIMIT_STATUS[err.code]).json({ error: LIMIT_MESSAGES[err.code], code: err.code });
+      if (err instanceof SessionError) return void res.status(LIMIT_STATUS[err.code]).json({ error: limitMessage(err.code), code: err.code });
       throw err;
     }
   });

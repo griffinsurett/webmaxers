@@ -15,6 +15,7 @@ import {
   type Blueprint, type BlueprintAddon, type BlueprintArticle, type BlueprintLlm, type BlueprintPage, type ContentSection,
 } from './types.js';
 import { outlineFor, pathsOf, verifyContent, verifyStructure, type PageNode, type VerifiedStructure } from './verify.js';
+import { currentBrand } from '../../config/brands.js';
 import { log } from '../log/logger.js';
 
 export const CONTENT_BATCH_SIZE = 4;
@@ -175,7 +176,7 @@ export async function generateBlueprint(
   });
   if (draft.pages.some((p) => !written.has(p.id))) {
     status = 'partial';
-    notices.push('Some pages only have a short outline for now; the Webmaxxers team will fill in the detail.');
+    notices.push(`Some pages only have a short outline for now; the ${currentBrand().name} team will fill in the detail.`);
   }
 
   // 5f. Price.

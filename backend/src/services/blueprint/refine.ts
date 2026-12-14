@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { badOutput } from '../llm/errors.js';
 import { callLlm } from '../llm/openai.js';
 import { zodResponseFormat } from 'openai/helpers/zod';
+import { currentBrand } from '../../config/brands.js';
 import { config } from '../../config/index.js';
 import type { CatalogItem } from '../../types/index.js';
 import { MAX_STRIKES, type ChatTurn, type ConversationState } from '../conversation/engine.js';
@@ -317,10 +318,10 @@ export interface RefineResult {
   addedPageIds: string[];
 }
 
-const LOCKED_REPLY = 'This chat has been closed because of unusual input. If you need a website quote, please contact the Webmaxxers team directly.';
+const lockedReply = () => `This chat has been closed because of unusual input. If you need a website quote, please contact the ${currentBrand().name} team directly.`;
 const REDIRECT = "I'm here to help with your website plan, so let's keep to that.";
 const HELP = 'You can say things like "remove the blog", "add a Careers page" or "take out the AI chat".';
-const CLOSING = 'Great. Your estimate is ready. The next step is a strategy call with the Webmaxxers team to confirm scope and timeline.';
+const closing = () => `Great. Your estimate is ready. The next step is a strategy call with the ${currentBrand().name} team to confirm scope and timeline.`;
 const QUICK = ['Looks good, what is next?', 'Remove an add-on', 'Add a page'];
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -339,7 +340,7 @@ export async function interpretRefine(
   | { kind: 'ok'; message: string; output: RefineOutput }
 > {
   const base = { quickReplies: [] as string[], notices: [] as string[], addedPageIds: [] as string[] };
-  if (state.strikes >= MAX_STRIKES) return { kind: 'rejected', result: { ...base, state, reply: LOCKED_REPLY, locked: true } };
+  if (state.strikes >= MAX_STRIKES) return { kind: 'rejected', result: { ...base, state, reply: lockedReply(), locked: true } };
 
   const screened = screenMessage(rawMessage);
   if (!screened.ok) {
@@ -348,7 +349,7 @@ export async function interpretRefine(
     }
     const strikes = state.strikes + 1;
     const locked = strikes >= MAX_STRIKES;
-    return { kind: 'rejected', result: { ...base, state: { ...state, strikes }, reply: locked ? LOCKED_REPLY : screenMessageReply(screened.reason), locked } };
+    return { kind: 'rejected', result: { ...base, state: { ...state, strikes }, reply: locked ? lockedReply() : screenMessageReply(screened.reason), locked } };
   }
   const message = extractUrls(screened.text).redactedText; // links are never opened or passed on
   const output = refineSchema.parse(await llm.interpret(buildRefinePrompt(blueprint, message)));
@@ -387,7 +388,7 @@ export function applyAndPrice(
   if (applied.refused.length) parts.push(applied.refused.join(' '));
   if (answerWithheld && !changed) parts.push(`I can only quote figures from your estimate. ${estimateLine(blueprint)}`);
   if (output.satisfied && !applied.refused.length) {
-    return finish(changed ? `${parts.join(' ')} ${CLOSING}` : CLOSING, { blueprint: changed ? repriced.blueprint : undefined, addedPageIds: applied.addedPageIds, quickReplies: [] }, 'close');
+    return finish(changed ? `${parts.join(' ')} ${closing()}` : closing(), { blueprint: changed ? repriced.blueprint : undefined, addedPageIds: applied.addedPageIds, quickReplies: [] }, 'close');
   }
   if (parts.length === 0) parts.push(HELP);
   return finish(parts.join(' '), { blueprint: changed ? repriced.blueprint : undefined, addedPageIds: applied.addedPageIds });

@@ -8,6 +8,7 @@
 //    "reasonable recommendation"
 //  - no prices in text, no links/markup/injected instructions, no unknown domains
 import { containsDomainLike, looksUnsafe, normalizeText } from '../security/inputGuard.js';
+import { currentBrand } from '../../config/brands.js';
 import type { CatalogItem } from '../../types/index.js';
 import {
   type Basis, type Classification, type PageCategory, type PageDraft, type Priority, type StructureOutput,
@@ -369,7 +370,7 @@ export function verifyContent(raw: ContentOutput, requestedIds: string[], hosts:
 export function outlineFor(page: { title: string; purpose: string; primaryCta: string }): ContentSection[] {
   return [
     { heading: 'Overview', purpose: page.purpose, subsections: [] },
-    { heading: 'What to include', purpose: `Content for ${page.title.toLowerCase()} will be outlined with the Webmaxxers team.`, subsections: [] },
+    { heading: 'What to include', purpose: `Content for ${page.title.toLowerCase()} will be outlined with the ${currentBrand().name} team.`, subsections: [] },
     { heading: 'Next step', purpose: page.primaryCta, subsections: [] },
   ];
 }

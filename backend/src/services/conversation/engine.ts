@@ -6,6 +6,7 @@
 // validate/merge slots → code decides stage, question fallbacks and quick replies.
 import { extractUrls, normalizeText, screenMessage, screenMessageReply, looksUnsafe } from '../security/inputGuard.js';
 import { rejectionMessage, verifyUrl, type Resolver, type UrlRejection } from '../security/urlGuard.js';
+import { currentBrand } from '../../config/brands.js';
 import type { TurnLlm } from './llm.js';
 import { mergeModelSlots, missingRequired, type RequiredSlot, type Slots } from './slots.js';
 import { READY_FOR_RESEARCH, nextStage, type Stage } from './stages.js';
@@ -43,13 +44,13 @@ const SUSPICIOUS: ReadonlySet<UrlRejection> = new Set([
   'look_alike_host', 'non_public_address',
 ]);
 
-const LOCKED_REPLY =
-  'This chat has been closed because of unusual input. If you need a website quote, please contact the Webmaxxers team directly.';
+const lockedReply = () =>
+  `This chat has been closed because of unusual input. If you need a website quote, please contact the ${currentBrand().name} team directly.`;
 const HOLD_REPLIES: Record<Exclude<Stage, 'greet' | 'intake' | 'competitors'>, string> = {
   research: "I'm still looking at the competition. This takes a moment, and I'll have your results shortly.",
   blueprint: 'Your research is done. Your blueprint is the next step.',
   refine: 'Your blueprint is ready. Tell me what you would like to change.',
-  close: 'Your estimate is ready. The next step is a strategy call with the Webmaxxers team.',
+  close: `Your estimate is ready. The next step is a strategy call with the ${currentBrand().name} team.`,
 };
 const REDIRECT = "I'm here to help plan your website, so let's keep to that.";
 
@@ -95,7 +96,7 @@ export async function processTurn(
   { llm, resolver }: EngineDeps,
 ): Promise<TurnResult> {
   if (state.strikes >= MAX_STRIKES) {
-    return { state, reply: LOCKED_REPLY, quickReplies: [], notices: [], locked: true };
+    return { state, reply: lockedReply(), quickReplies: [], notices: [], locked: true };
   }
 
   const strike = (reply: string, notices: string[] = []): TurnResult => {
@@ -103,7 +104,7 @@ export async function processTurn(
     const locked = strikes >= MAX_STRIKES;
     return {
       state: { ...state, strikes },
-      reply: locked ? LOCKED_REPLY : reply,
+      reply: locked ? lockedReply() : reply,
       quickReplies: [],
       notices,
       locked,
@@ -214,7 +215,7 @@ export async function processTurn(
   const locked = next.strikes >= MAX_STRIKES;
   return {
     state: next,
-    reply: locked ? LOCKED_REPLY : reply,
+    reply: locked ? lockedReply() : reply,
     quickReplies: locked ? [] : quickRepliesFor(stage, slots),
     notices: [...notices],
     locked,

@@ -16,7 +16,7 @@ if a required one is wrong. The reason is printed in the logs.
 | `KB_BUCKET`, `KB_POLL_SECONDS` | no | Storage bucket name (`knowledge`) and how often it is checked (`60`) |
 | `DATABASE_SSL` | for hosted databases | `disable` (default), `require`, or `no-verify`. Supabase needs `no-verify` (see section 3c) |
 | `DATABASE_URL` | yes | Postgres connection string. The database must allow `create extension vector` (the `pgvector/pgvector` image does; check your host's Postgres offers pgvector). Not the dev credentials |
-| `CORS_ORIGINS` | yes | The site origin, comma-separated if several: `https://webmaxxers.com`. Scheme + host only: no path, no trailing slash, no `*` |
+| `CORS_ORIGINS` | yes | Every site origin that uses the agent, comma-separated: `https://webmaxxers.com,https://griffinswebservices.com,https://www.griffinswebservices.com`. Scheme + host only: no path, no trailing slash, no `*`. Each site's brand name comes from `src/config/brands.ts`, matched on the request origin |
 | `OPENAI_API_KEY` | yes for a working assistant | Server-side only. Never expose it to the site build. Without it visitors are offered the demo |
 | `TRUST_PROXY` | yes behind a platform router | Number of proxies in front of the service (`1` on most hosts). With `0`, every visitor shares one address and one rate limit |
 | `ADMIN_TOKEN` | recommended | 24+ random characters. Enables `/api/kb/sync` and `/api/admin/metrics`. Empty disables them |

@@ -2,6 +2,7 @@
 // The Express app, separate from process start-up so it can be built in tests.
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { config } from './config/index.js';
+import { brandForOrigin, runWithBrand } from './config/brands.js';
 import { corsMiddleware } from './middleware/cors.js';
 import { requestContext } from './middleware/requestContext.js';
 import { log } from './services/log/logger.js';
@@ -24,6 +25,8 @@ export function createApp() {
   // First, so every later log line (and background work started by a request) carries its id.
   app.use(requestContext);
   app.use(corsMiddleware);
+  // Replies and prompts speak for the site that sent the request (see config/brands.ts).
+  app.use((req, _res, next) => runWithBrand(brandForOrigin(req.get('origin')), next));
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cache-Control', 'no-store');
