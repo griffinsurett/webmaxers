@@ -59,7 +59,7 @@ export const siteData = {
   // interpolated mid-sentence in the legal pages, the schema.org publisher, and
   // the chatbot system prompt, where a full sentence breaks the grammar.
   dbaNotice: "Webmaxxers is a registered DBA of Griffin’s Web Services LLC.",
-  description: "Webmaxxers builds websites that bring in work, gets small businesses found on Google and in AI answers, and sets up AI agents that answer, qualify and book.",
+  description: "Webmaxxers sets up AI agents that answer, qualify and book, gets small businesses found on Google and in AI answers, and builds websites that bring in work.",
   domain: SITE_DOMAIN,
   url: SITE_URL,
   language: "en",
@@ -125,8 +125,8 @@ export interface ClosingCta {
  */
 export const closingCtaData: ClosingCta = {
   heading: "Ready to bring in more of the right work?",
-  lead: "Websites, visibility and AI, built by one team.",
-  text: "Start with a free call. We’ll look at your website, how you show up on Google and in AI answers, and how calls are handled today, then show you what’s costing you customers.",
+  lead: "AI, visibility and websites, built by one team.",
+  text: "Start with a free call. We’ll look at how calls are handled today, how you show up on Google and in AI answers, and your website, then show you what’s costing you customers.",
   closing: "No guesswork.",
   closingStrong: "Just a clear plan and a quote.",
   secondaryCta: { text: "Get an instant estimate", link: "/blueprint" },

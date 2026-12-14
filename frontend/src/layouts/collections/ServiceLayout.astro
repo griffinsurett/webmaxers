@@ -10,10 +10,14 @@
  * subject, and hands the body the entry's `included` lines (services) as
  * `props.included`, so the page's list and the /services card share them.
  * The entry's `footerCta` frontmatter becomes its footer call to action.
+ * It records the entry as the page's entry (utils/pageEntry), so sections can
+ * adapt to it: on an industry page the service cards play that industry's
+ * examples.
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Schema from "@/components/Schema/Schema.astro";
 import { resolveSubject } from "@/utils/schema/resolve";
+import { setPageEntry } from "@/utils/pageEntry";
 import type { CollectionLayoutProps } from "./types";
 import type { ClosingCta } from "@/content/siteData";
 
@@ -21,6 +25,8 @@ import type { ClosingCta } from "@/content/siteData";
 export const schemaKind = "service";
 
 const { entry, Content, seoProps = {} } = Astro.props as CollectionLayoutProps;
+
+setPageEntry(Astro.locals as Record<string, any>, entry);
 
 const subject = await resolveSubject(Astro, { kind: schemaKind, entry, seo: seoProps.seo });
 ---

@@ -27,7 +27,7 @@ FORMATTING RULES (the chat widget renders Markdown, so use it):
 # Webmaxxers
 > Be the business AI powers and recommends.
 
-Webmaxxers builds websites that bring in work, gets small businesses found on Google and in AI answers, and sets up AI agents that answer, qualify and book.
+Webmaxxers sets up AI agents that answer, qualify and book, gets small businesses found on Google and in AI answers, and builds websites that bring in work.
 
 Location: Freehold, New Jersey, United States
 
@@ -42,7 +42,7 @@ Summary index: https://webmaxxers.com/llms.txt
 
 ### Be the Business AI Powers and Recommends
 URL: https://webmaxxers.com/
-> Webmaxxers builds websites that bring in work, gets small businesses found on Google and in AI answers, and sets up AI agents that answer, qualify and book.
+> Webmaxxers sets up AI agents that answer, qualify and book, gets small businesses found on Google and in AI answers, and builds websites that bring in work.
 
 ---
 
@@ -393,7 +393,7 @@ URL: https://webmaxxers.com/contact-us
 
 ### FAQs
 URL: https://webmaxxers.com/faq
-> Questions about our websites, visibility on Google and in AI answers, AI agents, pricing and ongoing support.
+> Questions about AI agents, visibility on Google and in AI answers, our websites, pricing and ongoing support.
 
 ---
 
@@ -485,7 +485,7 @@ Ideas for Booking More Roofing Jobs.
 
 ### Services
 URL: https://webmaxxers.com/services
-> Websites, search and AI visibility, and AI agents for small businesses.
+> AI agents, search and AI visibility, and websites for small businesses.
 
 ---
 
@@ -529,7 +529,7 @@ Fast, clear websites that turn visitors into calls and booked jobs.
 
 Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+Some of the tools and platforms behind the AI agents, search visibility and websites we build.
 
 Your website should help with things like this.
 
@@ -635,7 +635,7 @@ We build the parts of your website that need to keep working: the code, setup, a
 
 ### FAQs
 
-Questions about our websites, visibility on Google and in AI answers, AI agents, pricing and ongoing support.
+Questions about AI agents, visibility on Google and in AI answers, our websites, pricing and ongoing support.
 
 
 **Can customers send photos for a quote?**
@@ -697,7 +697,7 @@ We don't treat websites as one-time builds that get handed off and forgotten. On
 Even though your site is built to minimize upkeep, it still needs a stable environment and professional oversight to remain dependable long-term. Hosting covers that foundation — so your website continues doing its job without surprises.
 
 **Do I need all three services?**
-No. Start with whatever is costing you the most work right now, whether that's a website that doesn't bring in calls, not showing up in search, or calls going to voicemail. Add the rest when it makes sense. Because one team builds everything, each piece is set up to work with the others.
+No. Start with whatever is costing you the most work right now, whether that's calls going to voicemail, not showing up in search, or a website that doesn't bring in calls. Add the rest when it makes sense. Because one team builds everything, each piece is set up to work with the others.
 
 **Do you build a page for each practice area?**
 Yes. Each practice area gets its own page that explains it in plain language, which helps visitors find what they need and helps search engines and AI tools understand what your firm does.
@@ -718,13 +718,13 @@ Yes. We offer hosting and maintenance so the same team who builds the site can a
 Yes. People now ask ChatGPT, Perplexity and Google's AI Overviews for a roofer, accountant or contractor near them, and those tools answer with a short list of names. Being on that list puts you in front of customers who are ready to hire.
 
 **How are projects priced?**
-Every project starts with a free call and a written quote for the work you choose, whether that's a website, visibility work or an AI agent. Builds are split into milestone payments. Ongoing services such as hosting and care are scoped separately, so you always know what you're paying for.
+Every project starts with a free call and a written quote for the work you choose, whether that's an AI agent, visibility work or a website. Builds are split into milestone payments. Ongoing services such as hosting and care are scoped separately, so you always know what you're paying for.
 
 **How do roofers show up in the map pack?**
 The map pack draws on your Google Business Profile, reviews, location and service pages, and consistent business details across the web. We set those up and keep them current for the towns you serve.
 
 **How do we get started?**
-Book a free call. We'll look at your website, how you show up on Google and in AI answers, and how calls and inquiries are handled today, then send a clear plan and quote. For a new website, you can also get an instant estimate from our AI blueprint tool.
+Book a free call. We'll look at how calls and inquiries are handled today, how you show up on Google and in AI answers, and your website, then send a clear plan and quote. For a new website, you can also get an instant estimate from our AI blueprint tool.
 
 **How do you get my business into ChatGPT and other AI answers?**
 We make your business easy for AI tools to understand and trust: AI crawler access, consistent business details everywhere, answer-first content, schema, reviews and local service pages. We'll also run a free AI-visibility check that shows who ChatGPT, Perplexity and Google recommend instead of you.
@@ -766,7 +766,7 @@ We plan the pages, shape the messaging, design and build for mobile and desktop,
 It answers your calls, texts and website inquiries in natural conversation, asks your questions, books appointments on your calendar and texts you a summary. Anything complex goes to a real person.
 
 **What does Webmaxxers do?**
-We help small businesses bring in more of the right work in three ways: websites built to turn visitors into calls, visibility on Google and in AI answers like ChatGPT, and AI agents that answer calls, qualify leads and book appointments. One team handles all of it, start to finish.
+We help small businesses bring in more of the right work in three ways: AI agents that answer calls, qualify leads and book appointments; visibility on Google and in AI answers like ChatGPT; and websites built to turn visitors into calls. One team handles all of it, start to finish.
 
 **What happens after the free AI-visibility check?**
 You see exactly which businesses AI tools and Google recommend for your customers' questions, and why. If you want to move forward, we outline the fixes in order of impact. There's no obligation after the check.
@@ -952,7 +952,7 @@ place rather than being duplicated per promo.
 
 ### Services
 
-Websites, search and AI visibility, and AI agents for small businesses.
+AI agents, search and AI visibility, and websites for small businesses.
 
 
 **AI**
@@ -1020,7 +1020,7 @@ Fast, clear websites that turn visitors into calls and booked jobs.
 
 Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
 
-Some of the tools and platforms behind the websites, search visibility and AI agents we build.
+Some of the tools and platforms behind the AI agents, search visibility and websites we build.
 
 Your website should help with things like this.
 

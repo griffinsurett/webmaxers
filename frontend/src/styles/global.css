@@ -67,6 +67,14 @@ body {
   @apply overflow-x-hidden;
 }
 
+/* Text selection: brand accent behind black text. The fill colour also
+   covers gradient headings, which paint their text transparent. */
+::selection {
+  background-color: var(--color-accent);
+  color: #000;
+  -webkit-text-fill-color: #000;
+}
+
 /* The header is fixed over the page (Header.astro). Every page starts below
    it; a hero opts in to running up behind the transparent header with
    `.hero-under-header`. Keep in step with the header's h-16 md:h-20. */

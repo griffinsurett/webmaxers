@@ -20,6 +20,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { baseSchema, MenuSchema, MenuItemFields, refSchema } from "./content/schema";
 import { GlobLoad, FileLoad } from "@/utils/loaders/loaderUtils";
+import { frontDeskSchema, searchSchema } from "./content/showcaseSchemas";
 import { MenuItemsLoader } from "@/utils/loaders/MenuItemsLoader";
 
 /** A page's own footer call to action (services and industries, read by
@@ -281,7 +282,8 @@ export const collections = {
     loader: GlobLoad("services"),
     schema: ({ image }) =>
       baseSchema({ image }).extend({
-        /** What the homepage service card's screen plays (ServiceShowcase). */
+        /** What the service card's screen plays (ServiceShowcase). The
+         *  demos' copy comes from the `showcases` collection. */
         showcase: z.enum(["portfolio", "ai-search", "call-booking"]).optional(),
         /** What the service includes, one short line each: the /services
          *  "What's included" cards and the service page's own list. */
@@ -291,6 +293,22 @@ export const collections = {
       }),
   }),
 
+
+  // ── showcases ─────────────────────────────────────────────
+  // The copy behind a service card's animated example (ServiceShowcase), per
+  // service and optionally per industry. The entry with no industry is the
+  // service's default; an industry entry overrides only what it sets. See
+  // src/content/showcaseSchemas.ts and src/utils/showcases.ts.
+  "showcases": defineCollection({
+    loader: GlobLoad("showcases"),
+    schema: ({ image }) =>
+      baseSchema({ image }).extend({
+        service: refSchema("services"),
+        industry: refSchema("industries"),
+        frontDesk: frontDeskSchema.optional(),
+        search: searchSchema.optional(),
+      }),
+  }),
 
   // ── industries ────────────────────────────────────────────
   // One page per industry at a root URL (/roofing, /hvac…), declared section

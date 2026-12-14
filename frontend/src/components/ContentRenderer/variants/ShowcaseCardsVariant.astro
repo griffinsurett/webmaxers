@@ -8,13 +8,20 @@
  *   - an odd count: the first card horizontal across both columns (screen
  *     left, text right), the rest vertical, two per row.
  * So three services read 1 wide + 2 side by side; four read 2 × 2.
+ *
+ * On an industry page each screen plays that industry's example (its
+ * projects, search and front desk; see utils/showcases.ts). The industry
+ * comes from the page (utils/pageEntry); pass `industry` to override it.
  */
 import type { BaseVariantProps } from "../ContentRenderer.types";
 import SectionHeading from "@/components/SectionHeading.astro";
 import ShowcaseCard from "@/components/LoopComponents/ShowcaseCard.astro";
 import type { ShowcaseKind } from "@/components/ServiceShowcase.astro";
+import { getPageIndustry } from "@/utils/pageEntry";
 
-const { items = [], title, description, className = "", id } = Astro.props as BaseVariantProps;
+const { items = [], title, description, className = "", id, industry: industryProp } =
+  Astro.props as BaseVariantProps & { industry?: string };
+const industry = industryProp ?? getPageIndustry(Astro.locals as Record<string, any>);
 // `showcase` is a services field (content.config.ts), not a base one.
 const cards = items as (typeof items[number] & { showcase?: ShowcaseKind })[];
 const leadIsWide = cards.length % 2 === 1;
@@ -32,6 +39,8 @@ const leadIsWide = cards.length % 2 === 1;
           description={item.description}
           url={item.url}
           showcase={item.showcase}
+          service={item.id}
+          industry={industry}
           layout={leadIsWide && i === 0 ? "horizontal" : "vertical"}
           class={leadIsWide && i === 0 ? "md:col-span-2" : ""}
         />

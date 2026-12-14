@@ -22,11 +22,14 @@ export interface Props {
   description?: string;
   url?: string;
   showcase?: ShowcaseKind;
+  /** The service and optional industry whose example the screen plays. */
+  service?: string;
+  industry?: string;
   layout?: "horizontal" | "vertical";
   class?: string;
 }
 
-const { id, title, description, url, showcase, layout = "horizontal", class: className = "" } = Astro.props;
+const { id, title, description, url, showcase, service, industry, layout = "horizontal", class: className = "" } = Astro.props;
 const horizontal = layout === "horizontal";
 ---
 
@@ -37,7 +40,7 @@ const horizontal = layout === "horizontal";
   ]}>
     {showcase && (
       <ComputerScreen class:list={["border-heading/10", horizontal ? "max-md:border-b md:border-r md:self-stretch" : "border-b"]}>
-        <ServiceShowcase kind={showcase} id={id} />
+        <ServiceShowcase kind={showcase} id={id} service={service} industry={industry} />
       </ComputerScreen>
     )}
     <div class:list={["grid grid-cols-[1fr_auto] items-center gap-6 p-7", horizontal ? "md:p-10" : "lg:p-9"]}>

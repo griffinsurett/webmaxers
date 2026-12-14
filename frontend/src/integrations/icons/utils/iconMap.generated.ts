@@ -2,7 +2,7 @@
 // Do not edit manually. Run "npm run generate:icons" (or node src/integrations/icons/utils/generate-icon-map.mjs) to regenerate.
 
 import type { IconType } from 'react-icons';
-import { LuArrowLeft, LuArrowRight, LuArrowUp, LuArrowUpRight, LuAudioLines, LuBookOpen, LuBot, LuCalendarCheck, LuChartLine, LuChevronDown, LuChevronRight, LuCircleCheck, LuClock, LuCode, LuContact, LuCopy, LuEllipsisVertical, LuGauge, LuGlobe, LuGrip, LuHouse, LuImage, LuImages, LuInstagram, LuLink, LuLinkedin, LuLock, LuMail, LuMapPin, LuMessageSquare, LuMic, LuMonitor, LuPanelLeft, LuPencilLine, LuPhone, LuPhoneIncoming, LuPlug, LuPlus, LuRefreshCw, LuScanSearch, LuSearch, LuSend, LuSettings, LuShieldCheck, LuSlidersHorizontal, LuSparkles, LuSquarePen, LuStar, LuThumbsDown, LuThumbsUp, LuTrendingUp, LuUpload, LuUsers, LuX } from 'react-icons/lu';
+import { LuArrowLeft, LuArrowRight, LuArrowUp, LuArrowUpRight, LuAudioLines, LuBookOpen, LuBot, LuCalendarCheck, LuChartLine, LuChevronDown, LuChevronRight, LuCircleCheck, LuClock, LuCode, LuContact, LuCopy, LuEllipsisVertical, LuGauge, LuGlobe, LuGrip, LuHouse, LuImage, LuImages, LuInstagram, LuLink, LuLinkedin, LuLock, LuMail, LuMapPin, LuMessageSquare, LuMic, LuMonitor, LuPanelLeft, LuPencilLine, LuPhone, LuPhoneIncoming, LuPlug, LuPlus, LuRefreshCw, LuScale, LuScanSearch, LuSearch, LuSend, LuSettings, LuShieldCheck, LuSlidersHorizontal, LuSparkles, LuSquarePen, LuStar, LuThermometer, LuThumbsDown, LuThumbsUp, LuTrendingUp, LuTruck, LuUpload, LuUsers, LuX } from 'react-icons/lu';
 import { SiAstro, SiClaude, SiElementor, SiExpress, SiFacebook, SiFramer, SiGithubcopilot, SiMake, SiNextdotjs, SiNotion, SiOpenai, SiPerplexity, SiTailwindcss, SiTypescript, SiVercel, SiWebflow, SiZapier } from 'react-icons/si';
 import { FaAddressCard, FaArrowsUpDownLeftRight, FaAws, FaBolt, FaBookOpen, FaBriefcase, FaBullseye, FaCalculator, FaCalendarCheck, FaChartLine, FaCircleInfo, FaCircleQuestion, FaClockRotateLeft, FaCloudflare, FaCode, FaCommentDots, FaComments, FaCompass, FaCompassDrafting, FaCss3Alt, FaEnvelope, FaEye, FaFan, FaFeather, FaFigma, FaFileLines, FaGamepad, FaGithub, FaHandPointer, FaHandshake, FaHeadset, FaHouse, FaHouseChimney, FaHtml5, FaJs, FaLayerGroup, FaLifeRing, FaLink, FaLocationDot, FaMagnifyingGlass, FaMagnifyingGlassChart, FaMagnifyingGlassLocation, FaMobileScreenButton, FaNodeJs, FaPalette, FaPeopleArrows, FaPhone, FaPhoneVolume, FaReact, FaRobot, FaRotateLeft, FaScaleBalanced, FaShieldHalved, FaShopify, FaSliders, FaTableList, FaTruck, FaUniversalAccess, FaWandMagicSparkles, FaWordpress, FaXmark } from 'react-icons/fa6';
 
@@ -107,6 +107,7 @@ export const iconMap = {
   'lu:plug': LuPlug,
   'lu:plus': LuPlus,
   'lu:refresh-cw': LuRefreshCw,
+  'lu:scale': LuScale,
   'lu:scan-search': LuScanSearch,
   'lu:search': LuSearch,
   'lu:send': LuSend,
@@ -116,9 +117,11 @@ export const iconMap = {
   'lu:sparkles': LuSparkles,
   'lu:square-pen': LuSquarePen,
   'lu:star': LuStar,
+  'lu:thermometer': LuThermometer,
   'lu:thumbs-down': LuThumbsDown,
   'lu:thumbs-up': LuThumbsUp,
   'lu:trending-up': LuTrendingUp,
+  'lu:truck': LuTruck,
   'lu:upload': LuUpload,
   'lu:users': LuUsers,
   'lu:x': LuX,

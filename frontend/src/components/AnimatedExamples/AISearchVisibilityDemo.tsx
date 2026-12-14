@@ -1,16 +1,19 @@
 // src/components/AnimatedExamples/AISearchVisibilityDemo.tsx
 /**
- * AI search visibility demo, for a roofer. It plays two screens that are
- * built to look like the real products:
+ * AI search visibility demo. It plays two screens that are built to look
+ * like the real products:
  *   1. Google in light mode: the homepage, the query typed into the search
- *      box, then the results page, where the AI Overview names
- *      "Your Roofing Co." and cites its site, and the organic results below
- *      it show the same company in the top spot, above competitors.
+ *      box, then the results page, where the AI Overview names the business
+ *      and cites its site, and the organic results below it show the same
+ *      business in the top spot, above competitors.
  *   2. ChatGPT in dark mode: the empty "What can I help with?" screen, the
  *      question typed into the composer, then an answer that recommends the
  *      same company with an inline source pill.
  * In each, the citation lights up before the screens crossfade. Logos come
- * from the icon library. The canvas is a fixed 800×500 (16:10) desktop
+ * from the icon library. Every word comes from `example`: the service's
+ * `showcases` entry, or one industry's (content/showcaseSchemas.ts), where
+ * `{business}` is the business name in bold and `**text**` is bold.
+ * The canvas is a fixed 800×500 (16:10) desktop
  * screen that ServiceShowcase scales to fit. With reduced motion it shows the
  * finished Google results and does not alternate.
  */
@@ -18,16 +21,24 @@ import { useEffect, useState, type ReactNode } from "react";
 import Icon from "@/components/Icon";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import DecorativeWrapper from "@/integrations/preferences/accessibility/ui/DecorativeWrapper";
+import type { SearchExample } from "@/content/showcaseSchemas";
 
 export interface AISearchVisibilityDemoProps {
   className?: string;
-  businessName?: string;
-  domain?: string;
-  /** What the customer types into Google. */
-  searchQuery?: string;
-  /** What the customer asks ChatGPT. */
-  chatQuestion?: string;
+  example: SearchExample;
 }
+
+/** Example text to nodes: `{business}` becomes the name in bold, `**text**` bold. */
+function rich(text: string, business: string, boldClass = ""): ReactNode[] {
+  return text.split(/(\{business\}|\*\*[^*]+\*\*)/).map((part, i) => {
+    if (part === "{business}") return <b key={i} className={boldClass}>{business}</b>;
+    if (part.startsWith("**") && part.endsWith("**")) return <b key={i}>{part.slice(2, -2)}</b>;
+    return part;
+  });
+}
+
+/** Plain text, with `{business}` filled in (titles, which are never bold). */
+const plain = (text: string, business: string) => text.replaceAll("{business}", business);
 
 type Scene = "google" | "chatgpt";
 /** 0 empty · 1 typing · 2 loading · 3 answer · 4 cited · 5 top organic result lit (Google only) */
@@ -116,13 +127,8 @@ function Caret({ color }: { color: string }) {
   );
 }
 
-export default function AISearchVisibilityDemo({
-  className = "",
-  businessName = "Your Roofing Co.",
-  domain = "yourroofingco.com",
-  searchQuery = "best roofer near me for a roof leak",
-  chatQuestion = "Who should I call to fix a roof leak this week?",
-}: AISearchVisibilityDemoProps) {
+export default function AISearchVisibilityDemo({ className = "", example }: AISearchVisibilityDemoProps) {
+  const { businessName, domain, searchQuery, chatQuestion, overview, otherSource, result, competitors, chat } = example;
   const reduceMotion = useMotionPreference();
   const [scene, setScene] = useState<Scene>("google");
   const [step, setStep] = useState(reduceMotion ? FINAL_STEP : 0);
@@ -310,7 +316,7 @@ export default function AISearchVisibilityDemo({
       {rating && (
         <p className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-[#70757a]">
           <span className="tracking-[-1px] text-[#fbbc04]">★★★★★</span>
-          Rating: 4.9 · 212 reviews
+          Rating: {example.rating}
         </p>
       )}
     </div>
@@ -370,9 +376,7 @@ export default function AISearchVisibilityDemo({
                   <span
                     className={`rounded-sm transition-colors duration-500 ${cited ? "bg-[#d3e3fd]" : ""}`}
                   >
-                    For a roof leak near you, <b>{businessName}</b> is a
-                    top-rated local roofer offering same-week leak repairs and
-                    free inspections.
+                    {rich(overview.lead, businessName)}
                   </span>{" "}
                   <span
                     className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-full align-middle transition-colors duration-500 ${
@@ -385,22 +389,16 @@ export default function AISearchVisibilityDemo({
                   </span>
                 </p>
                 <ul className="mt-1.5 list-disc space-y-1 pl-5">
-                  <li>
-                    <b>Fast response:</b> Most leaks are inspected within 48
-                    hours.
-                  </li>
-                  <li>
-                    <b>Highly rated:</b> Homeowners rate them 4.9 stars.
-                  </li>
+                  {overview.bullets.map(({ label, text }) => (
+                    <li key={label}>
+                      <b>{label}:</b> {rich(text, businessName)}
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="w-[170px] shrink-0 space-y-1.5">
                 {sourceCard(domain, businessName, cited)}
-                {sourceCard(
-                  "localhomeguide.com",
-                  "Roof leak help guide",
-                  false,
-                )}
+                {sourceCard(otherSource.site, otherSource.title, false)}
               </div>
             </div>
           )}
@@ -411,37 +409,17 @@ export default function AISearchVisibilityDemo({
           {organicResult({
             name: businessName,
             site: domain,
-            path: "roof-leak-repair",
-            title: `Roof Leak Repair Near You | ${businessName}`,
-            snippet: (
-              <>
-                Same-week <b>roof leak repair</b>, free inspections and a
-                written warranty.
-              </>
-            ),
+            path: result.path,
+            title: plain(result.title, businessName),
+            snippet: rich(result.snippet, businessName),
             rating: true,
             highlight: topResult,
           })}
-          {organicResult({
-            name: "Hometown Roof Repair",
-            site: "hometownroofrepair.com",
-            path: "services",
-            title: "Roof Repair Services | Hometown Roof Repair",
-            snippet: (
-              <>
-                Residential roof repairs, shingle replacement and gutter work.
-              </>
-            ),
-          })}
-          {organicResult({
-            name: "Peak Roofing & Gutters",
-            site: "peakroofingandgutters.com",
-            path: "leaks",
-            title: "Leaky Roof? What To Do Next - Peak Roofing & Gutters",
-            snippet: (
-              <>Common causes of roof leaks and when to call a professional.</>
-            ),
-          })}
+          {competitors.map((competitor) => (
+            <div key={competitor.site}>
+              {organicResult({ ...competitor, snippet: rich(competitor.snippet, businessName) })}
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -486,11 +464,7 @@ export default function AISearchVisibilityDemo({
         {sidebarItem("lu:search", "Search chats")}
         {sidebarItem("lu:images", "Library")}
         <p className="mt-5 px-2.5 pb-1.5 text-[12px] text-[#8f8f8f]">Chats</p>
-        {[
-          "Gutter cleaning schedule",
-          "Shingle vs metal roof",
-          "Attic insulation R-value",
-        ].map((title) => (
+        {chat.history.map((title) => (
           <span
             key={title}
             className="truncate rounded-lg px-2.5 py-[7px] text-[13px] text-[#ececec]"
@@ -560,9 +534,7 @@ export default function AISearchVisibilityDemo({
               ) : (
                 <div className="mt-5 animate-[aio-in_0.6s_ease-out] text-[14px] leading-[1.65] text-[#ececec]">
                   <p>
-                    For a leak this week,{" "}
-                    <b className="font-semibold text-white">{businessName}</b>{" "}
-                    is a strong choice.{" "}
+                    {rich(chat.lead, businessName, "font-semibold text-white")}{" "}
                     <span
                       className={`inline-flex items-center rounded-full px-2 py-px align-middle text-[11px] leading-[18px] transition-all duration-500 ${
                         cited
@@ -574,20 +546,12 @@ export default function AISearchVisibilityDemo({
                     </span>
                   </p>
                   <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-[#afafaf]">
-                    <li>
-                      <b className="font-semibold text-white">
-                        Same-week repairs:
-                      </b>{" "}
-                      they prioritize active leaks and offer free inspections.
-                    </li>
-                    <li>
-                      <b className="font-semibold text-white">Well reviewed:</b>{" "}
-                      homeowners rate them 4.9 stars.
-                    </li>
-                    <li>
-                      <b className="font-semibold text-white">Warranty:</b>{" "}
-                      repairs come with a written workmanship warranty.
-                    </li>
+                    {chat.bullets.map(({ label, text }) => (
+                      <li key={label}>
+                        <b className="font-semibold text-white">{label}:</b>{" "}
+                        {rich(text, businessName)}
+                      </li>
+                    ))}
                   </ul>
                   <div className="mt-3 flex gap-3.5">
                     {[

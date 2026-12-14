@@ -62,9 +62,12 @@ const [phone] = phoneEntry ? normalizeContactLinks([phoneEntry]) : [];
           href={phone.url}
           aria-label={`Call ${phone.displayValue}`}
           title={phone.displayValue}
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent text-accent transition-colors duration-300 hover:bg-accent/15 focus-visible:bg-accent/15"
+          class="group flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent text-accent"
         >
-          <Icon icon="fa6-solid:phone" className="h-3 w-3" />
+          <Icon
+            icon="fa6-solid:phone"
+            className="h-3 w-3 transition-transform duration-300 group-hover:-rotate-[25deg] group-focus-visible:-rotate-[25deg] motion-reduce:transition-none"
+          />
         </a>
       )}
       <Button

@@ -1,14 +1,16 @@
 // src/components/AnimatedExamples/AIFrontDeskDemo.tsx
 /**
- * AI front desk demo, for a roofer, built to look like the system itself
- * (the same screens as our roofing front-desk proposal). It plays two scenes
- * on a navy stage with a caption bar, like a product walkthrough:
+ * AI front desk demo, built to look like the system itself (the same screens
+ * as our roofing front-desk proposal). It plays two scenes on a navy stage
+ * with a caption bar, like a product walkthrough:
  *   1. Answered and booked: a call comes in on the phone and the transcript
- *      plays line by line; when the caller says yes, the inspection drops onto
- *      the week calendar, and the phone switches to the confirmation text the
- *      homeowner gets.
+ *      plays line by line; when the caller says yes, the appointment drops
+ *      onto the week calendar, and the phone switches to the confirmation
+ *      text the customer gets.
  *   2. Put through: a caller asks for the owner; the front desk says so, and
  *      the owner's phone rings with a note on why they're calling.
+ * Every word and the calendar come from `example`: the service's
+ * `showcases` entry, or one industry's (content/showcaseSchemas.ts).
  * The canvas is a fixed 800×500 (16:10) screen that ServiceShowcase scales to
  * fit. It is labelled "Illustration". With reduced motion it shows the
  * finished booking and does not alternate.
@@ -17,16 +19,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import Icon from "@/components/Icon";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import DecorativeWrapper from "@/integrations/preferences/accessibility/ui/DecorativeWrapper";
+import type { FrontDeskExample, TranscriptLine as Line } from "@/content/showcaseSchemas";
 
 export interface AIFrontDeskDemoProps {
   className?: string;
-  businessName?: string;
-  /** The town the caller asks about. */
-  town?: string;
+  example: FrontDeskExample;
 }
 
 type Scene = "booking" | "transfer";
-type Line = { who: "desk" | "caller"; say: string; at: string };
 
 const FONT = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const LINE_GAP = 1300;
@@ -67,13 +67,13 @@ function Phone({
 }
 
 /** A transcript bubble: the front desk on the left, the caller on the right. */
-function Bubble({ line }: { line: Line }) {
+function Bubble({ line, deskLabel }: { line: Line; deskLabel: string }) {
   const desk = line.who === "desk";
   return (
     <div className={`flex animate-[fd-in_0.35s_ease-out] ${desk ? "justify-start" : "justify-end"}`}>
       <div className={`max-w-[84%] rounded-[10px] px-2.5 py-1.5 ${desk ? "bg-[#eef0fb]" : "bg-[#f1f3f6]"}`}>
         <p className={`m-0 text-[7.5px] font-bold uppercase tracking-[0.08em] ${desk ? "text-[#4f5bd5]" : "text-[#6b7280]"}`}>
-          {desk ? "Front desk" : "Caller"}
+          {desk ? deskLabel : "Caller"}
         </p>
         <p className="m-0 mt-0.5 text-[10px] leading-[1.4] text-[#111827]">{line.say}</p>
       </div>
@@ -82,52 +82,27 @@ function Bubble({ line }: { line: Line }) {
 }
 
 /** The transcript, newest line at the bottom; older lines scroll off the top. */
-function Transcript({ lines, label }: { lines: Line[]; label: string }) {
+function Transcript({ lines, label, deskLabel }: { lines: Line[]; label: string; deskLabel: string }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden px-2.5 pb-3">
       <p className="m-0 mb-auto pt-2 text-center text-[8.5px] text-[#9ca3af]">{label}</p>
       {lines.map((line) => (
-        <Bubble key={line.at + line.say} line={line} />
+        <Bubble key={line.at + line.say} line={line} deskLabel={deskLabel} />
       ))}
     </div>
   );
 }
 
-// The week on the calendar: [day column, start hour, length in hours, title, detail].
-const JOBS: [number, number, number, string, string?][] = [
-  [0, 10, 3, "Roof replacement", "Crew A"],
-  [1, 7, 4, "Roof replacement", "Crew A"],
-  [1, 12, 1, "Gutter estimate"],
-  [2, 8, 2, "Repair visit"],
-  [2, 11, 1, "Roof inspection"],
-  [4, 7, 3, "Flat roof membrane", "Crew B"],
-  [4, 11, 1, "Roof estimate"],
-];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const HOURS = [7, 8, 9, 10, 11, 12, 13];
 const ROW = 40;
 const hourLabel = (h: number) => `${h > 12 ? h - 12 : h} ${h >= 12 ? "PM" : "AM"}`;
 
-export default function AIFrontDeskDemo({
-  className = "",
-  businessName = "Your Roofing Co.",
-  town = "Westfield",
-}: AIFrontDeskDemoProps) {
+export default function AIFrontDeskDemo({ className = "", example }: AIFrontDeskDemoProps) {
   const reduceMotion = useMotionPreference();
-
-  const callLines: Line[] = [
-    { who: "desk", at: "0:00", say: `Thanks for calling ${businessName}, this is the virtual assistant. How can I help?` },
-    { who: "caller", at: "0:04", say: "Hi, we've got water dripping through the bedroom ceiling. It started with the rain tonight." },
-    { who: "desk", at: "0:12", say: "Sorry to hear that. I can get someone out to inspect the roof. Is the leak still active right now?" },
-    { who: "caller", at: "0:21", say: `Yes, slowly. Do you come out to ${town}?` },
-    { who: "desk", at: "0:26", say: "We do. The earliest inspection is Monday at 8 AM. Should I book that for you?" },
-    { who: "caller", at: "0:33", say: "Yes please." },
-  ];
-  const transferLines: Line[] = [
-    { who: "desk", at: "0:00", say: `Thanks for calling ${businessName}, this is the virtual assistant. How can I help?` },
-    { who: "caller", at: "0:05", say: "We manage three buildings nearby with flat roofs. I'd like to talk to the owner." },
-    { who: "desk", at: "0:11", say: "Of course. I'll put you through to the owner now." },
-  ];
+  const { businessName, icon, label, deskLabel, booking, transfer } = example;
+  const callLines = booking.lines;
+  const transferLines = transfer.lines;
 
   const [scene, setScene] = useState<Scene>("booking");
   /** Booking: lines shown, then booked (calendar), then texted (phone). Transfer: lines shown, then ringing. */
@@ -178,17 +153,9 @@ export default function AIFrontDeskDemo({
   }, [scene, reduceMotion]);
 
   const caption =
-    scene === "booking"
-      ? booked
-        ? "On your calendar, with a text to the homeowner."
-        : "Someone calls your number. The front desk answers, any hour."
-      : "Asked for the owner? Put through, with a note on why.";
+    scene === "booking" ? (booked ? booking.bookedCaption : booking.caption) : transfer.caption;
   const heading =
-    scene === "booking"
-      ? booked
-        ? "Booked straight into your calendar"
-        : "Every call answered in your name"
-      : "Put through to you when it matters";
+    scene === "booking" ? (booked ? booking.bookedHeading : booking.heading) : transfer.heading;
 
   const callShown = callLines.slice(0, shown);
   const lastAt = callShown.length ? callShown[callShown.length - 1].at : "0:00";
@@ -196,7 +163,7 @@ export default function AIFrontDeskDemo({
   const calendar = (
     <div className="h-[372px] w-[492px] overflow-hidden rounded-[14px] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
       <div className="flex items-center justify-between px-4 py-2.5">
-        <p className="m-0 text-[13px] font-bold text-[#111827]">Next week</p>
+        <p className="m-0 text-[13px] font-bold text-[#111827]">{booking.calendarTitle}</p>
         <span className="rounded-full border border-[#e5e7eb] px-2.5 py-0.5 text-[9.5px] text-[#4b5563]">Week</span>
       </div>
       <div className="grid border-t border-[#eef0f4]" style={{ gridTemplateColumns: `40px repeat(5, 1fr)` }}>
@@ -220,11 +187,11 @@ export default function AIFrontDeskDemo({
             {HOURS.map((h) => (
               <div key={h} className="border-b border-[#f3f4f6]" style={{ height: ROW }} />
             ))}
-            {JOBS.filter(([c]) => c === col).map(([, start, len, title, detail]) => (
+            {booking.jobs.filter((job) => job.day === col).map(({ start, hours, title, detail }) => (
               <div
                 key={title + start}
                 className="absolute inset-x-1 rounded-md bg-[#e2e8f0] px-1.5 py-1"
-                style={{ top: (start - 7) * ROW + 2, height: len * ROW - 4 }}
+                style={{ top: (start - 7) * ROW + 2, height: hours * ROW - 4 }}
               >
                 <p className="m-0 text-[8.5px] font-semibold leading-tight text-[#334155]">{title}</p>
                 {detail && <p className="m-0 text-[8px] leading-tight text-[#64748b]">{detail}</p>}
@@ -233,10 +200,10 @@ export default function AIFrontDeskDemo({
             {col === 0 && booked && (
               <div
                 className="absolute inset-x-1 animate-[fd-pop_0.5s_ease-out] rounded-md bg-[#5b6cf0] px-1.5 py-1 shadow-[0_0_0_2px_rgba(91,108,240,0.35),0_6px_14px_rgba(91,108,240,0.35)]"
-                style={{ top: 1 * ROW + 2, height: ROW * 1.5 - 4 }}
+                style={{ top: (booking.booked.start - 7) * ROW + 2, height: booking.booked.hours * ROW - 4 }}
               >
-                <p className="m-0 text-[8.5px] font-semibold leading-tight text-white">Roof leak inspection</p>
-                <p className="m-0 text-[7.5px] leading-tight text-white/85">{town} · booked by the front desk</p>
+                <p className="m-0 text-[8.5px] font-semibold leading-tight text-white">{booking.booked.title}</p>
+                <p className="m-0 text-[7.5px] leading-tight text-white/85">{booking.booked.detail}</p>
               </div>
             )}
           </div>
@@ -248,25 +215,25 @@ export default function AIFrontDeskDemo({
   const bookingPhone = texted ? (
     <Phone title={businessName} subtitle="Text message">
       <div className="flex flex-1 flex-col gap-2 px-2.5 pt-2">
-        <p className="m-0 text-center text-[8.5px] text-[#9ca3af]">Saturday 9:44 PM</p>
+        <p className="m-0 text-center text-[8.5px] text-[#9ca3af]">{booking.text.time}</p>
         <div className="max-w-[88%] animate-[fd-in_0.35s_ease-out] self-start rounded-[12px] bg-[#f1f3f6] px-2.5 py-1.5 text-[10px] leading-[1.4] text-[#111827]">
-          Hi from {businessName}! Your roof leak inspection is booked for Monday, November 23 at 8:00 AM in {town}. Reply here if you need to change it.
+          {booking.text.message}
         </div>
         <div className="animate-[fd-in_0.35s_ease-out_0.9s_both] self-end rounded-[12px] bg-[#2f6fed] px-2.5 py-1.5 text-[10px] text-white">
-          Thank you!
+          {booking.text.reply}
         </div>
       </div>
     </Phone>
   ) : (
-    <Phone title={businessName} subtitle={`Front desk · on call ${lastAt}`}>
-      <Transcript lines={callShown} label="Saturday 9:41 PM" />
+    <Phone title={businessName} subtitle={`${deskLabel} · on call ${lastAt}`}>
+      <Transcript lines={callShown} label={booking.callTime} deskLabel={deskLabel} />
     </Phone>
   );
 
   const transferScene = (
     <div className="flex h-full items-center justify-center gap-10">
-      <Phone title={businessName} subtitle="Front desk · on call">
-        <Transcript lines={transferLines.slice(0, shown)} label="Sunday 2:18 PM" />
+      <Phone title={businessName} subtitle={`${deskLabel} · on call`}>
+        <Transcript lines={transferLines.slice(0, shown)} label={transfer.callTime} deskLabel={deskLabel} />
       </Phone>
       <span className={`transition-opacity duration-500 ${ringing ? "opacity-100" : "opacity-30"}`}>
         <Glyph icon="lu:arrow-right" px={26} color="#cbd5e1" />
@@ -274,13 +241,11 @@ export default function AIFrontDeskDemo({
       <Phone title="Your phone" subtitle={ringing ? "Incoming call" : "Locked"}>
         {ringing ? (
           <div className="flex flex-1 animate-[fd-in_0.4s_ease-out] flex-col items-center px-3 pt-6">
-            <p className="m-0 text-[15px] font-bold text-[#111827]">Front desk</p>
+            <p className="m-0 text-[15px] font-bold text-[#111827]">{deskLabel}</p>
             <p className="m-0 mt-1 text-[9.5px] text-[#6b7280]">is putting a caller through</p>
             <div className="mt-4 w-full rounded-[10px] bg-[#f6f7f9] px-2.5 py-2">
               <p className="m-0 text-[7.5px] font-bold uppercase tracking-[0.08em] text-[#4b5563]">Why they're calling</p>
-              <p className="m-0 mt-1 text-[9.5px] leading-[1.4] text-[#111827]">
-                Commercial flat roofs: three buildings nearby. Asked to speak with the owner.
-              </p>
+              <p className="m-0 mt-1 text-[9.5px] leading-[1.4] text-[#111827]">{transfer.note}</p>
             </div>
             <div className="mt-6 flex w-full justify-around">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ef4444] text-[8.5px] font-bold text-white">Decline</span>
@@ -311,9 +276,9 @@ export default function AIFrontDeskDemo({
           {/* Top bar: the walkthrough's label and the step's title. */}
           <div className="flex items-center gap-2.5 px-5 pt-4">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
-              <Glyph icon="lu:house" px={14} color="#1a2440" />
+              <Glyph icon={icon} px={14} color="#1a2440" />
             </span>
-            <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-[#fbbf24]">AI front desk</span>
+            <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-[#fbbf24]">{label}</span>
             <span className="text-[12.5px] font-semibold text-white">{heading}</span>
             <span className="ml-auto rounded-full border border-white/25 px-2.5 py-0.5 text-[9.5px] text-white/75">Illustration</span>
           </div>

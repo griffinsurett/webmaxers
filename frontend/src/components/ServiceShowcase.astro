@@ -3,34 +3,51 @@
 /**
  * Service Showcase — what plays on a service card's screen, chosen by the
  * service's `showcase` field:
- *   - "portfolio": our featured projects in the portfolio carousel
- *   - "ai-search": a roofer recommended in a Google AI Overview, then in a
+ *   - "portfolio": our projects in the portfolio carousel. On an industry
+ *     page, the projects whose `industry` is that industry; otherwise (or if
+ *     it has none yet) the featured projects.
+ *   - "ai-search": a business recommended in a Google AI Overview, then in a
  *     ChatGPT chat (search and AI visibility). It is a full 800×500 desktop
  *     screen, scaled to fill the 16:10 screen edge to edge.
  *   - "call-booking": the AI front desk answering a call, booking it onto the
- *     calendar and texting the homeowner, then putting a caller through to
+ *     calendar and texting the customer, then putting a caller through to
  *     the owner (AI agents). Also a full 800×500 screen, edge to edge.
+ * The demos' copy comes from the `showcases` collection: the service's
+ * default example, or the industry's own (utils/showcases.ts).
  * Demos are scaled down (never up) to fit, so a phone's smaller screen shows
  * the whole demo instead of cropping it.
  */
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import AISearchVisibilityDemo from "@/components/AnimatedExamples/AISearchVisibilityDemo";
 import AIFrontDeskDemo from "@/components/AnimatedExamples/AIFrontDeskDemo";
-import { sortByOrder, byTag } from "@/utils/query";
+import { sortByOrder, byTag, related } from "@/utils/query";
+import { getShowcaseExample, type ShowcaseExample } from "@/utils/showcases";
 
 export type ShowcaseKind = "portfolio" | "ai-search" | "call-booking";
 
 interface Props {
   kind: ShowcaseKind;
   id: string;
+  /** The service whose example plays (its `showcases` entries). */
+  service?: string;
+  /** Play this industry's example and projects, when it has them. */
+  industry?: string;
 }
 
-const { kind, id } = Astro.props as Props;
+const { kind, id, service, industry } = Astro.props as Props;
+
+const industryProjects = kind === "portfolio" && industry ? related("projects", "industry", industry) : undefined;
+const projects =
+  industryProjects && (await industryProjects.count()) > 0
+    ? industryProjects
+    : byTag("projects", "featured").orderBy(sortByOrder());
+
+const example: ShowcaseExample = kind !== "portfolio" && service ? await getShowcaseExample(service, industry) : {};
 ---
 
 {kind === "portfolio" ? (
   <ContentRenderer
-    query={byTag("projects", "featured").orderBy(sortByOrder())}
+    query={projects}
     variant="PortfolioScreenVariant"
     id={`${id}-portfolio`}
     showHeadingSection={false}
@@ -42,8 +59,8 @@ const { kind, id } = Astro.props as Props;
     data-showcase-fit="1"
   >
     <div class="shrink-0" data-showcase-fit-content>
-      {kind === "ai-search" && <AISearchVisibilityDemo client:visible />}
-      {kind === "call-booking" && <AIFrontDeskDemo client:visible />}
+      {kind === "ai-search" && example.search && <AISearchVisibilityDemo client:visible example={example.search} />}
+      {kind === "call-booking" && example.frontDesk && <AIFrontDeskDemo client:visible example={example.frontDesk} />}
     </div>
   </div>
 )}
