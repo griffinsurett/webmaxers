@@ -225,7 +225,7 @@ GEO is the newest of the three. The goal is for ChatGPT, Perplexity, Gemini and 
 
 You can't buy your way into these answers, and nobody can promise a spot. What you can do is make your business easy for AI tools to find, understand and trust:
 
-- **Let AI crawlers in.** Some websites block the crawlers AI search tools use, such as OpenAI's OAI-SearchBot or PerplexityBot, often without the owner knowing. A tool that can't read your site can't recommend it. Your \`robots.txt\` file controls this. (Our [guide to llms.txt](/blog/what-are-llms-txt-files) covers another way sites describe themselves to AI.)
+- **Let AI crawlers in.** Some websites block the crawlers AI search tools use, such as OpenAI's OAI-SearchBot or PerplexityBot, often without the owner knowing. A tool that can't read your site can't recommend it. Your \`robots.txt\` file controls this. (Our [guide to getting cited by AI](/blog/what-are-llms-txt-files) covers what helps, and why an llms.txt file doesn't.)
 - **Keep your details consistent.** Your business name, phone number, address or service area, and services should match everywhere: your site, Google, Yelp, Facebook and industry directories. Conflicting details make AI tools less confident about you.
 - **Use structured data.** Schema markup is code that labels your business type, services, location and FAQs in a format machines read reliably.
 - **Earn reviews.** AI tools look for signs that real customers trust you. Steady, recent reviews on Google and other platforms help.
@@ -257,69 +257,103 @@ We run a [free AI-visibility check](/visibility): we ask ChatGPT, Perplexity and
 
 ---
 
-### What Are llms.txt and llms-full.txt? AI-Friendly Website Standards Explained
+### Does llms.txt Help? What Gets Your Business Cited by AI
 URL: https://webmaxxers.com/blog/what-are-llms-txt-files
-> Learn what llms.txt and llms-full.txt are, why they matter for modern websites, and how AI-readable standards may shape the future of the web.
+> Google Search doesn't use llms.txt. Here's what actually gets local businesses cited by ChatGPT, Perplexity and Google AI, with a short checklist.
 
-## A third audience is now reading your website
-For most of the internet's history, websites have been built around two audiences: people and search engines. Humans need clean layouts, fast loading times, readable content, and intuitive navigation. Search engines need structure — metadata, XML sitemaps, semantic HTML, and internal linking.
-But now there's a third audience entering the picture: AI systems.
-Large language models are increasingly reading, summarizing, recommending, and referencing websites. Whether it's ChatGPT answering a question, Claude analyzing documentation, or another AI assistant summarizing a company's services, these systems consume websites very differently than both humans and traditional search engines.
-And that's where llms.txt comes in.
-It's an emerging concept that attempts to give AI systems a cleaner, more intentional understanding of a website — what matters, what doesn't, and where the most reliable information lives. The idea is still early. There's no official governing body behind it, and adoption is nowhere near universal yet. But the concept itself says a lot about where the web may be heading.
-## What is llms.txt?
-At its core, llms.txt is a plain text file placed at the root of a website — similar in concept to robots.txt or sitemap.xml, but designed specifically for AI systems rather than traditional crawlers.
-The goal is simple: provide guidance for large language models interacting with the site. That could include what pages are considered authoritative, which documentation is current, which sections are deprecated, how the company describes itself, where important resources live, and what terminology should be preferred.
-Think of it as a lightweight instruction sheet for AI systems. Not a hard rulebook — more like a structured hint.
-## Why does something like this matter?
-Modern websites are structurally messy. A typical site today might include navigation menus, popups, duplicate content, outdated blog posts, archived docs, dynamically rendered sections, JavaScript-heavy interfaces, and marketing copy mixed with technical information.
-Humans can usually filter through that naturally. AI systems have a harder time.
-An LLM doesn't browse a site the way a person does. It's often pulling chunks of information, parsing content hierarchies, summarizing sections, and trying to determine what is actually important. Without guidance, that can get unreliable quickly.
-A company might have three versions of API documentation, an old pricing page still indexed somewhere, outdated terminology across older articles, and conflicting product descriptions. Humans can usually recognize what's current. AI systems may not.
-So the purpose of llms.txt is less about controlling AI and more about reducing ambiguity. It's essentially saying: if you're going to reference this website, here's the structure that matters most.
-## How is it different from robots.txt?
-People naturally compare the two, but they serve very different purposes.
-- **robots.txt** is primarily about crawler permissions — it tells bots what they can and cannot access.
-- **sitemap.xml** is a discovery tool — it helps search engines find URLs efficiently.
-- **llms.txt** is more contextual — it attempts to explain the website rather than simply expose it.
-That distinction matters because AI systems are not just indexing content anymore. They're interpreting it.
-## What should go inside an llms.txt file?
-The file doesn't need to become a massive technical specification. In fact, the cleaner it is, the more useful it probably becomes. A good llms.txt file should help answer a few simple questions quickly: who is this company, what does this website contain, which pages matter most, what content is current, and what should AI systems avoid.
-A practical structure might look something like this:
-- A brief company description in plain language
-- Links to the most important pages
-- Notes on preferred content (e.g. use current pricing pages only)
-- Content to avoid (e.g. archived posts older than a certain date)
-- A last-updated timestamp
-Simple. Direct. Useful. The important thing is clarity, not complexity.
-## What types of websites benefit most?
-Not every site needs an llms.txt file. A simple local business site with five pages probably won't gain much from it today. But larger or more information-heavy platforms stand to benefit significantly — especially SaaS companies, API providers, documentation-heavy websites, developer tools, knowledge bases, agencies, and platforms with rapidly changing products or pricing.
-These are the kinds of websites where AI systems are already heavily interacting with the content. And the larger the content library becomes, the more valuable structured guidance gets.
-## What is llms-full.txt?
-If llms.txt is the lightweight version, llms-full.txt is the expanded version. Instead of simply pointing AI systems toward important content, llms-full.txt attempts to provide deeper structured context directly inside the file itself.
-That can include company overviews, product explanations, terminology definitions, documentation maps, service breakdowns, versioning information, usage policies, and AI-specific guidance.
-The easiest way to think about it: llms.txt helps AI systems navigate a site. llms-full.txt helps AI systems understand it. One acts more like directions. The other acts more like reference material.
-## What makes a strong llms-full.txt?
-A well-structured llms-full.txt file typically covers a few key areas:
-- **Company overview:** A concise, plain-language explanation of what the business actually does — not marketing copy, just clear language an AI can work with accurately.
-- **Service definitions:** AI systems struggle when companies use inconsistent terminology across pages. Defining terms clearly in one place reduces confusion in how the business gets described.
-- **Documentation hierarchies:** For developer platforms especially, mapping out how information is organized gives AI systems a better understanding of content structure.
-- **Canonical references:** Clarifying which documentation versions are active, which content is deprecated, and where pricing is authoritative helps reduce outdated AI summaries.
-- **Freshness information:** Including update timestamps or active version references helps systems determine what's still current — one of the biggest failure points in AI retrieval today.
-## Why we've implemented both standards
-At Webmaxxers, we've already started implementing both llms.txt and llms-full.txt standards across our own websites and client projects where it makes sense.
-Not because they're officially required. Not because every AI company has publicly committed to using them. But because the direction of the web is changing quickly, and it makes more sense to prepare for where things are going rather than wait until standards become widely adopted.
-A lot of modern websites are still built almost entirely around visual presentation while the underlying structure gets treated as an afterthought. That approach worked for a long time because humans could usually fill in the gaps themselves. AI systems don't work the same way.
-As large language models continue interacting with websites more directly, structured context becomes increasingly important. Things like semantic hierarchy, canonical references, documentation clarity, content freshness, and AI-readable guidance all start carrying more weight.
-In our view, implementing these files falls into the same category as performance optimization, accessibility, semantic HTML, and clean architecture: most users may never directly see it, but it improves how the website functions underneath the surface.
-## Will AI companies actually use these files?
-That's the big question — and the honest answer is that right now, there's no guarantee.
-Some systems may ignore them entirely. Others may partially use them. Some may use them internally for retrieval pipelines without publicly documenting it. That uncertainty is important to acknowledge.
-But even if adoption remains inconsistent, the idea behind llms.txt still reflects a real shift happening across the web. Websites are no longer being consumed only by people. They're increasingly being interpreted by machines that generate answers, summaries, recommendations, and research. That changes how structure matters.
-## The bigger shift behind all of this
-Whether llms.txt becomes a lasting standard or not, the broader direction is clear. Clean structure matters more now. Semantic HTML matters more. Clear documentation matters more. Fast-loading websites matter more. Consistent terminology matters more.
-The websites that AI systems will understand best are probably the same websites that are already well-structured, organized, and intentional underneath the surface. This is less about inventing a completely new web and more about reinforcing good architecture.
-The messy shortcuts websites got away with for years become a lot more visible when AI systems start parsing them directly. And honestly, that's probably a good thing — because the future of the web likely won't just be about designing for humans anymore. It'll be about designing for understanding itself.
+When someone asks ChatGPT, Perplexity or Google's AI "who's a good roofer near me?", the answer names a short list of businesses. Getting cited there doesn't come from a special AI file. It comes from the same basics that help you on Google: pages AI crawlers can reach and read, consistent business details, real reviews, clear answers to customer questions, and mentions on other credible sites. An llms.txt file is cheap to add, but it isn't what gets you cited.
+
+## What is llms.txt, and does it help?
+
+llms.txt is a proposed Markdown file at the root of a website (for example, webmaxxers.com/llms.txt). It lists a site's key pages with short descriptions, so an AI tool or agent can find important information quickly. The proposal is described at [llmstxt.org](https://llmstxt.org/).
+
+Here's the part that matters for your visibility: [Google's guide to optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says you don't need "new machine readable files, AI text files, markup, or Markdown" to appear in Google Search, including its AI features, "as Google Search itself doesn't use them." It adds that keeping an llms.txt file for other services is fine, and that it "will neither harm nor help your site's visibility or rankings in Google Search."
+
+So where does that leave llms.txt?
+
+- **It's cheap to have.** A small, accurate file takes little effort to create and maintain.
+- **It's not a ranking lever.** Don't pay for it as an "AI SEO" service, and don't expect it to get you cited.
+- **It doesn't replace the real work.** If crawlers are blocked or your business details are wrong, a tidy llms.txt won't fix either.
+
+We keep an llms.txt on this site as a simple map of our pages, not as a visibility tactic. An earlier version of this article gave llms.txt more credit than it deserves, and this rewrite corrects that.
+
+## What actually gets your business cited by AI?
+
+No one can guarantee an AI tool will name your business. You can make it easy to find, understand and trust. Here's what matters most.
+
+### Can AI crawlers reach your pages?
+
+An AI tool can only cite a page it can read. Two places commonly block crawlers without the owner knowing:
+
+- **robots.txt.** This small file tells bots which pages they may visit. [OpenAI's crawler documentation](https://developers.openai.com/api/docs/bots) says sites that opt out of OAI-SearchBot "will not be shown in ChatGPT search answers," though they can still appear as navigational links. Perplexity's search tool uses its own crawler, PerplexityBot, which you control the same way.
+- **Firewalls and bot protection.** Hosting platforms and security tools can challenge or block automated visitors. [Perplexity's crawler documentation](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) notes that sites using a web application firewall "may need to explicitly allow Perplexity's bots." If your host's bot protection is strict, check its logs for challenged AI crawlers.
+
+Pages should also be fast and readable. Google's guide says to "ensure your content is crawlable" and recommends a good page experience on every device. Keep important text in the page itself, not only in images or animations.
+
+### Are your business details accurate and consistent?
+
+Google's guide notes that its AI responses can include local business information, and that Google Business Profiles can help your services show up "in both AI responses and other Google Search results."
+
+- Claim your Google Business Profile and fill it in completely: categories, services, service area, hours and photos.
+- Use the same business name, phone number, address or service area, and services on your website, your Google profile, and directories like Yelp, Facebook and industry listings.
+- Fix old listings that show a previous phone number, address or business name.
+
+### Do you have real reviews?
+
+Reviews show that real customers trust you. Ask happy customers for reviews steadily, and reply to them. Don't buy reviews or write them yourself; that can get your profile penalized.
+
+### Does your content answer the questions customers ask?
+
+Customers ask specific questions: "How long does a roof replacement take?" or "Do you offer emergency HVAC repair?" Pages that answer those questions clearly are easier for people and AI tools to quote.
+
+- Give each main service its own page.
+- Use headings that match the questions customers ask.
+- Put the direct answer in the first sentence or two under each heading, then add the detail.
+- Say clearly where you work: your towns, county or service area.
+
+For how this fits with regular SEO, see our guide to [SEO, AEO and GEO](/blog/seo-aeo-geo-explained).
+
+### Do you show original proof?
+
+Google's guide tells sites to create "non-commodity content that's helpful, reliable, and people-first," and to offer a unique point of view rather than recycling what others have said. For a local business, that can mean:
+
+- Photos of your own completed jobs, not stock images
+- Short case studies: the problem, what you did, and the result
+- Real numbers you can back up, such as years in business, jobs completed or response times
+- Quotes from real customers, with their permission
+
+### Do other credible sites mention you?
+
+Mentions on trustworthy sites give search engines and AI tools more sources to confirm who you are and what you do. Think local news, chamber of commerce and trade association pages, manufacturer "find a contractor" listings, and reputable directories. Google's guide warns that "seeking inauthentic 'mentions' across the web isn't as helpful as it might seem," so focus on real relationships.
+
+### Does schema help?
+
+Schema (structured data) labels information on your page, such as your business type, services and location, in a format machines read reliably. Google's guide says structured data "isn't required for generative AI search," but recommends it as part of overall SEO. Treat it as a clarity aid, and make sure it matches what visitors see.
+
+## Your AI-visibility checklist
+
+- Your robots.txt allows Googlebot, OAI-SearchBot and PerplexityBot.
+- Your hosting firewall or bot protection isn't challenging real AI crawlers (check the logs).
+- Your key pages load fast on a phone, and the important text is real page text.
+- Your Google Business Profile is claimed and complete.
+- Your name, phone, address or service area, and services match everywhere.
+- You ask for reviews steadily and reply to them.
+- Each main service has its own page that answers common questions up front.
+- Your site shows your own photos, results and customer quotes.
+- Other credible local and industry sites mention or list your business.
+- Your schema matches what's visible on the page.
+- Optional: an accurate llms.txt, kept up to date if you have one.
+
+## Want to see where you stand?
+
+We run a [free AI-visibility audit](/visibility). We ask ChatGPT, Perplexity and Google the questions your customers ask, and show you which businesses get recommended instead of you, and why. There's no obligation afterward.
+
+## Sources
+
+- [Google Search Central: Google's guide to optimizing for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [OpenAI: Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots)
+- [Perplexity: Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)
+- [llmstxt.org: The /llms.txt file proposal](https://llmstxt.org/)
 
 ---
 
@@ -527,25 +561,25 @@ URL: https://webmaxxers.com/websites
 
 Fast, clear websites that turn visitors into calls and booked jobs.
 
+Your website should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these.
+
 A site that generates leads loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built.
 
-Six steps from a free review to a site that keeps bringing in work.
+Six steps from a free call to a site that keeps bringing in work.
 
 Straight answers on what's included, redesigns, hosting and security.
 
-Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
-
 Some of the tools and platforms behind the AI agents, search visibility and websites we build.
+
+A website that works while you do.
 
 How it works.
 
 Questions owners ask before a new site.
 
-Your website should help with things like this.
-
 Stay Informed. Read Our Latest Insights.
 
-- We look at your current site (or your business, if you don't have one) and show you what's costing you calls.
+- We learn how your business wins work and what your customers need to see before they call.
 
 - We map the pages your business needs and give you a clear price before any work starts.
 
@@ -1043,25 +1077,25 @@ Fast, clear websites that turn visitors into calls and booked jobs.
 
 Fast, clear websites that turn visitors into calls and booked jobs.
 
+Your website should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these.
+
 A site that generates leads loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built.
 
-Six steps from a free review to a site that keeps bringing in work.
+Six steps from a free call to a site that keeps bringing in work.
 
 Straight answers on what's included, redesigns, hosting and security.
 
-Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch.
-
 Some of the tools and platforms behind the AI agents, search visibility and websites we build.
+
+A website that works while you do.
 
 How it works.
 
 Questions owners ask before a new site.
 
-Your website should help with things like this.
-
 Stay Informed. Read Our Latest Insights.
 
-- We look at your current site (or your business, if you don't have one) and show you what's costing you calls.
+- We learn how your business wins work and what your customers need to see before they call.
 
 - We map the pages your business needs and give you a clear price before any work starts.
 

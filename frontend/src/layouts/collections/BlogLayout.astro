@@ -17,6 +17,7 @@ import { getImageSrc } from "./helpers/layoutHelpers";
 import type { CollectionLayoutProps } from "./types";
 import { siteData } from "@site/content/siteData";
 import { resolveAuthor, resolveAuthorId } from "@/utils/seo";
+import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 
 const {
   entry,
@@ -36,6 +37,13 @@ const featuredImageSrc = getImageSrc(data.featuredImage);
 const authorRef = data.author ?? siteData.defaultAuthor;
 const authorId = resolveAuthorId(authorRef);
 const authorName = authorRef ? await resolveAuthor(authorRef) : undefined;
+
+// The post's own questions (frontmatter `faqs`), shown after the article.
+const faqItems = (data.faqs ?? []).map((faq: { question: string; answer: string }, index: number) => ({
+  id: `${entry?.id}-faq-${index}`,
+  title: faq.question,
+  description: faq.answer,
+}));
 ---
 
 {/* Editorial content opts IN to BlogPosting. SEO.astro defaults to WebPage —
@@ -105,5 +113,14 @@ const authorName = authorRef ? await resolveAuthor(authorRef) : undefined;
         )
       }
     </article>
+
+    <ContentRenderer
+      items={faqItems}
+      variant="AccordionVariant"
+      id="post-faq"
+      heading="Frequently asked questions"
+      schema="faq"
+      showCollectionCta={false}
+    />
   </main>
 </BaseLayout>
