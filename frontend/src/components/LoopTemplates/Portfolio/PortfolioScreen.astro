@@ -1,0 +1,43 @@
+---
+// src/components/LoopTemplates/Portfolio/PortfolioScreen.astro
+/**
+ * Portfolio Screen — the screen's contents for PortfolioScreenVariant: the
+ * first project as a still (first paint, no JavaScript, reduced motion), then
+ * the PortfolioScreenShowcase island once it mounts. Fills its container.
+ */
+import PortfolioScreenShowcase from "@/components/LoopTemplates/Portfolio/PortfolioScreenShowcase";
+import type { PortfolioItemData, PortfolioMediaEntry } from "@/components/LoopComponents/Portfolio/types";
+
+interface Props {
+  id?: string;
+  class?: string;
+  slides: PortfolioItemData[];
+  media: (PortfolioMediaEntry | undefined)[];
+}
+
+const { id, class: className = "", slides, media } = Astro.props as Props;
+const first = media[0];
+---
+
+<div id={id} class:list={["relative h-full w-full overflow-hidden bg-black", className]} data-portfolio-container>
+  {first && (
+    <picture data-ssr-placeholder>
+      {first.sources?.map((source) => <source type={source.type} srcset={source.srcSet} sizes={source.sizes} />)}
+      <img
+        src={first.src}
+        srcset={first.srcSet}
+        sizes={first.sizes}
+        alt={`${slides[0].title ?? "Project"} website preview`}
+        width={first.width}
+        height={first.height}
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        class="absolute inset-0 h-full w-full select-none object-cover object-top"
+      />
+    </picture>
+  )}
+  <div class="absolute inset-0">
+    <PortfolioScreenShowcase client:visible items={slides} mediaEntries={media} />
+  </div>
+</div>

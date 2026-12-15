@@ -3,15 +3,37 @@
 /**
  * Computer Screen — a desktop-shaped (16:10) screen that fills its
  * container's width, holding whatever plays inside it: the portfolio
- * carousel or an animated example.
+ * carousel or an animated example. With `chrome`, the screen sits in a
+ * browser window: rounded, outlined, with the window's three-dot title bar
+ * above it (the old site's portfolio screen).
  */
 interface Props {
   class?: string;
+  /** Wrap the screen in a browser window's title bar and frame. */
+  chrome?: boolean;
 }
 
-const { class: className = "" } = Astro.props as Props;
+const { class: className = "", chrome = false } = Astro.props as Props;
 ---
 
-<div class:list={["relative aspect-[16/10] w-full overflow-hidden bg-black", className]}>
-  <slot />
-</div>
+{chrome ? (
+  <div
+    class:list={[
+      "overflow-hidden rounded-xl border border-heading/10 bg-black shadow-2xl shadow-black/60",
+      className,
+    ]}
+  >
+    <div class="flex items-center gap-1.5 border-b border-heading/10 bg-heading/[0.04] px-4 py-3" aria-hidden="true">
+      <span class="h-3 w-3 rounded-full bg-heading/15"></span>
+      <span class="h-3 w-3 rounded-full bg-heading/15"></span>
+      <span class="h-3 w-3 rounded-full bg-heading/15"></span>
+    </div>
+    <div class="relative aspect-[16/10] w-full overflow-hidden bg-black">
+      <slot />
+    </div>
+  </div>
+) : (
+  <div class:list={["relative aspect-[16/10] w-full overflow-hidden bg-black", className]}>
+    <slot />
+  </div>
+)}

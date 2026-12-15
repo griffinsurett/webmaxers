@@ -2,26 +2,33 @@
 // src/components/ContentRenderer/variants/PortfolioScreenVariant.astro
 /**
  * Portfolio Screen Variant — projects shown one after another on a screen,
- * the old site's portfolio carousel (PortfolioScreenShowcase). It fills its
- * container, so the caller supplies the screen frame and size (the service
- * cards' ComputerScreen). Video projects get a poster frame; image projects
+ * the old site's portfolio carousel (PortfolioScreenShowcase). By default it
+ * fills its container, so the caller supplies the screen frame and size (the
+ * service cards' ComputerScreen). With `framed` it is its own section: the
+ * carousel in a browser-window screen, under a heading when one is given. Video projects get a poster frame; image projects
  * get a responsive full-site screenshot capped in height.
  *
- * The first project renders as a still for first paint, no JavaScript and
- * reduced motion; the island takes over when it mounts.
+ * The screen itself (first-project still, then the island) is PortfolioScreen.
  */
 import { getImage } from "astro:assets";
 import type { BaseVariantProps } from "../ContentRenderer.types";
-import PortfolioScreenShowcase from "@/components/LoopTemplates/Portfolio/PortfolioScreenShowcase";
+import PortfolioScreen from "@/components/LoopTemplates/Portfolio/PortfolioScreen.astro";
+import ComputerScreen from "@/components/ComputerScreen.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
 import type { PortfolioMediaEntry } from "@/components/LoopComponents/Portfolio/types";
 import { resolveImageMetadata } from "@/utils/images";
 import { generateVideoPoster } from "@/utils/videoThumbnails";
 
-const { items = [], className = "", id } = Astro.props as BaseVariantProps;
+interface Props extends BaseVariantProps {
+  /** Show it as its own section: heading above a browser-window screen. */
+  framed?: boolean;
+}
+
+const { items = [], className = "", id, title, description, framed = false } = Astro.props as Props;
 if (!items.length) return;
 
 const IMAGE_WIDTHS = [480, 640, 850, 1024];
-const SIZES = "(max-width: 768px) 100vw, 420px";
+const SIZES = framed ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 768px) 100vw, 420px";
 const MAX_RENDER_HEIGHT = 2500;
 const FORMATS = [
   { format: "avif" as const, quality: 60 },
@@ -66,28 +73,17 @@ const media: (PortfolioMediaEntry | undefined)[] = await Promise.all(
 );
 
 const slides = items.map((item: any) => ({ id: item.id, title: item.title, featuredVideo: item.featuredVideo }));
-const first = media[0];
 ---
 
-<div id={id} class:list={["relative h-full w-full overflow-hidden bg-black", className]} data-portfolio-container>
-  {first && (
-    <picture data-ssr-placeholder>
-      {first.sources?.map((source) => <source type={source.type} srcset={source.srcSet} sizes={source.sizes} />)}
-      <img
-        src={first.src}
-        srcset={first.srcSet}
-        sizes={first.sizes}
-        alt={`${slides[0].title ?? "Project"} website preview`}
-        width={first.width}
-        height={first.height}
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-        class="absolute inset-0 h-full w-full select-none object-cover object-top"
-      />
-    </picture>
-  )}
-  <div class="absolute inset-0">
-    <PortfolioScreenShowcase client:visible items={slides} mediaEntries={media} />
-  </div>
-</div>
+{framed ? (
+  <section id={id} class:list={["py-24 md:py-32", className]}>
+    <div class="container mx-auto max-w-6xl px-6">
+      {(title || description) && <SectionHeading title={title} description={description} />}
+      <ComputerScreen chrome class="mx-auto max-w-5xl">
+        <PortfolioScreen id={id && `${id}-screen`} slides={slides} media={media} />
+      </ComputerScreen>
+    </div>
+  </section>
+) : (
+  <PortfolioScreen id={id} class={className} slides={slides} media={media} />
+)}

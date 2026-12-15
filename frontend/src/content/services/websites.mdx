@@ -43,155 +43,162 @@ footerCta:
   secondaryCta:
     text: "Get an instant estimate"
     link: "/blueprint"
-  fields: ["name", "email", "company", "website", "phone"]
-  sent:
-    title: "Got it. We'll be in touch."
-    text: "We'll look over what you sent and email you what we find. Want to talk it through sooner? Book a call any time."
-    booking: true
 ---
 
 import FrontPageHero from "@/layouts/FrontPageHero.astro";
 import CurtainReveal from "@/layouts/sections/CurtainReveal.astro";
-import AboutSection from "@/components/AboutSection/AboutSection.astro";
-import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel.astro";
+import TestimonialsSection from "@/layouts/sections/TestimonialsSection.astro";
 import CtaPanel from "@/layouts/sections/CtaPanel.astro";
 import ContentRenderer from "@/components/ContentRenderer/ContentRenderer.astro";
 import { query, sortByOrder, sortByDate, byTag } from "@/utils/query";
+import { contactCtaData } from "@/content/siteData";
 
-{/* The page, section by section: the site's front-page hero, then — for
-    continuity, since this page grew out of the old homepage — the old
-    homepage's About (the statement reveal and stats, then the photo that grows
-    into a full-bleed background behind the testimonials) lifting off the old
-    projects filmstrip. Then the old lower section: written copy → animated
-    examples (benefits) → tools → articles, before the site's footer.
-    Every heading and description here is this page's own. */}
+{/* The page, section by section (same structure as the AI and Visibility
+    pages, plus our work under the hero): hero → portfolio → the scroll story (what a weak website costs) lifting off
+    the testimonials, which lift off the benefits (animated examples) →
+    before / after → process timeline → FAQ → closing call to action → tools
+    → articles. Every heading and description here is this page's own. */}
 
 <FrontPageHero
   title="A website that actually brings you customers."
   description="Fast, clear websites that turn visitors into calls and booked jobs."
   primaryCTA={{ text: "Get an instant estimate", link: "/blueprint" }}
-  scrollTarget="#about"
-  testimonialsLink="#about"
+  secondaryCTA={{ text: "Book a free call", link: contactCtaData.link }}
+  checklist={[
+    "Custom design, written for your customers",
+    "Fast and mobile-first",
+    "Milestone payments",
+  ]}
+  scrollTarget="#websites-story"
+  testimonialsLink="#websites-testimonials"
 />
 
-{/* About lifts off the projects. */}
-<CurtainReveal>
-  <div slot="top" class="relative isolate bg-bg pt-16 lg:pt-24">
-    <AboutSection
-      id="about"
-      statement="Most small-business sites look fine and do nothing. We build fast, clear sites that earn trust in seconds and make it easy for the right customers to call, book, or request a quote."
-      leftText="Clean structure, schema, and answer-first content so both people and AI tools can understand and recommend your site."
-      rightText="Milestone payments. You always know where things stand."
-      ctaText="See What We Do"
-      ctaLink="#benefits"
-      showStats
-    >
-      <div slot="expand-content" class="w-full">
-        <TestimonialCarousel id="testimonials-websites" />
-      </div>
-    </AboutSection>
-  </div>
+{/* Our work, in the old site's browser-window portfolio carousel. */}
+<ContentRenderer
+  query={byTag("projects", "featured").orderBy(sortByOrder())}
+  variant="PortfolioScreenVariant"
+  framed
+  id="work"
+/>
 
-  <div slot="bottom" id="work" class="bg-bg">
+{/* Two chained curtains, as on the homepage: the story ends on its call to
+    action and lifts off the testimonials, which lift off the benefits. */}
+<CurtainReveal class="relative z-10">
+  <div slot="top">
     <ContentRenderer
-      query={byTag("projects", "featured").orderBy(sortByOrder())}
-      variant="FilmstripVariant"
-      title={"Selected work\n& explorations"}
+      items={[
+        { title: "Someone needs what you do. They search and tap your site on their phone." },
+        { title: "It loads slowly, and they can't tell what you do or where you work." },
+        { title: "There's no obvious way to call or book, so they hit back." },
+        { title: "They call the next business on the list, and that business gets the job." },
+      ]}
+      variant="ScrollStoryVariant"
+      id="websites-story"
+      revealTitle="Your website starts bringing in work."
+      revealLead="Fast, clear, and built to turn visitors into calls."
+      revealText="We build sites that earn trust in seconds and make it easy for the right customers to call, book, or request a quote. Clean structure and answer-first content help both people and AI tools understand and recommend you."
+      revealClosing="Milestone payments."
+      revealClosingStrong="You always know where things stand."
+      ctaText="Get an instant estimate"
+      ctaLink="/blueprint"
+      stats={query("stats").orderBy(sortByOrder())}
     />
   </div>
+
+  <CurtainReveal slot="bottom" opaqueTop={false}>
+    <TestimonialsSection slot="top" id="websites-testimonials" />
+
+    <div slot="bottom" class="bg-bg section-rule-b">
+      <ContentRenderer
+        query={byTag("benefits", "websites").orderBy(sortByOrder())}
+        variant="BenefitsCardStackVariant"
+        id="benefits"
+        title="What you get"
+        heading="A website that works while you do."
+        description="Your website should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these."
+      />
+    </div>
+  </CurtainReveal>
 </CurtainReveal>
 
-{/* The lower section, in the same section order as the AI and Visibility
-    pages: before / after → process timeline → FAQ → closing call to action,
-    then the benefits, tools and articles. The site's own footer follows. */}
+<ContentRenderer
+  items={[
+    { before: "Slow to load on a phone", after: "Loads fast on every phone" },
+    { before: "Visitors can't tell what you do in 5 seconds", after: "Says clearly what you do and where" },
+    { before: "No clear way to reach you", after: "One obvious next step on every page" },
+    { before: "Nothing that shows you're trusted", after: "Real proof: reviews, photos and past work" },
+    { before: "Forms that go to an inbox nobody checks", after: "Calls, bookings and forms that reach your phone" },
+    { before: "Hard for Google and AI tools to read", after: "Search and AI-ready structure" },
+  ]}
+  variant="ComparisonVariant"
+  id="comparison"
+  title="Is your website costing you customers?"
+  description="A site that generates leads loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built."
+  beforeLabel="Right now"
+  afterLabel="With Webmaxxers"
+  ctaText="Get an instant estimate"
+  ctaLink="/blueprint"
+  clientsLink="#websites-testimonials"
+/>
+
+<ContentRenderer
+  items={[
+    {
+      title: "Free call",
+      description: "We learn how your business wins work and what your customers need to see before they call.",
+      points: ["What you do and where", "Who your best customers are", "What makes them pick up the phone", "What your current site is missing, if you have one"],
+    },
+    {
+      title: "Plan and estimate",
+      description: "We map the pages your business needs and give you a clear price before any work starts.",
+      points: ["Page-by-page plan", "A clear estimate", "Timeline you can plan around"],
+    },
+    {
+      title: "Design",
+      description: "A custom design that matches your business, written for your customers.",
+      points: props.included.slice(0, 2),
+    },
+    {
+      title: "Build",
+      description: "We build it fast, mobile-first and ready to bring in work.",
+      points: props.included.slice(2, 6),
+    },
+    {
+      title: "Launch",
+      description: "We test everything, go live and make sure Google can find the new site.",
+      points: ["Every form and button tested", "Old links redirected", "Submitted to Google"],
+    },
+    {
+      title: "Care",
+      description: "We keep it fast, secure and up to date after launch, so it keeps working for you.",
+      points: props.included.slice(6),
+    },
+  ]}
+  variant="ProcessTimelineVariant"
+  id="process"
+  pretitle="Our process"
+  heading="How it works."
+  description="Six steps from a free call to a site that keeps bringing in work."
+/>
+
+<ContentRenderer
+  query={byTag("faq", "websites").orderBy(sortByOrder())}
+  variant="AccordionVariant"
+  id="websites-faq"
+  heading="Questions owners ask before a new site."
+  description="Straight answers on what's included, redesigns, hosting and security."
+  showCollectionCta={false}
+/>
+
+<CtaPanel
+  id="websites-cta"
+  heading={["Got a question", "about your site?"]}
+  text="There's a full list of answers on redesigns, hosting, security and what's included. If yours isn't there, send it over and we'll answer it personally."
+  primary={{ text: "Ask your question", link: "/contact-us" }}
+  secondary={{ text: "Browse all FAQs", link: "/faq" }}
+/>
+
 <div class="bg-bg">
-  <ContentRenderer
-    items={[
-      { before: "Slow to load on a phone", after: "Loads fast on every phone" },
-      { before: "Visitors can't tell what you do in 5 seconds", after: "Says clearly what you do and where" },
-      { before: "No clear way to reach you", after: "One obvious next step on every page" },
-      { before: "Nothing that shows you're trusted", after: "Real proof: reviews, photos and past work" },
-      { before: "Forms that go to an inbox nobody checks", after: "Calls, bookings and forms that reach your phone" },
-      { before: "Hard for Google and AI tools to read", after: "Search and AI-ready structure" },
-    ]}
-    variant="ComparisonVariant"
-    id="comparison"
-    title="Is your website costing you customers?"
-    description="A site that generates leads loads fast on a phone, says clearly what you do and where, shows real proof, and puts one obvious next step on every page. That's how every Webmaxxers site is built."
-    beforeLabel="Right now"
-    afterLabel="With Webmaxxers"
-    ctaText="Get an instant estimate"
-    ctaLink="/blueprint"
-    clientsLink="#about"
-  />
-
-  <ContentRenderer
-    items={[
-      {
-        title: "Free review",
-        description: "We look at your current site (or your business, if you don't have one) and show you what's costing you calls.",
-        points: ["Speed on a phone", "How clear your offer is", "How easy you are to reach", "How Google and AI tools read it"],
-      },
-      {
-        title: "Plan and estimate",
-        description: "We map the pages your business needs and give you a clear price before any work starts.",
-        points: ["Page-by-page plan", "A clear estimate", "Timeline you can plan around"],
-      },
-      {
-        title: "Design",
-        description: "A custom design that matches your business, written for your customers.",
-        points: props.included.slice(0, 2),
-      },
-      {
-        title: "Build",
-        description: "We build it fast, mobile-first and ready to bring in work.",
-        points: props.included.slice(2, 6),
-      },
-      {
-        title: "Launch",
-        description: "We test everything, go live and make sure Google can find the new site.",
-        points: ["Every form and button tested", "Old links redirected", "Submitted to Google"],
-      },
-      {
-        title: "Care",
-        description: "We keep it fast, secure and up to date after launch, so it keeps working for you.",
-        points: props.included.slice(6),
-      },
-    ]}
-    variant="ProcessTimelineVariant"
-    id="process"
-    pretitle="Our process"
-    heading="How it works."
-    description="Six steps from a free review to a site that keeps bringing in work."
-  />
-
-  <ContentRenderer
-    query={byTag("faq", "websites").orderBy(sortByOrder())}
-    variant="AccordionVariant"
-    id="websites-faq"
-    heading="Questions owners ask before a new site."
-    description="Straight answers on what's included, redesigns, hosting and security."
-    showCollectionCta={false}
-  />
-
-  <CtaPanel
-    id="websites-cta"
-    heading={["Got a question", "about your site?"]}
-    text="There's a full list of answers on redesigns, hosting, security and what's included. If yours isn't there, send it over and we'll answer it personally."
-    primary={{ text: "Ask your question", link: "/contact-us" }}
-    secondary={{ text: "Browse all FAQs", link: "/faq" }}
-  />
-
-  <div class="section-rule-t">
-    <ContentRenderer
-      query={byTag("benefits", "websites").orderBy(sortByOrder())}
-      variant="BenefitsCardStackVariant"
-      id="benefits"
-      heading="Your website should help with things like this."
-      description="Your website should do more than look good — it should quietly work for your business every day. It should make you easier to trust the moment someone lands on it, easier to find when people search, and easier to contact when they're ready to act. Every site we build is designed around outcomes like these, so the things that actually move your business forward keep happening long after launch."
-    />
-  </div>
-
   <ContentRenderer
     query={byTag("technologies", "featured").orderBy(sortByOrder()).limit(13)}
     variant="TechnologiesVariant"
