@@ -67,11 +67,14 @@ export default function TechStackSection({
               textClass="text-heading block lg:inline"
             />
 
+            {/* Visual overlay for the hovered tool name. A div, not a second
+                h2, so the page outline and screen readers get one heading. */}
             <Heading
-              tagName="h2"
+              tagName="div"
+              aria-hidden="true"
               before="We've mastered "
               text={hoveredTech ?? ""}
-              className={`absolute inset-0 pointer-events-none transition-opacity duration-150 ${
+              className={`h2 absolute inset-0 pointer-events-none transition-opacity duration-150 ${
                 hoveredTech ? "opacity-100" : "opacity-0"
               }`}
               beforeClass="text-heading block lg:inline"

@@ -40,15 +40,11 @@ const formattedEnd = resolvedDecimals > 0
   : Math.round(end).toString();
 const minWidthCh = Math.max(1, formattedEnd.length);
 
-// Final display value (shown immediately for reduced motion, or after animation)
+// Final display value: server-rendered, and shown as-is for reduced motion
 const finalDisplay = resolvedDecimals > 0
   ? end.toFixed(resolvedDecimals)
   : Math.round(end).toString();
 
-// Initial display value for animation start
-const initialDisplay = resolvedDecimals > 0
-  ? start.toFixed(resolvedDecimals)
-  : Math.round(start).toString();
 ---
 
 <span
@@ -66,7 +62,7 @@ const initialDisplay = resolvedDecimals > 0
     data-final={finalDisplay}
     style={`display: inline-block; min-width: ${minWidthCh}ch;`}
     aria-hidden="true"
-  >{initialDisplay}</span>
+  >{finalDisplay}</span>
   {suffix && <span class="counter-suffix" aria-hidden="true">{suffix}</span>}
 </span>
 
@@ -99,6 +95,15 @@ const initialDisplay = resolvedDecimals > 0
         if (finalValue) el.textContent = finalValue;
       });
     } else {
+      // The HTML carries the final value so crawlers and no-JS visitors see
+      // the real number; with JS, reset to the start value and count up.
+      counters.forEach((el) => {
+        const htmlEl = el as HTMLElement;
+        const start = parseFloat(htmlEl.dataset.start || '0');
+        const decimals = parseInt(htmlEl.dataset.decimals || '0', 10);
+        htmlEl.textContent = decimals > 0 ? start.toFixed(decimals) : Math.round(start).toString();
+      });
+
       // Normal behavior: animate counters when they come into view
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
