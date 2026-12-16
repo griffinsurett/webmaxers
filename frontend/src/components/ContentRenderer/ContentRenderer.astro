@@ -67,6 +67,7 @@ const {
   description: descriptionOverride, // Manual description override
   heading: headingOverride, // Manual heading override (supports segmented headings)
   id: manualId, // Manual ID override (skips auto-generation)
+  showHeadingSection = true, // false drops the title/heading/description (incl. _meta's)
   ...restProps // All other props (passed to variant)
 } = Astro.props as SectionProps;
 
@@ -234,6 +235,15 @@ const variantId = generateIdFromAstro(Astro, {
 
 // Add generated ID to data object (variants will use this)
 data.id = variantId;
+
+// No heading section: drop every heading field, including the ones loaded
+// from the collection's _meta, so the variant renders its items alone.
+if (!showHeadingSection) {
+  data.title = undefined;
+  data.heading = undefined;
+  data.description = undefined;
+  data.eyebrow = undefined;
+}
 
 // ============================================================================
 // VARIANT RENDERING: Get and render the appropriate variant component
